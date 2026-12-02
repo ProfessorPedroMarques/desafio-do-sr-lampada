@@ -1,0 +1,16 @@
+# Dependências e versão compilada (geradas com npm install e npm run build)
+node_modules/
+client/dist/
+
+# Resultados das partidas: contêm nomes de alunos, ficam só no computador da escola
+server/data/partidas.json
+server/data/*.tmp
+
+# Configuração local com senhas
+.env
+
+# Arquivos do sistema e de editores
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json

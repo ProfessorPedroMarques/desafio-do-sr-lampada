@@ -1,0 +1,4177 @@
+[
+  {
+    "id": "MAT-ADI-1-01",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Ana tem 2 maçãs. Ganhou mais 3. Quantas maçãs Ana tem agora?",
+    "alternativas": [
+      "6",
+      "4",
+      "1",
+      "5"
+    ],
+    "correta": 3,
+    "explicacao": "2 + 3 = 5. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Ana tem 2 maçãs. Ganhou mais 3. Quantas maçãs Ana tem agora?",
+    "narracaoExplicacao": "2 mais 3 é igual a 5. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "6",
+      "4",
+      "1",
+      "5"
+    ],
+    "conta": "2 + 3",
+    "apoioVisual": {
+      "objeto": "maca",
+      "operacao": "+",
+      "a": 2,
+      "b": 3
+    }
+  },
+  {
+    "id": "MAT-ADI-1-02",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Léo tem 1 bola. Ganhou mais 4 bolas. Quantas bolas Léo tem agora?",
+    "alternativas": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "correta": 0,
+    "explicacao": "1 + 4 = 5. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Léo tem 1 bola. Ganhou mais 4 bolas. Quantas bolas Léo tem agora?",
+    "narracaoExplicacao": "1 mais 4 é igual a 5. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "conta": "1 + 4",
+    "apoioVisual": {
+      "objeto": "bola",
+      "operacao": "+",
+      "a": 1,
+      "b": 4
+    }
+  },
+  {
+    "id": "MAT-ADI-1-03",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "No vaso há 3 flores. Bia colocou mais 3. Quantas flores há no vaso?",
+    "alternativas": [
+      "7",
+      "6",
+      "5",
+      "0"
+    ],
+    "correta": 1,
+    "explicacao": "3 + 3 = 6. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "No vaso há 3 flores. Bia colocou mais 3. Quantas flores há no vaso?",
+    "narracaoExplicacao": "3 mais 3 é igual a 6. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "7",
+      "6",
+      "5",
+      "0"
+    ],
+    "conta": "3 + 3",
+    "apoioVisual": {
+      "objeto": "flor",
+      "operacao": "+",
+      "a": 3,
+      "b": 3
+    }
+  },
+  {
+    "id": "MAT-ADI-1-04",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Davi tem 4 lápis. A professora deu mais 2. Quantos lápis Davi tem?",
+    "alternativas": [
+      "7",
+      "5",
+      "6",
+      "2"
+    ],
+    "correta": 2,
+    "explicacao": "4 + 2 = 6. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Davi tem 4 lápis. A professora deu mais 2. Quantos lápis Davi tem?",
+    "narracaoExplicacao": "4 mais 2 é igual a 6. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "7",
+      "5",
+      "6",
+      "2"
+    ],
+    "conta": "4 + 2",
+    "apoioVisual": {
+      "objeto": "lapis",
+      "operacao": "+",
+      "a": 4,
+      "b": 2
+    }
+  },
+  {
+    "id": "MAT-ADI-1-05",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "No aquário há 5 peixes. Chegou mais 1. Quantos peixes há agora?",
+    "alternativas": [
+      "7",
+      "5",
+      "4",
+      "6"
+    ],
+    "correta": 3,
+    "explicacao": "5 + 1 = 6. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "No aquário há 5 peixes. Chegou mais 1. Quantos peixes há agora?",
+    "narracaoExplicacao": "5 mais 1 é igual a 6. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "7",
+      "5",
+      "4",
+      "6"
+    ],
+    "conta": "5 + 1",
+    "apoioVisual": {
+      "objeto": "peixe",
+      "operacao": "+",
+      "a": 5,
+      "b": 1
+    }
+  },
+  {
+    "id": "MAT-ADI-1-06",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Nina desenhou 2 estrelas e depois mais 6. Quantas estrelas ela desenhou?",
+    "alternativas": [
+      "8",
+      "9",
+      "7",
+      "4"
+    ],
+    "correta": 0,
+    "explicacao": "2 + 6 = 8. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Nina desenhou 2 estrelas e depois mais 6. Quantas estrelas ela desenhou?",
+    "narracaoExplicacao": "2 mais 6 é igual a 8. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "8",
+      "9",
+      "7",
+      "4"
+    ],
+    "conta": "2 + 6",
+    "apoioVisual": {
+      "objeto": "estrela",
+      "operacao": "+",
+      "a": 2,
+      "b": 6
+    }
+  },
+  {
+    "id": "MAT-ADI-1-07",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Quanto é 3 + 4?",
+    "alternativas": [
+      "8",
+      "7",
+      "6",
+      "1"
+    ],
+    "correta": 1,
+    "explicacao": "3 + 4 = 7. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Quanto é 3 mais 4?",
+    "narracaoExplicacao": "3 mais 4 é igual a 7. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "8",
+      "7",
+      "6",
+      "1"
+    ],
+    "conta": "3 + 4",
+    "apoioVisual": {
+      "objeto": "maca",
+      "operacao": "+",
+      "a": 3,
+      "b": 4
+    }
+  },
+  {
+    "id": "MAT-ADI-2-01",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Quanto é 12 + 5?",
+    "alternativas": [
+      "17",
+      "18",
+      "16",
+      "7"
+    ],
+    "correta": 0,
+    "explicacao": "12 + 5 = 17. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Quanto é 12 mais 5?",
+    "narracaoExplicacao": "12 mais 5 é igual a 17. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "17",
+      "18",
+      "16",
+      "7"
+    ],
+    "conta": "12 + 5",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-2-02",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Na sala há 14 meninas e 13 meninos. Quantas crianças há na sala?",
+    "alternativas": [
+      "28",
+      "27",
+      "26",
+      "1"
+    ],
+    "correta": 1,
+    "explicacao": "14 + 13 = 27. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Na sala há 14 meninas e 13 meninos. Quantas crianças há na sala?",
+    "narracaoExplicacao": "14 mais 13 é igual a 27. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "28",
+      "27",
+      "26",
+      "1"
+    ],
+    "conta": "14 + 13",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-2-03",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Pedro tinha 20 figurinhas e ganhou 15. Quantas figurinhas ele tem agora?",
+    "alternativas": [
+      "36",
+      "34",
+      "35",
+      "5"
+    ],
+    "correta": 2,
+    "explicacao": "20 + 15 = 35. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Pedro tinha 20 figurinhas e ganhou 15. Quantas figurinhas ele tem agora?",
+    "narracaoExplicacao": "20 mais 15 é igual a 35. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "36",
+      "34",
+      "35",
+      "5"
+    ],
+    "conta": "20 + 15",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-2-04",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Quanto é 23 + 6?",
+    "alternativas": [
+      "30",
+      "28",
+      "17",
+      "29"
+    ],
+    "correta": 3,
+    "explicacao": "23 + 6 = 29. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Quanto é 23 mais 6?",
+    "narracaoExplicacao": "23 mais 6 é igual a 29. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "30",
+      "28",
+      "17",
+      "29"
+    ],
+    "conta": "23 + 6",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-2-05",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Uma árvore tem 18 frutas e outra tem 11. Quantas frutas há nas duas árvores?",
+    "alternativas": [
+      "29",
+      "30",
+      "28",
+      "7"
+    ],
+    "correta": 0,
+    "explicacao": "18 + 11 = 29. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Uma árvore tem 18 frutas e outra tem 11. Quantas frutas há nas duas árvores?",
+    "narracaoExplicacao": "18 mais 11 é igual a 29. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "29",
+      "30",
+      "28",
+      "7"
+    ],
+    "conta": "18 + 11",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-2-06",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Quanto é 25 + 14?",
+    "alternativas": [
+      "40",
+      "39",
+      "38",
+      "11"
+    ],
+    "correta": 1,
+    "explicacao": "25 + 14 = 39. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Quanto é 25 mais 14?",
+    "narracaoExplicacao": "25 mais 14 é igual a 39. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "40",
+      "39",
+      "38",
+      "11"
+    ],
+    "conta": "25 + 14",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-2-07",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "No ônibus havia 31 pessoas. Entraram mais 17. Quantas pessoas há agora?",
+    "alternativas": [
+      "49",
+      "47",
+      "48",
+      "14"
+    ],
+    "correta": 2,
+    "explicacao": "31 + 17 = 48. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "No ônibus havia 31 pessoas. Entraram mais 17. Quantas pessoas há agora?",
+    "narracaoExplicacao": "31 mais 17 é igual a 48. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "49",
+      "47",
+      "48",
+      "14"
+    ],
+    "conta": "31 + 17",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-3-01",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Na festa havia 15 balões azuis e 18 balões vermelhos. Quantos balões havia ao todo?",
+    "alternativas": [
+      "34",
+      "33",
+      "32",
+      "3"
+    ],
+    "correta": 1,
+    "explicacao": "15 + 18 = 33. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Na festa havia 15 balões azuis e 18 balões vermelhos. Quantos balões havia ao todo?",
+    "narracaoExplicacao": "15 mais 18 é igual a 33. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "34",
+      "33",
+      "32",
+      "3"
+    ],
+    "conta": "15 + 18",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-3-02",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Quanto é 27 + 15?",
+    "alternativas": [
+      "43",
+      "41",
+      "42",
+      "12"
+    ],
+    "correta": 2,
+    "explicacao": "27 + 15 = 42. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Quanto é 27 mais 15?",
+    "narracaoExplicacao": "27 mais 15 é igual a 42. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "43",
+      "41",
+      "42",
+      "12"
+    ],
+    "conta": "27 + 15",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-3-03",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Lucas leu 10 páginas na segunda, 12 na terça e 8 na quarta. Quantas páginas ele leu nos três dias?",
+    "alternativas": [
+      "31",
+      "29",
+      "2",
+      "30"
+    ],
+    "correta": 3,
+    "explicacao": "10 + 12 + 8 = 30. Somamos as páginas dos três dias.",
+    "narracao": "Lucas leu 10 páginas na segunda, 12 na terça e 8 na quarta. Quantas páginas ele leu nos três dias?",
+    "narracaoExplicacao": "10 mais 12 mais 8 é igual a 30. Somamos as páginas dos três dias.",
+    "narracaoAlternativas": [
+      "31",
+      "29",
+      "2",
+      "30"
+    ],
+    "conta": "10 + 12 + 8",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-3-04",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Pedro tinha 24 figurinhas. Ganhou 9 de manhã e 7 à tarde. Quantas figurinhas ele tem agora?",
+    "alternativas": [
+      "40",
+      "41",
+      "39",
+      "15"
+    ],
+    "correta": 0,
+    "explicacao": "24 + 9 + 7 = 40. Juntamos o que ele tinha com tudo o que ganhou.",
+    "narracao": "Pedro tinha 24 figurinhas. Ganhou 9 de manhã e 7 à tarde. Quantas figurinhas ele tem agora?",
+    "narracaoExplicacao": "24 mais 9 mais 7 é igual a 40. Juntamos o que ele tinha com tudo o que ganhou.",
+    "narracaoAlternativas": [
+      "40",
+      "41",
+      "39",
+      "15"
+    ],
+    "conta": "24 + 9 + 7",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-3-05",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Quanto é 36 + 25?",
+    "alternativas": [
+      "62",
+      "61",
+      "60",
+      "11"
+    ],
+    "correta": 1,
+    "explicacao": "36 + 25 = 61. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Quanto é 36 mais 25?",
+    "narracaoExplicacao": "36 mais 25 é igual a 61. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "62",
+      "61",
+      "60",
+      "11"
+    ],
+    "conta": "36 + 25",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-3-06",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Uma escola tem 45 alunos de manhã e 28 alunos à tarde. Quantos alunos há ao todo?",
+    "alternativas": [
+      "74",
+      "72",
+      "73",
+      "17"
+    ],
+    "correta": 2,
+    "explicacao": "45 + 28 = 73. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Uma escola tem 45 alunos de manhã e 28 alunos à tarde. Quantos alunos há ao todo?",
+    "narracaoExplicacao": "45 mais 28 é igual a 73. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "74",
+      "72",
+      "73",
+      "17"
+    ],
+    "conta": "45 + 28",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-3-07",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Um time fez 26 pontos no primeiro jogo e 17 pontos no segundo. Quantos pontos fez nos dois jogos?",
+    "alternativas": [
+      "44",
+      "42",
+      "9",
+      "43"
+    ],
+    "correta": 3,
+    "explicacao": "26 + 17 = 43. Juntamos as duas quantidades e contamos tudo.",
+    "narracao": "Um time fez 26 pontos no primeiro jogo e 17 pontos no segundo. Quantos pontos fez nos dois jogos?",
+    "narracaoExplicacao": "26 mais 17 é igual a 43. Juntamos as duas quantidades e contamos tudo.",
+    "narracaoAlternativas": [
+      "44",
+      "42",
+      "9",
+      "43"
+    ],
+    "conta": "26 + 17",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-1-01",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Rui tinha 5 maçãs. Comeu 2. Quantas maçãs sobraram?",
+    "alternativas": [
+      "4",
+      "3",
+      "2",
+      "7"
+    ],
+    "correta": 1,
+    "explicacao": "5 − 2 = 3. Tiramos 2 de 5 e contamos o que sobrou.",
+    "narracao": "Rui tinha 5 maçãs. Comeu 2. Quantas maçãs sobraram?",
+    "narracaoExplicacao": "5 menos 2 é igual a 3. Tiramos 2 de 5 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "4",
+      "3",
+      "2",
+      "7"
+    ],
+    "conta": "5 − 2",
+    "apoioVisual": {
+      "objeto": "maca",
+      "operacao": "−",
+      "a": 5,
+      "b": 2
+    }
+  },
+  {
+    "id": "MAT-SUB-1-02",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Havia 6 bolas na caixa. Saíram 3. Quantas bolas ficaram na caixa?",
+    "alternativas": [
+      "4",
+      "2",
+      "3",
+      "9"
+    ],
+    "correta": 2,
+    "explicacao": "6 − 3 = 3. Tiramos 3 de 6 e contamos o que sobrou.",
+    "narracao": "Havia 6 bolas na caixa. Saíram 3. Quantas bolas ficaram na caixa?",
+    "narracaoExplicacao": "6 menos 3 é igual a 3. Tiramos 3 de 6 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "4",
+      "2",
+      "3",
+      "9"
+    ],
+    "conta": "6 − 3",
+    "apoioVisual": {
+      "objeto": "bola",
+      "operacao": "−",
+      "a": 6,
+      "b": 3
+    }
+  },
+  {
+    "id": "MAT-SUB-1-03",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Lia tinha 7 flores. Deu 4 para a mãe. Quantas flores Lia tem agora?",
+    "alternativas": [
+      "4",
+      "2",
+      "11",
+      "3"
+    ],
+    "correta": 3,
+    "explicacao": "7 − 4 = 3. Tiramos 4 de 7 e contamos o que sobrou.",
+    "narracao": "Lia tinha 7 flores. Deu 4 para a mãe. Quantas flores Lia tem agora?",
+    "narracaoExplicacao": "7 menos 4 é igual a 3. Tiramos 4 de 7 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "4",
+      "2",
+      "11",
+      "3"
+    ],
+    "conta": "7 − 4",
+    "apoioVisual": {
+      "objeto": "flor",
+      "operacao": "−",
+      "a": 7,
+      "b": 4
+    }
+  },
+  {
+    "id": "MAT-SUB-1-04",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "No aquário havia 8 peixes. 3 peixes foram para outro aquário. Quantos peixes ficaram?",
+    "alternativas": [
+      "5",
+      "6",
+      "4",
+      "11"
+    ],
+    "correta": 0,
+    "explicacao": "8 − 3 = 5. Tiramos 3 de 8 e contamos o que sobrou.",
+    "narracao": "No aquário havia 8 peixes. 3 peixes foram para outro aquário. Quantos peixes ficaram?",
+    "narracaoExplicacao": "8 menos 3 é igual a 5. Tiramos 3 de 8 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "5",
+      "6",
+      "4",
+      "11"
+    ],
+    "conta": "8 − 3",
+    "apoioVisual": {
+      "objeto": "peixe",
+      "operacao": "−",
+      "a": 8,
+      "b": 3
+    }
+  },
+  {
+    "id": "MAT-SUB-1-05",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Caio tinha 4 lápis. Emprestou 1. Com quantos lápis ele ficou?",
+    "alternativas": [
+      "4",
+      "3",
+      "2",
+      "5"
+    ],
+    "correta": 1,
+    "explicacao": "4 − 1 = 3. Tiramos 1 de 4 e contamos o que sobrou.",
+    "narracao": "Caio tinha 4 lápis. Emprestou 1. Com quantos lápis ele ficou?",
+    "narracaoExplicacao": "4 menos 1 é igual a 3. Tiramos 1 de 4 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "4",
+      "3",
+      "2",
+      "5"
+    ],
+    "conta": "4 − 1",
+    "apoioVisual": {
+      "objeto": "lapis",
+      "operacao": "−",
+      "a": 4,
+      "b": 1
+    }
+  },
+  {
+    "id": "MAT-SUB-1-06",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Quanto é 9 − 5?",
+    "alternativas": [
+      "5",
+      "3",
+      "4",
+      "14"
+    ],
+    "correta": 2,
+    "explicacao": "9 − 5 = 4. Tiramos 5 de 9 e contamos o que sobrou.",
+    "narracao": "Quanto é 9 menos 5?",
+    "narracaoExplicacao": "9 menos 5 é igual a 4. Tiramos 5 de 9 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "5",
+      "3",
+      "4",
+      "14"
+    ],
+    "conta": "9 − 5",
+    "apoioVisual": {
+      "objeto": "estrela",
+      "operacao": "−",
+      "a": 9,
+      "b": 5
+    }
+  },
+  {
+    "id": "MAT-SUB-2-01",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Quanto é 18 − 6?",
+    "alternativas": [
+      "13",
+      "11",
+      "12",
+      "24"
+    ],
+    "correta": 2,
+    "explicacao": "18 − 6 = 12. Tiramos 6 de 18 e contamos o que sobrou.",
+    "narracao": "Quanto é 18 menos 6?",
+    "narracaoExplicacao": "18 menos 6 é igual a 12. Tiramos 6 de 18 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "13",
+      "11",
+      "12",
+      "24"
+    ],
+    "conta": "18 − 6",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-2-02",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Havia 25 balões na festa. Estouraram 4. Quantos balões sobraram?",
+    "alternativas": [
+      "22",
+      "20",
+      "29",
+      "21"
+    ],
+    "correta": 3,
+    "explicacao": "25 − 4 = 21. Tiramos 4 de 25 e contamos o que sobrou.",
+    "narracao": "Havia 25 balões na festa. Estouraram 4. Quantos balões sobraram?",
+    "narracaoExplicacao": "25 menos 4 é igual a 21. Tiramos 4 de 25 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "22",
+      "20",
+      "29",
+      "21"
+    ],
+    "conta": "25 − 4",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-2-03",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Clara tinha 37 figurinhas e deu 12 para a irmã. Quantas figurinhas ficaram com Clara?",
+    "alternativas": [
+      "25",
+      "26",
+      "24",
+      "49"
+    ],
+    "correta": 0,
+    "explicacao": "37 − 12 = 25. Tiramos 12 de 37 e contamos o que sobrou.",
+    "narracao": "Clara tinha 37 figurinhas e deu 12 para a irmã. Quantas figurinhas ficaram com Clara?",
+    "narracaoExplicacao": "37 menos 12 é igual a 25. Tiramos 12 de 37 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "25",
+      "26",
+      "24",
+      "49"
+    ],
+    "conta": "37 − 12",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-2-04",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Quanto é 49 − 23?",
+    "alternativas": [
+      "27",
+      "26",
+      "25",
+      "72"
+    ],
+    "correta": 1,
+    "explicacao": "49 − 23 = 26. Tiramos 23 de 49 e contamos o que sobrou.",
+    "narracao": "Quanto é 49 menos 23?",
+    "narracaoExplicacao": "49 menos 23 é igual a 26. Tiramos 23 de 49 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "27",
+      "26",
+      "25",
+      "72"
+    ],
+    "conta": "49 − 23",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-2-05",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "A estante tinha 30 livros. Os alunos pegaram 10. Quantos livros ficaram na estante?",
+    "alternativas": [
+      "21",
+      "19",
+      "20",
+      "40"
+    ],
+    "correta": 2,
+    "explicacao": "30 − 10 = 20. Tiramos 10 de 30 e contamos o que sobrou.",
+    "narracao": "A estante tinha 30 livros. Os alunos pegaram 10. Quantos livros ficaram na estante?",
+    "narracaoExplicacao": "30 menos 10 é igual a 20. Tiramos 10 de 30 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "21",
+      "19",
+      "20",
+      "40"
+    ],
+    "conta": "30 − 10",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-2-06",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Um pacote tinha 45 balas. Foram comidas 15. Quantas balas sobraram?",
+    "alternativas": [
+      "31",
+      "29",
+      "60",
+      "30"
+    ],
+    "correta": 3,
+    "explicacao": "45 − 15 = 30. Tiramos 15 de 45 e contamos o que sobrou.",
+    "narracao": "Um pacote tinha 45 balas. Foram comidas 15. Quantas balas sobraram?",
+    "narracaoExplicacao": "45 menos 15 é igual a 30. Tiramos 15 de 45 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "31",
+      "29",
+      "60",
+      "30"
+    ],
+    "conta": "45 − 15",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-3-01",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Quanto é 52 − 27?",
+    "alternativas": [
+      "26",
+      "24",
+      "79",
+      "25"
+    ],
+    "correta": 3,
+    "explicacao": "52 − 27 = 25. Tiramos 27 de 52 e contamos o que sobrou.",
+    "narracao": "Quanto é 52 menos 27?",
+    "narracaoExplicacao": "52 menos 27 é igual a 25. Tiramos 27 de 52 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "26",
+      "24",
+      "79",
+      "25"
+    ],
+    "conta": "52 − 27",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-3-02",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "A turma tinha 40 lápis. Usou 18. Quantos lápis ainda restam?",
+    "alternativas": [
+      "22",
+      "23",
+      "21",
+      "58"
+    ],
+    "correta": 0,
+    "explicacao": "40 − 18 = 22. Tiramos 18 de 40 e contamos o que sobrou.",
+    "narracao": "A turma tinha 40 lápis. Usou 18. Quantos lápis ainda restam?",
+    "narracaoExplicacao": "40 menos 18 é igual a 22. Tiramos 18 de 40 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "22",
+      "23",
+      "21",
+      "58"
+    ],
+    "conta": "40 − 18",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-3-03",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Um livro tem 63 páginas. Ana já leu 35. Quantas páginas faltam para ela terminar?",
+    "alternativas": [
+      "29",
+      "28",
+      "27",
+      "98"
+    ],
+    "correta": 1,
+    "explicacao": "63 − 35 = 28. Tiramos 35 de 63 e contamos o que sobrou.",
+    "narracao": "Um livro tem 63 páginas. Ana já leu 35. Quantas páginas faltam para ela terminar?",
+    "narracaoExplicacao": "63 menos 35 é igual a 28. Tiramos 35 de 63 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "29",
+      "28",
+      "27",
+      "98"
+    ],
+    "conta": "63 − 35",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-3-04",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Quanto é 71 − 45?",
+    "alternativas": [
+      "27",
+      "25",
+      "26",
+      "116"
+    ],
+    "correta": 2,
+    "explicacao": "71 − 45 = 26. Tiramos 45 de 71 e contamos o que sobrou.",
+    "narracao": "Quanto é 71 menos 45?",
+    "narracaoExplicacao": "71 menos 45 é igual a 26. Tiramos 45 de 71 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "27",
+      "25",
+      "26",
+      "116"
+    ],
+    "conta": "71 − 45",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-3-05",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Joana tinha 50 figurinhas. Deu 12 para Rui e 8 para Bia. Quantas figurinhas ficaram com Joana?",
+    "alternativas": [
+      "31",
+      "29",
+      "62",
+      "30"
+    ],
+    "correta": 3,
+    "explicacao": "50 − 12 − 8 = 30. Primeiro tiramos 12 e sobram 38. Depois tiramos 8 e sobram 30.",
+    "narracao": "Joana tinha 50 figurinhas. Deu 12 para Rui e 8 para Bia. Quantas figurinhas ficaram com Joana?",
+    "narracaoExplicacao": "50 menos 12 menos 8 é igual a 30. Primeiro tiramos 12 e sobram 38. Depois tiramos 8 e sobram 30.",
+    "narracaoAlternativas": [
+      "31",
+      "29",
+      "62",
+      "30"
+    ],
+    "conta": "50 − 12 − 8",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-3-06",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "No estacionamento havia 34 carros. Saíram 19. Quantos carros ficaram?",
+    "alternativas": [
+      "15",
+      "16",
+      "14",
+      "53"
+    ],
+    "correta": 0,
+    "explicacao": "34 − 19 = 15. Tiramos 19 de 34 e contamos o que sobrou.",
+    "narracao": "No estacionamento havia 34 carros. Saíram 19. Quantos carros ficaram?",
+    "narracaoExplicacao": "34 menos 19 é igual a 15. Tiramos 19 de 34 e contamos o que sobrou.",
+    "narracaoAlternativas": [
+      "15",
+      "16",
+      "14",
+      "53"
+    ],
+    "conta": "34 − 19",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-1-01",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Há 2 pratos com 3 maçãs em cada um. Quantas maçãs há ao todo?",
+    "alternativas": [
+      "7",
+      "5",
+      "8",
+      "6"
+    ],
+    "correta": 3,
+    "explicacao": "2 × 3 = 6. São 2 grupos com 3 em cada um. Somando todos, dá 6.",
+    "narracao": "Há 2 pratos com 3 maçãs em cada um. Quantas maçãs há ao todo?",
+    "narracaoExplicacao": "2 vezes 3 é igual a 6. São 2 grupos com 3 em cada um. Somando todos, dá 6.",
+    "narracaoAlternativas": [
+      "7",
+      "5",
+      "8",
+      "6"
+    ],
+    "conta": "2 × 3",
+    "apoioVisual": {
+      "objeto": "maca",
+      "operacao": "×",
+      "a": 2,
+      "b": 3
+    }
+  },
+  {
+    "id": "MAT-MUL-1-02",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "São 3 vasos com 2 flores em cada um. Quantas flores há ao todo?",
+    "alternativas": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ],
+    "correta": 0,
+    "explicacao": "3 × 2 = 6. São 3 grupos com 2 em cada um. Somando todos, dá 6.",
+    "narracao": "São 3 vasos com 2 flores em cada um. Quantas flores há ao todo?",
+    "narracaoExplicacao": "3 vezes 2 é igual a 6. São 3 grupos com 2 em cada um. Somando todos, dá 6.",
+    "narracaoAlternativas": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ],
+    "conta": "3 × 2",
+    "apoioVisual": {
+      "objeto": "flor",
+      "operacao": "×",
+      "a": 3,
+      "b": 2
+    }
+  },
+  {
+    "id": "MAT-MUL-1-03",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Bia tem 2 caixas com 5 lápis em cada uma. Quantos lápis há ao todo?",
+    "alternativas": [
+      "11",
+      "10",
+      "9",
+      "7"
+    ],
+    "correta": 1,
+    "explicacao": "2 × 5 = 10. São 2 grupos com 5 em cada um. Somando todos, dá 10.",
+    "narracao": "Bia tem 2 caixas com 5 lápis em cada uma. Quantos lápis há ao todo?",
+    "narracaoExplicacao": "2 vezes 5 é igual a 10. São 2 grupos com 5 em cada um. Somando todos, dá 10.",
+    "narracaoAlternativas": [
+      "11",
+      "10",
+      "9",
+      "7"
+    ],
+    "conta": "2 × 5",
+    "apoioVisual": {
+      "objeto": "lapis",
+      "operacao": "×",
+      "a": 2,
+      "b": 5
+    }
+  },
+  {
+    "id": "MAT-MUL-1-04",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Há 4 aquários com 2 peixes em cada um. Quantos peixes há ao todo?",
+    "alternativas": [
+      "9",
+      "7",
+      "8",
+      "6"
+    ],
+    "correta": 2,
+    "explicacao": "4 × 2 = 8. São 4 grupos com 2 em cada um. Somando todos, dá 8.",
+    "narracao": "Há 4 aquários com 2 peixes em cada um. Quantos peixes há ao todo?",
+    "narracaoExplicacao": "4 vezes 2 é igual a 8. São 4 grupos com 2 em cada um. Somando todos, dá 8.",
+    "narracaoAlternativas": [
+      "9",
+      "7",
+      "8",
+      "6"
+    ],
+    "conta": "4 × 2",
+    "apoioVisual": {
+      "objeto": "peixe",
+      "operacao": "×",
+      "a": 4,
+      "b": 2
+    }
+  },
+  {
+    "id": "MAT-MUL-1-05",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Quanto é 3 × 3?",
+    "alternativas": [
+      "10",
+      "8",
+      "6",
+      "9"
+    ],
+    "correta": 3,
+    "explicacao": "3 × 3 = 9. São 3 grupos com 3 em cada um. Somando todos, dá 9.",
+    "narracao": "Quanto é 3 vezes 3?",
+    "narracaoExplicacao": "3 vezes 3 é igual a 9. São 3 grupos com 3 em cada um. Somando todos, dá 9.",
+    "narracaoAlternativas": [
+      "10",
+      "8",
+      "6",
+      "9"
+    ],
+    "conta": "3 × 3",
+    "apoioVisual": {
+      "objeto": "estrela",
+      "operacao": "×",
+      "a": 3,
+      "b": 3
+    }
+  },
+  {
+    "id": "MAT-MUL-1-06",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "São 5 crianças e cada uma tem 1 bola. Quantas bolas há ao todo?",
+    "alternativas": [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "correta": 0,
+    "explicacao": "5 × 1 = 5. São 5 grupos com 1 em cada um. Somando todos, dá 5.",
+    "narracao": "São 5 crianças e cada uma tem 1 bola. Quantas bolas há ao todo?",
+    "narracaoExplicacao": "5 vezes 1 é igual a 5. São 5 grupos com 1 em cada um. Somando todos, dá 5.",
+    "narracaoAlternativas": [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "conta": "5 × 1",
+    "apoioVisual": {
+      "objeto": "bola",
+      "operacao": "×",
+      "a": 5,
+      "b": 1
+    }
+  },
+  {
+    "id": "MAT-MUL-2-01",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Quanto é 3 × 7?",
+    "alternativas": [
+      "21",
+      "22",
+      "20",
+      "10"
+    ],
+    "correta": 0,
+    "explicacao": "3 × 7 = 21. São 3 grupos com 7 em cada um. Somando todos, dá 21.",
+    "narracao": "Quanto é 3 vezes 7?",
+    "narracaoExplicacao": "3 vezes 7 é igual a 21. São 3 grupos com 7 em cada um. Somando todos, dá 21.",
+    "narracaoAlternativas": [
+      "21",
+      "22",
+      "20",
+      "10"
+    ],
+    "conta": "3 × 7",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-2-02",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Uma mesa tem 4 pernas. Quantas pernas têm 6 mesas?",
+    "alternativas": [
+      "25",
+      "24",
+      "23",
+      "10"
+    ],
+    "correta": 1,
+    "explicacao": "6 × 4 = 24. São 6 grupos com 4 em cada um. Somando todos, dá 24.",
+    "narracao": "Uma mesa tem 4 pernas. Quantas pernas têm 6 mesas?",
+    "narracaoExplicacao": "6 vezes 4 é igual a 24. São 6 grupos com 4 em cada um. Somando todos, dá 24.",
+    "narracaoAlternativas": [
+      "25",
+      "24",
+      "23",
+      "10"
+    ],
+    "conta": "6 × 4",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-2-03",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Quanto é 5 × 8?",
+    "alternativas": [
+      "41",
+      "39",
+      "40",
+      "13"
+    ],
+    "correta": 2,
+    "explicacao": "5 × 8 = 40. São 5 grupos com 8 em cada um. Somando todos, dá 40.",
+    "narracao": "Quanto é 5 vezes 8?",
+    "narracaoExplicacao": "5 vezes 8 é igual a 40. São 5 grupos com 8 em cada um. Somando todos, dá 40.",
+    "narracaoAlternativas": [
+      "41",
+      "39",
+      "40",
+      "13"
+    ],
+    "conta": "5 × 8",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-2-04",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Um par de meias tem 2 meias. Quantas meias há em 9 pares?",
+    "alternativas": [
+      "19",
+      "17",
+      "11",
+      "18"
+    ],
+    "correta": 3,
+    "explicacao": "9 × 2 = 18. São 9 grupos com 2 em cada um. Somando todos, dá 18.",
+    "narracao": "Um par de meias tem 2 meias. Quantas meias há em 9 pares?",
+    "narracaoExplicacao": "9 vezes 2 é igual a 18. São 9 grupos com 2 em cada um. Somando todos, dá 18.",
+    "narracaoAlternativas": [
+      "19",
+      "17",
+      "11",
+      "18"
+    ],
+    "conta": "9 × 2",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-2-05",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Quanto é 4 × 8?",
+    "alternativas": [
+      "32",
+      "33",
+      "31",
+      "12"
+    ],
+    "correta": 0,
+    "explicacao": "4 × 8 = 32. São 4 grupos com 8 em cada um. Somando todos, dá 32.",
+    "narracao": "Quanto é 4 vezes 8?",
+    "narracaoExplicacao": "4 vezes 8 é igual a 32. São 4 grupos com 8 em cada um. Somando todos, dá 32.",
+    "narracaoAlternativas": [
+      "32",
+      "33",
+      "31",
+      "12"
+    ],
+    "conta": "4 × 8",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-2-06",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Cada mão tem 5 dedos. Quantos dedos há em 7 mãos?",
+    "alternativas": [
+      "36",
+      "35",
+      "34",
+      "12"
+    ],
+    "correta": 1,
+    "explicacao": "7 × 5 = 35. São 7 grupos com 5 em cada um. Somando todos, dá 35.",
+    "narracao": "Cada mão tem 5 dedos. Quantos dedos há em 7 mãos?",
+    "narracaoExplicacao": "7 vezes 5 é igual a 35. São 7 grupos com 5 em cada um. Somando todos, dá 35.",
+    "narracaoAlternativas": [
+      "36",
+      "35",
+      "34",
+      "12"
+    ],
+    "conta": "7 × 5",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-3-01",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Uma caixa tem 6 ovos. Quantos ovos há em 4 caixas?",
+    "alternativas": [
+      "25",
+      "24",
+      "23",
+      "10"
+    ],
+    "correta": 1,
+    "explicacao": "4 × 6 = 24. São 4 grupos com 6 em cada um. Somando todos, dá 24.",
+    "narracao": "Uma caixa tem 6 ovos. Quantos ovos há em 4 caixas?",
+    "narracaoExplicacao": "4 vezes 6 é igual a 24. São 4 grupos com 6 em cada um. Somando todos, dá 24.",
+    "narracaoAlternativas": [
+      "25",
+      "24",
+      "23",
+      "10"
+    ],
+    "conta": "4 × 6",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-3-02",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Quanto é 5 × 7?",
+    "alternativas": [
+      "36",
+      "34",
+      "35",
+      "12"
+    ],
+    "correta": 2,
+    "explicacao": "5 × 7 = 35. São 5 grupos com 7 em cada um. Somando todos, dá 35.",
+    "narracao": "Quanto é 5 vezes 7?",
+    "narracaoExplicacao": "5 vezes 7 é igual a 35. São 5 grupos com 7 em cada um. Somando todos, dá 35.",
+    "narracaoAlternativas": [
+      "36",
+      "34",
+      "35",
+      "12"
+    ],
+    "conta": "5 × 7",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-3-03",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Cada mesa da sala tem 4 cadeiras. São 9 mesas. Quantas cadeiras há ao todo?",
+    "alternativas": [
+      "37",
+      "35",
+      "13",
+      "36"
+    ],
+    "correta": 3,
+    "explicacao": "9 × 4 = 36. São 9 grupos com 4 em cada um. Somando todos, dá 36.",
+    "narracao": "Cada mesa da sala tem 4 cadeiras. São 9 mesas. Quantas cadeiras há ao todo?",
+    "narracaoExplicacao": "9 vezes 4 é igual a 36. São 9 grupos com 4 em cada um. Somando todos, dá 36.",
+    "narracaoAlternativas": [
+      "37",
+      "35",
+      "13",
+      "36"
+    ],
+    "conta": "9 × 4",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-3-04",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Quanto é 3 × 9?",
+    "alternativas": [
+      "27",
+      "28",
+      "26",
+      "12"
+    ],
+    "correta": 0,
+    "explicacao": "3 × 9 = 27. São 3 grupos com 9 em cada um. Somando todos, dá 27.",
+    "narracao": "Quanto é 3 vezes 9?",
+    "narracaoExplicacao": "3 vezes 9 é igual a 27. São 3 grupos com 9 em cada um. Somando todos, dá 27.",
+    "narracaoAlternativas": [
+      "27",
+      "28",
+      "26",
+      "12"
+    ],
+    "conta": "3 × 9",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-3-05",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Rita comprou 3 pacotes com 5 balas em cada um e ganhou mais 4 balas. Quantas balas ela tem?",
+    "alternativas": [
+      "20",
+      "19",
+      "18",
+      "8"
+    ],
+    "correta": 1,
+    "explicacao": "3 × 5 = 15 balas nos pacotes. Depois, 15 + 4 = 19 balas.",
+    "narracao": "Rita comprou 3 pacotes com 5 balas em cada um e ganhou mais 4 balas. Quantas balas ela tem?",
+    "narracaoExplicacao": "3 vezes 5 é igual a 15 balas nos pacotes. Depois, 15 mais 4 é igual a 19 balas.",
+    "narracaoAlternativas": [
+      "20",
+      "19",
+      "18",
+      "8"
+    ],
+    "conta": "3 × 5 + 4",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-3-06",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Uma aranha tem 8 patas. Quantas patas têm 5 aranhas?",
+    "alternativas": [
+      "41",
+      "39",
+      "40",
+      "13"
+    ],
+    "correta": 2,
+    "explicacao": "5 × 8 = 40. São 5 grupos com 8 em cada um. Somando todos, dá 40.",
+    "narracao": "Uma aranha tem 8 patas. Quantas patas têm 5 aranhas?",
+    "narracaoExplicacao": "5 vezes 8 é igual a 40. São 5 grupos com 8 em cada um. Somando todos, dá 40.",
+    "narracaoAlternativas": [
+      "41",
+      "39",
+      "40",
+      "13"
+    ],
+    "conta": "5 × 8",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-1-01",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Ana quer dividir 6 maçãs igualmente entre 2 amigos. Quantas maçãs cada um ganha?",
+    "alternativas": [
+      "4",
+      "2",
+      "5",
+      "3"
+    ],
+    "correta": 3,
+    "explicacao": "6 ÷ 2 = 3. Repartindo 6 em 2 partes iguais, cada parte fica com 3.",
+    "narracao": "Ana quer dividir 6 maçãs igualmente entre 2 amigos. Quantas maçãs cada um ganha?",
+    "narracaoExplicacao": "6 dividido por 2 é igual a 3. Repartindo 6 em 2 partes iguais, cada parte fica com 3.",
+    "narracaoAlternativas": [
+      "4",
+      "2",
+      "5",
+      "3"
+    ],
+    "conta": "6 ÷ 2",
+    "apoioVisual": {
+      "objeto": "maca",
+      "operacao": "÷",
+      "a": 6,
+      "b": 2
+    }
+  },
+  {
+    "id": "MAT-DIV-1-02",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "São 8 bolas para guardar em 2 caixas, com a mesma quantidade em cada uma. Quantas bolas vão em cada caixa?",
+    "alternativas": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "correta": 0,
+    "explicacao": "8 ÷ 2 = 4. Repartindo 8 em 2 partes iguais, cada parte fica com 4.",
+    "narracao": "São 8 bolas para guardar em 2 caixas, com a mesma quantidade em cada uma. Quantas bolas vão em cada caixa?",
+    "narracaoExplicacao": "8 dividido por 2 é igual a 4. Repartindo 8 em 2 partes iguais, cada parte fica com 4.",
+    "narracaoAlternativas": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "conta": "8 ÷ 2",
+    "apoioVisual": {
+      "objeto": "bola",
+      "operacao": "÷",
+      "a": 8,
+      "b": 2
+    }
+  },
+  {
+    "id": "MAT-DIV-1-03",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Lia tem 9 flores para colocar em 3 vasos iguais. Quantas flores vão em cada vaso?",
+    "alternativas": [
+      "4",
+      "3",
+      "2",
+      "6"
+    ],
+    "correta": 1,
+    "explicacao": "9 ÷ 3 = 3. Repartindo 9 em 3 partes iguais, cada parte fica com 3.",
+    "narracao": "Lia tem 9 flores para colocar em 3 vasos iguais. Quantas flores vão em cada vaso?",
+    "narracaoExplicacao": "9 dividido por 3 é igual a 3. Repartindo 9 em 3 partes iguais, cada parte fica com 3.",
+    "narracaoAlternativas": [
+      "4",
+      "3",
+      "2",
+      "6"
+    ],
+    "conta": "9 ÷ 3",
+    "apoioVisual": {
+      "objeto": "flor",
+      "operacao": "÷",
+      "a": 9,
+      "b": 3
+    }
+  },
+  {
+    "id": "MAT-DIV-1-04",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "São 10 lápis divididos igualmente entre 5 crianças. Quantos lápis cada criança recebe?",
+    "alternativas": [
+      "3",
+      "1",
+      "2",
+      "5"
+    ],
+    "correta": 2,
+    "explicacao": "10 ÷ 5 = 2. Repartindo 10 em 5 partes iguais, cada parte fica com 2.",
+    "narracao": "São 10 lápis divididos igualmente entre 5 crianças. Quantos lápis cada criança recebe?",
+    "narracaoExplicacao": "10 dividido por 5 é igual a 2. Repartindo 10 em 5 partes iguais, cada parte fica com 2.",
+    "narracaoAlternativas": [
+      "3",
+      "1",
+      "2",
+      "5"
+    ],
+    "conta": "10 ÷ 5",
+    "apoioVisual": {
+      "objeto": "lapis",
+      "operacao": "÷",
+      "a": 10,
+      "b": 5
+    }
+  },
+  {
+    "id": "MAT-DIV-1-05",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "São 4 peixes divididos igualmente em 2 aquários. Quantos peixes ficam em cada aquário?",
+    "alternativas": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "correta": 3,
+    "explicacao": "4 ÷ 2 = 2. Repartindo 4 em 2 partes iguais, cada parte fica com 2.",
+    "narracao": "São 4 peixes divididos igualmente em 2 aquários. Quantos peixes ficam em cada aquário?",
+    "narracaoExplicacao": "4 dividido por 2 é igual a 2. Repartindo 4 em 2 partes iguais, cada parte fica com 2.",
+    "narracaoAlternativas": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "conta": "4 ÷ 2",
+    "apoioVisual": {
+      "objeto": "peixe",
+      "operacao": "÷",
+      "a": 4,
+      "b": 2
+    }
+  },
+  {
+    "id": "MAT-DIV-1-06",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Quanto é 6 ÷ 3?",
+    "alternativas": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "correta": 0,
+    "explicacao": "6 ÷ 3 = 2. Repartindo 6 em 3 partes iguais, cada parte fica com 2.",
+    "narracao": "Quanto é 6 dividido por 3?",
+    "narracaoExplicacao": "6 dividido por 3 é igual a 2. Repartindo 6 em 3 partes iguais, cada parte fica com 2.",
+    "narracaoAlternativas": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "conta": "6 ÷ 3",
+    "apoioVisual": {
+      "objeto": "estrela",
+      "operacao": "÷",
+      "a": 6,
+      "b": 3
+    }
+  },
+  {
+    "id": "MAT-DIV-2-01",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Quanto é 20 ÷ 4?",
+    "alternativas": [
+      "5",
+      "6",
+      "4",
+      "16"
+    ],
+    "correta": 0,
+    "explicacao": "20 ÷ 4 = 5. Repartindo 20 em 4 partes iguais, cada parte fica com 5.",
+    "narracao": "Quanto é 20 dividido por 4?",
+    "narracaoExplicacao": "20 dividido por 4 é igual a 5. Repartindo 20 em 4 partes iguais, cada parte fica com 5.",
+    "narracaoAlternativas": [
+      "5",
+      "6",
+      "4",
+      "16"
+    ],
+    "conta": "20 ÷ 4",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-2-02",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Os 24 alunos formaram 3 grupos iguais. Quantos alunos há em cada grupo?",
+    "alternativas": [
+      "9",
+      "8",
+      "7",
+      "21"
+    ],
+    "correta": 1,
+    "explicacao": "24 ÷ 3 = 8. Repartindo 24 em 3 partes iguais, cada parte fica com 8.",
+    "narracao": "Os 24 alunos formaram 3 grupos iguais. Quantos alunos há em cada grupo?",
+    "narracaoExplicacao": "24 dividido por 3 é igual a 8. Repartindo 24 em 3 partes iguais, cada parte fica com 8.",
+    "narracaoAlternativas": [
+      "9",
+      "8",
+      "7",
+      "21"
+    ],
+    "conta": "24 ÷ 3",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-2-03",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Quanto é 30 ÷ 5?",
+    "alternativas": [
+      "7",
+      "5",
+      "6",
+      "25"
+    ],
+    "correta": 2,
+    "explicacao": "30 ÷ 5 = 6. Repartindo 30 em 5 partes iguais, cada parte fica com 6.",
+    "narracao": "Quanto é 30 dividido por 5?",
+    "narracaoExplicacao": "30 dividido por 5 é igual a 6. Repartindo 30 em 5 partes iguais, cada parte fica com 6.",
+    "narracaoAlternativas": [
+      "7",
+      "5",
+      "6",
+      "25"
+    ],
+    "conta": "30 ÷ 5",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-2-04",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Foram colocadas 18 laranjas em 2 cestas iguais. Quantas laranjas há em cada cesta?",
+    "alternativas": [
+      "10",
+      "8",
+      "16",
+      "9"
+    ],
+    "correta": 3,
+    "explicacao": "18 ÷ 2 = 9. Repartindo 18 em 2 partes iguais, cada parte fica com 9.",
+    "narracao": "Foram colocadas 18 laranjas em 2 cestas iguais. Quantas laranjas há em cada cesta?",
+    "narracaoExplicacao": "18 dividido por 2 é igual a 9. Repartindo 18 em 2 partes iguais, cada parte fica com 9.",
+    "narracaoAlternativas": [
+      "10",
+      "8",
+      "16",
+      "9"
+    ],
+    "conta": "18 ÷ 2",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-2-05",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Quanto é 28 ÷ 4?",
+    "alternativas": [
+      "7",
+      "8",
+      "6",
+      "24"
+    ],
+    "correta": 0,
+    "explicacao": "28 ÷ 4 = 7. Repartindo 28 em 4 partes iguais, cada parte fica com 7.",
+    "narracao": "Quanto é 28 dividido por 4?",
+    "narracaoExplicacao": "28 dividido por 4 é igual a 7. Repartindo 28 em 4 partes iguais, cada parte fica com 7.",
+    "narracaoAlternativas": [
+      "7",
+      "8",
+      "6",
+      "24"
+    ],
+    "conta": "28 ÷ 4",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-2-06",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Foram repartidos 35 lápis entre 5 estojos iguais. Quantos lápis há em cada estojo?",
+    "alternativas": [
+      "8",
+      "7",
+      "6",
+      "30"
+    ],
+    "correta": 1,
+    "explicacao": "35 ÷ 5 = 7. Repartindo 35 em 5 partes iguais, cada parte fica com 7.",
+    "narracao": "Foram repartidos 35 lápis entre 5 estojos iguais. Quantos lápis há em cada estojo?",
+    "narracaoExplicacao": "35 dividido por 5 é igual a 7. Repartindo 35 em 5 partes iguais, cada parte fica com 7.",
+    "narracaoAlternativas": [
+      "8",
+      "7",
+      "6",
+      "30"
+    ],
+    "conta": "35 ÷ 5",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-3-01",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "As 24 figurinhas foram divididas igualmente entre 4 amigos. Quantas figurinhas cada um recebeu?",
+    "alternativas": [
+      "7",
+      "6",
+      "5",
+      "20"
+    ],
+    "correta": 1,
+    "explicacao": "24 ÷ 4 = 6. Repartindo 24 em 4 partes iguais, cada parte fica com 6.",
+    "narracao": "As 24 figurinhas foram divididas igualmente entre 4 amigos. Quantas figurinhas cada um recebeu?",
+    "narracaoExplicacao": "24 dividido por 4 é igual a 6. Repartindo 24 em 4 partes iguais, cada parte fica com 6.",
+    "narracaoAlternativas": [
+      "7",
+      "6",
+      "5",
+      "20"
+    ],
+    "conta": "24 ÷ 4",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-3-02",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Quanto é 36 ÷ 4?",
+    "alternativas": [
+      "10",
+      "8",
+      "9",
+      "32"
+    ],
+    "correta": 2,
+    "explicacao": "36 ÷ 4 = 9. Repartindo 36 em 4 partes iguais, cada parte fica com 9.",
+    "narracao": "Quanto é 36 dividido por 4?",
+    "narracaoExplicacao": "36 dividido por 4 é igual a 9. Repartindo 36 em 4 partes iguais, cada parte fica com 9.",
+    "narracaoAlternativas": [
+      "10",
+      "8",
+      "9",
+      "32"
+    ],
+    "conta": "36 ÷ 4",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-3-03",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Os 45 alunos vão sentar em 5 fileiras iguais. Quantos alunos ficam em cada fileira?",
+    "alternativas": [
+      "10",
+      "8",
+      "40",
+      "9"
+    ],
+    "correta": 3,
+    "explicacao": "45 ÷ 5 = 9. Repartindo 45 em 5 partes iguais, cada parte fica com 9.",
+    "narracao": "Os 45 alunos vão sentar em 5 fileiras iguais. Quantos alunos ficam em cada fileira?",
+    "narracaoExplicacao": "45 dividido por 5 é igual a 9. Repartindo 45 em 5 partes iguais, cada parte fica com 9.",
+    "narracaoAlternativas": [
+      "10",
+      "8",
+      "40",
+      "9"
+    ],
+    "conta": "45 ÷ 5",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-3-04",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Quanto é 32 ÷ 4?",
+    "alternativas": [
+      "8",
+      "9",
+      "7",
+      "28"
+    ],
+    "correta": 0,
+    "explicacao": "32 ÷ 4 = 8. Repartindo 32 em 4 partes iguais, cada parte fica com 8.",
+    "narracao": "Quanto é 32 dividido por 4?",
+    "narracaoExplicacao": "32 dividido por 4 é igual a 8. Repartindo 32 em 4 partes iguais, cada parte fica com 8.",
+    "narracaoAlternativas": [
+      "8",
+      "9",
+      "7",
+      "28"
+    ],
+    "conta": "32 ÷ 4",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-3-05",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Foram guardados 40 lápis em caixas com 5 lápis cada. Quantas caixas foram usadas?",
+    "alternativas": [
+      "9",
+      "8",
+      "7",
+      "35"
+    ],
+    "correta": 1,
+    "explicacao": "40 ÷ 5 = 8. Fazendo grupos de 5 lápis, formamos 8 caixas.",
+    "narracao": "Foram guardados 40 lápis em caixas com 5 lápis cada. Quantas caixas foram usadas?",
+    "narracaoExplicacao": "40 dividido por 5 é igual a 8. Fazendo grupos de 5 lápis, formamos 8 caixas.",
+    "narracaoAlternativas": [
+      "9",
+      "8",
+      "7",
+      "35"
+    ],
+    "conta": "40 ÷ 5",
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-3-06",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "A mãe tinha 30 biscoitos e dividiu igualmente entre 3 filhos. Quantos biscoitos cada filho ganhou?",
+    "alternativas": [
+      "11",
+      "9",
+      "10",
+      "27"
+    ],
+    "correta": 2,
+    "explicacao": "30 ÷ 3 = 10. Repartindo 30 em 3 partes iguais, cada parte fica com 10.",
+    "narracao": "A mãe tinha 30 biscoitos e dividiu igualmente entre 3 filhos. Quantos biscoitos cada filho ganhou?",
+    "narracaoExplicacao": "30 dividido por 3 é igual a 10. Repartindo 30 em 3 partes iguais, cada parte fica com 10.",
+    "narracaoAlternativas": [
+      "11",
+      "9",
+      "10",
+      "27"
+    ],
+    "conta": "30 ÷ 3",
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-1-01",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Na frase \"O menino corre no parque\", qual palavra mostra uma ação?",
+    "alternativas": [
+      "menino",
+      "corre",
+      "parque",
+      "no"
+    ],
+    "correta": 1,
+    "explicacao": "Correr é uma ação. Palavras que mostram ações são verbos.",
+    "narracao": "Na frase O menino corre no parque, qual palavra mostra uma ação?",
+    "narracaoExplicacao": "Correr é uma ação. Palavras que mostram ações são verbos.",
+    "narracaoAlternativas": [
+      "menino",
+      "corre",
+      "parque",
+      "no"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-1-02",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual destas palavras é uma ação?",
+    "alternativas": [
+      "bola",
+      "casa",
+      "pular",
+      "azul"
+    ],
+    "correta": 2,
+    "explicacao": "Pular é algo que a gente faz. Por isso, é um verbo.",
+    "narracao": "Qual destas palavras é uma ação?",
+    "narracaoExplicacao": "Pular é algo que a gente faz. Por isso, é um verbo.",
+    "narracaoAlternativas": [
+      "bola",
+      "casa",
+      "pular",
+      "azul"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-1-03",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "\"Ontem eu brinquei.\" Quando isso aconteceu?",
+    "alternativas": [
+      "Está acontecendo (presente)",
+      "Ainda vai acontecer (futuro)",
+      "Nunca acontece",
+      "Já aconteceu (passado)"
+    ],
+    "correta": 3,
+    "explicacao": "A palavra \"ontem\" mostra que a ação já aconteceu. É o passado.",
+    "narracao": "Ontem eu brinquei. Quando isso aconteceu?",
+    "narracaoExplicacao": "A palavra ontem mostra que a ação já aconteceu. É o passado.",
+    "narracaoAlternativas": [
+      "Está acontecendo (presente)",
+      "Ainda vai acontecer (futuro)",
+      "Nunca acontece",
+      "Já aconteceu (passado)"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-1-04",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "\"Amanhã eu vou nadar.\" Quando isso vai acontecer?",
+    "alternativas": [
+      "Ainda vai acontecer (futuro)",
+      "Já aconteceu (passado)",
+      "Está acontecendo (presente)",
+      "Nunca acontece"
+    ],
+    "correta": 0,
+    "explicacao": "A palavra \"amanhã\" mostra que a ação ainda vai acontecer. É o futuro.",
+    "narracao": "Amanhã eu vou nadar. Quando isso vai acontecer?",
+    "narracaoExplicacao": "A palavra amanhã mostra que a ação ainda vai acontecer. É o futuro.",
+    "narracaoAlternativas": [
+      "Ainda vai acontecer (futuro)",
+      "Já aconteceu (passado)",
+      "Está acontecendo (presente)",
+      "Nunca acontece"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-1-05",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Complete: Hoje eu ___ suco.",
+    "alternativas": [
+      "bebi",
+      "bebo",
+      "beberei",
+      "beberam"
+    ],
+    "correta": 1,
+    "explicacao": "\"Hoje\" pede o presente: eu bebo.",
+    "narracao": "Complete: Hoje eu espaço em branco suco.",
+    "narracaoExplicacao": "Hoje pede o presente: eu bebo.",
+    "narracaoAlternativas": [
+      "bebi",
+      "bebo",
+      "beberei",
+      "beberam"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-1-06",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Na frase \"A gata dorme no sofá\", qual palavra mostra uma ação?",
+    "alternativas": [
+      "gata",
+      "sofá",
+      "dorme",
+      "no"
+    ],
+    "correta": 2,
+    "explicacao": "Dormir é uma ação. \"Dorme\" é o verbo da frase.",
+    "narracao": "Na frase A gata dorme no sofá, qual palavra mostra uma ação?",
+    "narracaoExplicacao": "Dormir é uma ação. Dorme é o verbo da frase.",
+    "narracaoAlternativas": [
+      "gata",
+      "sofá",
+      "dorme",
+      "no"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-1-07",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Complete: Ontem eu ___ bolo.",
+    "alternativas": [
+      "como",
+      "comerei",
+      "comem",
+      "comi"
+    ],
+    "correta": 3,
+    "explicacao": "\"Ontem\" pede o passado: eu comi.",
+    "narracao": "Complete: Ontem eu espaço em branco bolo.",
+    "narracaoExplicacao": "Ontem pede o passado: eu comi.",
+    "narracaoAlternativas": [
+      "como",
+      "comerei",
+      "comem",
+      "comi"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-1-08",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual destas palavras é um verbo?",
+    "alternativas": [
+      "cantar",
+      "música",
+      "feliz",
+      "cadeira"
+    ],
+    "correta": 0,
+    "explicacao": "Cantar é uma ação. Verbos mostram ações.",
+    "narracao": "Qual destas palavras é um verbo?",
+    "narracaoExplicacao": "Cantar é uma ação. Verbos mostram ações.",
+    "narracaoAlternativas": [
+      "cantar",
+      "música",
+      "feliz",
+      "cadeira"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-2-01",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Complete: Nós ___ na escola.",
+    "alternativas": [
+      "estudo",
+      "estuda",
+      "estudamos",
+      "estudam"
+    ],
+    "correta": 2,
+    "explicacao": "Com \"nós\", o verbo termina em -mos: nós estudamos.",
+    "narracao": "Complete: Nós espaço em branco na escola.",
+    "narracaoExplicacao": "Com nós, o verbo termina em -mos: nós estudamos.",
+    "narracaoAlternativas": [
+      "estudo",
+      "estuda",
+      "estudamos",
+      "estudam"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-2-02",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Complete: Eles ___ muito rápido.",
+    "alternativas": [
+      "corro",
+      "corre",
+      "corremos",
+      "correm"
+    ],
+    "correta": 3,
+    "explicacao": "Com \"eles\", o verbo termina em -m: eles correm.",
+    "narracao": "Complete: Eles espaço em branco muito rápido.",
+    "narracaoExplicacao": "Com eles, o verbo termina em -m: eles correm.",
+    "narracaoAlternativas": [
+      "corro",
+      "corre",
+      "corremos",
+      "correm"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-2-03",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Complete: Ontem a professora ___ uma história.",
+    "alternativas": [
+      "contou",
+      "conta",
+      "contará",
+      "contaram"
+    ],
+    "correta": 0,
+    "explicacao": "\"Ontem\" pede o passado, e \"a professora\" é uma pessoa só: ela contou.",
+    "narracao": "Complete: Ontem a professora espaço em branco uma história.",
+    "narracaoExplicacao": "Ontem pede o passado, e a professora é uma pessoa só: ela contou.",
+    "narracaoAlternativas": [
+      "contou",
+      "conta",
+      "contará",
+      "contaram"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-2-04",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Complete: Amanhã eu ___ minha avó.",
+    "alternativas": [
+      "visitei",
+      "vou visitar",
+      "visitava",
+      "visitaram"
+    ],
+    "correta": 1,
+    "explicacao": "\"Amanhã\" pede o futuro: eu vou visitar.",
+    "narracao": "Complete: Amanhã eu espaço em branco minha avó.",
+    "narracaoExplicacao": "Amanhã pede o futuro: eu vou visitar.",
+    "narracaoAlternativas": [
+      "visitei",
+      "vou visitar",
+      "visitava",
+      "visitaram"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-2-05",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Qual frase está no passado?",
+    "alternativas": [
+      "Eu durmo cedo.",
+      "Eu vou dormir cedo.",
+      "Eu dormi cedo.",
+      "Eu dormirei cedo."
+    ],
+    "correta": 2,
+    "explicacao": "\"Dormi\" mostra uma ação que já aconteceu.",
+    "narracao": "Qual frase está no passado?",
+    "narracaoExplicacao": "Dormi mostra uma ação que já aconteceu.",
+    "narracaoAlternativas": [
+      "Eu durmo cedo.",
+      "Eu vou dormir cedo.",
+      "Eu dormi cedo.",
+      "Eu dormirei cedo."
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-2-06",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Qual frase está no futuro?",
+    "alternativas": [
+      "Nós viajamos ontem.",
+      "Nós estamos viajando.",
+      "Nós viajávamos muito.",
+      "Nós vamos viajar."
+    ],
+    "correta": 3,
+    "explicacao": "\"Vamos viajar\" mostra uma ação que ainda vai acontecer.",
+    "narracao": "Qual frase está no futuro?",
+    "narracaoExplicacao": "Vamos viajar mostra uma ação que ainda vai acontecer.",
+    "narracaoAlternativas": [
+      "Nós viajamos ontem.",
+      "Nós estamos viajando.",
+      "Nós viajávamos muito.",
+      "Nós vamos viajar."
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-2-07",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Complete: Você ___ bem de bicicleta.",
+    "alternativas": [
+      "anda",
+      "ando",
+      "andam",
+      "andamos"
+    ],
+    "correta": 0,
+    "explicacao": "Com \"você\", usamos a mesma forma de \"ele\": você anda.",
+    "narracao": "Complete: Você espaço em branco bem de bicicleta.",
+    "narracaoExplicacao": "Com você, usamos a mesma forma de ele: você anda.",
+    "narracaoAlternativas": [
+      "anda",
+      "ando",
+      "andam",
+      "andamos"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-2-08",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Complete: Ontem eu ___ corda.",
+    "alternativas": [
+      "pulo",
+      "pulei",
+      "pularei",
+      "pulam"
+    ],
+    "correta": 1,
+    "explicacao": "\"Ontem\" pede o passado: eu pulei.",
+    "narracao": "Complete: Ontem eu espaço em branco corda.",
+    "narracaoExplicacao": "Ontem pede o passado: eu pulei.",
+    "narracaoAlternativas": [
+      "pulo",
+      "pulei",
+      "pularei",
+      "pulam"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-3-01",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Complete: Os alunos ___ a lição amanhã.",
+    "alternativas": [
+      "fizeram",
+      "fez",
+      "faço",
+      "farão"
+    ],
+    "correta": 3,
+    "explicacao": "\"Amanhã\" pede o futuro, e \"os alunos\" são várias pessoas: eles farão.",
+    "narracao": "Complete: Os alunos espaço em branco a lição amanhã.",
+    "narracaoExplicacao": "Amanhã pede o futuro, e os alunos são várias pessoas: eles farão.",
+    "narracaoAlternativas": [
+      "fizeram",
+      "fez",
+      "faço",
+      "farão"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-3-02",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Qual é o verbo da frase \"Minha irmã escreveu uma carta bonita\"?",
+    "alternativas": [
+      "escreveu",
+      "carta",
+      "bonita",
+      "irmã"
+    ],
+    "correta": 0,
+    "explicacao": "\"Escreveu\" é a ação que a irmã fez.",
+    "narracao": "Qual é o verbo da frase Minha irmã escreveu uma carta bonita?",
+    "narracaoExplicacao": "Escreveu é a ação que a irmã fez.",
+    "narracaoAlternativas": [
+      "escreveu",
+      "carta",
+      "bonita",
+      "irmã"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-3-03",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Na frase \"Minha irmã escreveu uma carta\", o verbo está em qual tempo?",
+    "alternativas": [
+      "Presente",
+      "Passado",
+      "Futuro",
+      "A frase não tem verbo"
+    ],
+    "correta": 1,
+    "explicacao": "\"Escreveu\" mostra que a ação já aconteceu.",
+    "narracao": "Na frase Minha irmã escreveu uma carta, o verbo está em qual tempo?",
+    "narracaoExplicacao": "Escreveu mostra que a ação já aconteceu.",
+    "narracaoAlternativas": [
+      "Presente",
+      "Passado",
+      "Futuro",
+      "A frase não tem verbo"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-3-04",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Complete: Ontem eu e meu pai ___ uma pipa.",
+    "alternativas": [
+      "faremos",
+      "faz",
+      "fizemos",
+      "fizeram"
+    ],
+    "correta": 2,
+    "explicacao": "\"Eu e meu pai\" é o mesmo que \"nós\", e \"ontem\" pede o passado: nós fizemos.",
+    "narracao": "Complete: Ontem eu e meu pai espaço em branco uma pipa.",
+    "narracaoExplicacao": "Eu e meu pai é o mesmo que nós, e ontem pede o passado: nós fizemos.",
+    "narracaoAlternativas": [
+      "faremos",
+      "faz",
+      "fizemos",
+      "fizeram"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-3-05",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Complete: Tu ___ muito bem!",
+    "alternativas": [
+      "canto",
+      "cantamos",
+      "cantam",
+      "cantas"
+    ],
+    "correta": 3,
+    "explicacao": "Com \"tu\", o verbo termina em -s: tu cantas.",
+    "narracao": "Complete: Tu espaço em branco muito bem!",
+    "narracaoExplicacao": "Com tu, o verbo termina em -s: tu cantas.",
+    "narracaoAlternativas": [
+      "canto",
+      "cantamos",
+      "cantam",
+      "cantas"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-3-06",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Qual frase tem o verbo no presente?",
+    "alternativas": [
+      "A Lua brilha no céu.",
+      "A Lua brilhou ontem.",
+      "A Lua vai brilhar amanhã.",
+      "A Lua brilhará à noite."
+    ],
+    "correta": 0,
+    "explicacao": "\"Brilha\" mostra algo que acontece agora.",
+    "narracao": "Qual frase tem o verbo no presente?",
+    "narracaoExplicacao": "Brilha mostra algo que acontece agora.",
+    "narracaoAlternativas": [
+      "A Lua brilha no céu.",
+      "A Lua brilhou ontem.",
+      "A Lua vai brilhar amanhã.",
+      "A Lua brilhará à noite."
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-3-07",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Passe para o passado: \"Eu corro no parque.\"",
+    "alternativas": [
+      "Eu correrei no parque.",
+      "Eu corri no parque.",
+      "Eu vou correr no parque.",
+      "Eu corremos no parque."
+    ],
+    "correta": 1,
+    "explicacao": "No passado, \"eu corro\" vira \"eu corri\".",
+    "narracao": "Passe para o passado: Eu corro no parque.",
+    "narracaoExplicacao": "No passado, eu corro vira eu corri.",
+    "narracaoAlternativas": [
+      "Eu correrei no parque.",
+      "Eu corri no parque.",
+      "Eu vou correr no parque.",
+      "Eu corremos no parque."
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-VER-3-08",
+    "disciplina": "portugues",
+    "conteudo": "conjugacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Na frase \"Nós plantaremos flores\", quando a ação acontece?",
+    "alternativas": [
+      "No passado",
+      "No presente",
+      "No futuro",
+      "Nunca"
+    ],
+    "correta": 2,
+    "explicacao": "\"Plantaremos\" mostra uma ação que ainda vai acontecer.",
+    "narracao": "Na frase Nós plantaremos flores, quando a ação acontece?",
+    "narracaoExplicacao": "Plantaremos mostra uma ação que ainda vai acontecer.",
+    "narracaoAlternativas": [
+      "No passado",
+      "No presente",
+      "No futuro",
+      "Nunca"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-1-01",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual é a sílaba mais forte em BOR-BO-LE-TA?",
+    "alternativas": [
+      "BOR",
+      "LE",
+      "BO",
+      "TA"
+    ],
+    "correta": 1,
+    "explicacao": "Fale devagar: bor-bo-LE-ta. A voz fica mais forte no LE.",
+    "narracao": "Qual é a sílaba mais forte em borboleta?",
+    "narracaoExplicacao": "Fale devagar: bor-bo-le-ta. A voz fica mais forte no le.",
+    "narracaoAlternativas": [
+      "bor",
+      "le",
+      "bo",
+      "ta"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-1-02",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual é a sílaba mais forte em BRI-GA-DEI-RO?",
+    "alternativas": [
+      "BRI",
+      "GA",
+      "DEI",
+      "RO"
+    ],
+    "correta": 2,
+    "explicacao": "Fale devagar: bri-ga-DEI-ro. A voz fica mais forte no DEI.",
+    "narracao": "Qual é a sílaba mais forte em brigadeiro?",
+    "narracaoExplicacao": "Fale devagar: bri-ga-dei-ro. A voz fica mais forte no dei.",
+    "narracaoAlternativas": [
+      "bri",
+      "ga",
+      "dei",
+      "ro"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-1-03",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual é a sílaba mais forte em CHO-CO-LA-TE?",
+    "alternativas": [
+      "CHO",
+      "CO",
+      "TE",
+      "LA"
+    ],
+    "correta": 3,
+    "explicacao": "Fale devagar: cho-co-LA-te. A voz fica mais forte no LA.",
+    "narracao": "Qual é a sílaba mais forte em chocolate?",
+    "narracaoExplicacao": "Fale devagar: cho-co-la-te. A voz fica mais forte no la.",
+    "narracaoAlternativas": [
+      "cho",
+      "co",
+      "te",
+      "la"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-1-04",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual é a sílaba mais forte em A-BA-CA-TE?",
+    "alternativas": [
+      "CA",
+      "A",
+      "BA",
+      "TE"
+    ],
+    "correta": 0,
+    "explicacao": "Fale devagar: a-ba-CA-te. A voz fica mais forte no CA.",
+    "narracao": "Qual é a sílaba mais forte em abacate?",
+    "narracaoExplicacao": "Fale devagar: a-ba-ca-te. A voz fica mais forte no ca.",
+    "narracaoAlternativas": [
+      "ca",
+      "A",
+      "ba",
+      "te"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-1-05",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual é a sílaba mais forte em TAR-TA-RU-GA?",
+    "alternativas": [
+      "TAR",
+      "RU",
+      "TA",
+      "GA"
+    ],
+    "correta": 1,
+    "explicacao": "Fale devagar: tar-ta-RU-ga. A voz fica mais forte no RU.",
+    "narracao": "Qual é a sílaba mais forte em tartaruga?",
+    "narracaoExplicacao": "Fale devagar: tar-ta-ru-ga. A voz fica mais forte no ru.",
+    "narracaoAlternativas": [
+      "tar",
+      "ru",
+      "ta",
+      "ga"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-1-06",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual é a sílaba mais forte em TE-LE-FO-NE?",
+    "alternativas": [
+      "TE",
+      "LE",
+      "FO",
+      "NE"
+    ],
+    "correta": 2,
+    "explicacao": "Fale devagar: te-le-FO-ne. A voz fica mais forte no FO.",
+    "narracao": "Qual é a sílaba mais forte em telefone?",
+    "narracaoExplicacao": "Fale devagar: te-le-fo-ne. A voz fica mais forte no fo.",
+    "narracaoAlternativas": [
+      "te",
+      "le",
+      "fo",
+      "ne"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-1-07",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual é a sílaba mais forte em E-LE-FAN-TE?",
+    "alternativas": [
+      "E",
+      "LE",
+      "TE",
+      "FAN"
+    ],
+    "correta": 3,
+    "explicacao": "Fale devagar: e-le-FAN-te. A voz fica mais forte no FAN.",
+    "narracao": "Qual é a sílaba mais forte em elefante?",
+    "narracaoExplicacao": "Fale devagar: e-le-fan-te. A voz fica mais forte no fan.",
+    "narracaoAlternativas": [
+      "E",
+      "le",
+      "te",
+      "fan"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-1-08",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual é a sílaba mais forte em COM-PU-TA-DOR?",
+    "alternativas": [
+      "DOR",
+      "COM",
+      "PU",
+      "TA"
+    ],
+    "correta": 0,
+    "explicacao": "Fale devagar: com-pu-ta-DOR. A voz fica mais forte no DOR, a última sílaba.",
+    "narracao": "Qual é a sílaba mais forte em computador?",
+    "narracaoExplicacao": "Fale devagar: com-pu-ta-dor. A voz fica mais forte no dor, a última sílaba.",
+    "narracaoAlternativas": [
+      "dor",
+      "com",
+      "pu",
+      "ta"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-2-01",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Em qual palavra a sílaba mais forte é a última?",
+    "alternativas": [
+      "bola",
+      "mesa",
+      "café",
+      "livro"
+    ],
+    "correta": 2,
+    "explicacao": "Em ca-FÉ, a sílaba mais forte é a última.",
+    "narracao": "Em qual palavra a sílaba mais forte é a última?",
+    "narracaoExplicacao": "Em ca-FÉ, a sílaba mais forte é a última.",
+    "narracaoAlternativas": [
+      "bola",
+      "mesa",
+      "café",
+      "livro"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-2-02",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Qual palavra é oxítona (sílaba mais forte no fim)?",
+    "alternativas": [
+      "casa",
+      "janela",
+      "gato",
+      "sofá"
+    ],
+    "correta": 3,
+    "explicacao": "Em so-FÁ, a sílaba mais forte é a última. Por isso, é oxítona.",
+    "narracao": "Qual palavra é oxítona (sílaba mais forte no fim)?",
+    "narracaoExplicacao": "Em so-FÁ, a sílaba mais forte é a última. Por isso, é oxítona.",
+    "narracaoAlternativas": [
+      "casa",
+      "janela",
+      "gato",
+      "sofá"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-2-03",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Em qual palavra a sílaba mais forte é a antepenúltima?",
+    "alternativas": [
+      "lâmpada",
+      "caneta",
+      "jacaré",
+      "sapato"
+    ],
+    "correta": 0,
+    "explicacao": "Em LÂM-pa-da, a sílaba mais forte é a antepenúltima, como no meu nome!",
+    "narracao": "Em qual palavra a sílaba mais forte é a antepenúltima?",
+    "narracaoExplicacao": "Em lâm-pa-da, a sílaba mais forte é a antepenúltima, como no meu nome!",
+    "narracaoAlternativas": [
+      "lâmpada",
+      "caneta",
+      "jacaré",
+      "sapato"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-2-04",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "A palavra JA-CA-RÉ tem a sílaba mais forte em RÉ, a última. Ela é:",
+    "alternativas": [
+      "Paroxítona",
+      "Oxítona",
+      "Proparoxítona",
+      "Monossílaba"
+    ],
+    "correta": 1,
+    "explicacao": "Quando a sílaba mais forte é a última, a palavra é oxítona.",
+    "narracao": "A palavra jacarÉ tem a sílaba mais forte em RÉ, a última. Ela é:",
+    "narracaoExplicacao": "Quando a sílaba mais forte é a última, a palavra é oxítona.",
+    "narracaoAlternativas": [
+      "Paroxítona",
+      "Oxítona",
+      "Proparoxítona",
+      "Monossílaba"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-2-05",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "A palavra ME-NI-NO tem a sílaba mais forte em NI, a penúltima. Ela é:",
+    "alternativas": [
+      "Oxítona",
+      "Proparoxítona",
+      "Paroxítona",
+      "Monossílaba"
+    ],
+    "correta": 2,
+    "explicacao": "Quando a sílaba mais forte é a penúltima, a palavra é paroxítona.",
+    "narracao": "A palavra menino tem a sílaba mais forte em ni, a penúltima. Ela é:",
+    "narracaoExplicacao": "Quando a sílaba mais forte é a penúltima, a palavra é paroxítona.",
+    "narracaoAlternativas": [
+      "Oxítona",
+      "Proparoxítona",
+      "Paroxítona",
+      "Monossílaba"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-2-06",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Qual é a sílaba mais forte em A-BA-CA-XI?",
+    "alternativas": [
+      "A",
+      "BA",
+      "CA",
+      "XI"
+    ],
+    "correta": 3,
+    "explicacao": "Fale devagar: a-ba-ca-XI. A voz fica mais forte no XI.",
+    "narracao": "Qual é a sílaba mais forte em abacaxi?",
+    "narracaoExplicacao": "Fale devagar: a-ba-ca-xi. A voz fica mais forte no xi.",
+    "narracaoAlternativas": [
+      "A",
+      "ba",
+      "ca",
+      "xi"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-2-07",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Qual é a sílaba mais forte em PI-RU-LI-TO?",
+    "alternativas": [
+      "LI",
+      "PI",
+      "RU",
+      "TO"
+    ],
+    "correta": 0,
+    "explicacao": "Fale devagar: pi-ru-LI-to. A voz fica mais forte no LI.",
+    "narracao": "Qual é a sílaba mais forte em pirulito?",
+    "narracaoExplicacao": "Fale devagar: pi-ru-li-to. A voz fica mais forte no li.",
+    "narracaoAlternativas": [
+      "li",
+      "pi",
+      "ru",
+      "to"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-2-08",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": null,
+    "enunciado": "Qual destas palavras é proparoxítona?",
+    "alternativas": [
+      "jacaré",
+      "música",
+      "sapato",
+      "boneca"
+    ],
+    "correta": 1,
+    "explicacao": "Em MÚ-si-ca, a sílaba mais forte é a antepenúltima. Por isso, é proparoxítona.",
+    "narracao": "Qual destas palavras é proparoxítona?",
+    "narracaoExplicacao": "Em MÚ-si-ca, a sílaba mais forte é a antepenúltima. Por isso, é proparoxítona.",
+    "narracaoAlternativas": [
+      "jacaré",
+      "música",
+      "sapato",
+      "boneca"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-3-01",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "A palavra LÂM-PA-DA é:",
+    "alternativas": [
+      "Oxítona",
+      "Paroxítona",
+      "Monossílaba",
+      "Proparoxítona"
+    ],
+    "correta": 3,
+    "explicacao": "Em LÂM-pa-da, a sílaba mais forte é a antepenúltima. Por isso, é proparoxítona.",
+    "narracao": "A palavra lâmpada é:",
+    "narracaoExplicacao": "Em lâm-pa-da, a sílaba mais forte é a antepenúltima. Por isso, é proparoxítona.",
+    "narracaoAlternativas": [
+      "Oxítona",
+      "Paroxítona",
+      "Monossílaba",
+      "Proparoxítona"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-3-02",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Qual grupo tem só palavras oxítonas?",
+    "alternativas": [
+      "café, sofá, jacaré",
+      "bola, casa, mesa",
+      "música, lâmpada, médico",
+      "café, bola, música"
+    ],
+    "correta": 0,
+    "explicacao": "Café, sofá e jacaré têm a sílaba mais forte no fim.",
+    "narracao": "Qual grupo tem só palavras oxítonas?",
+    "narracaoExplicacao": "Café, sofá e jacaré têm a sílaba mais forte no fim.",
+    "narracaoAlternativas": [
+      "café, sofá, jacaré",
+      "bola, casa, mesa",
+      "música, lâmpada, médico",
+      "café, bola, música"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-3-03",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Qual grupo tem só palavras paroxítonas?",
+    "alternativas": [
+      "você, avó, picolé",
+      "escola, caderno, janela",
+      "árvore, pássaro, número",
+      "sofá, caderno, árvore"
+    ],
+    "correta": 1,
+    "explicacao": "Es-CO-la, ca-DER-no e ja-NE-la têm a sílaba mais forte na penúltima.",
+    "narracao": "Qual grupo tem só palavras paroxítonas?",
+    "narracaoExplicacao": "Es-co-la, ca-der-no e ja-ne-la têm a sílaba mais forte na penúltima.",
+    "narracaoAlternativas": [
+      "você, avó, picolé",
+      "escola, caderno, janela",
+      "árvore, pássaro, número",
+      "sofá, caderno, árvore"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-3-04",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Qual destas palavras é paroxítona?",
+    "alternativas": [
+      "café",
+      "pássaro",
+      "lápis",
+      "robô"
+    ],
+    "correta": 2,
+    "explicacao": "Em LÁ-pis, a sílaba mais forte é a penúltima. Por isso, é paroxítona.",
+    "narracao": "Qual destas palavras é paroxítona?",
+    "narracaoExplicacao": "Em LÁ-pis, a sílaba mais forte é a penúltima. Por isso, é paroxítona.",
+    "narracaoAlternativas": [
+      "café",
+      "pássaro",
+      "lápis",
+      "robô"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-3-05",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Na palavra ÁR-VO-RE, a sílaba mais forte é a antepenúltima. Por isso, ela é:",
+    "alternativas": [
+      "Oxítona",
+      "Paroxítona",
+      "Monossílaba",
+      "Proparoxítona"
+    ],
+    "correta": 3,
+    "explicacao": "Sílaba mais forte na antepenúltima: proparoxítona.",
+    "narracao": "Na palavra Árvore, a sílaba mais forte é a antepenúltima. Por isso, ela é:",
+    "narracaoExplicacao": "Sílaba mais forte na antepenúltima: proparoxítona.",
+    "narracaoAlternativas": [
+      "Oxítona",
+      "Paroxítona",
+      "Monossílaba",
+      "Proparoxítona"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-3-06",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Em qual palavra a sílaba mais forte NÃO é a penúltima?",
+    "alternativas": [
+      "picolé",
+      "escola",
+      "menino",
+      "sapato"
+    ],
+    "correta": 0,
+    "explicacao": "Em pi-co-LÉ, a sílaba mais forte é a última.",
+    "narracao": "Em qual palavra a sílaba mais forte não é a penúltima?",
+    "narracaoExplicacao": "Em pi-co-LÉ, a sílaba mais forte é a última.",
+    "narracaoAlternativas": [
+      "picolé",
+      "escola",
+      "menino",
+      "sapato"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-3-07",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Qual palavra é oxítona, como CAFÉ?",
+    "alternativas": [
+      "bola",
+      "robô",
+      "pássaro",
+      "caneta"
+    ],
+    "correta": 1,
+    "explicacao": "Em ro-BÔ, assim como em ca-FÉ, a sílaba mais forte é a última.",
+    "narracao": "Qual palavra é oxítona, como cafÉ?",
+    "narracaoExplicacao": "Em ro-BÔ, assim como em ca-FÉ, a sílaba mais forte é a última.",
+    "narracaoAlternativas": [
+      "bola",
+      "robô",
+      "pássaro",
+      "caneta"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-TON-3-08",
+    "disciplina": "portugues",
+    "conteudo": "tonica",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": null,
+    "enunciado": "Qual é a sílaba mais forte em MA-TE-MÁ-TI-CA?",
+    "alternativas": [
+      "MA",
+      "TE",
+      "MÁ",
+      "TI"
+    ],
+    "correta": 2,
+    "explicacao": "Fale devagar: ma-te-MÁ-ti-ca. A voz fica mais forte no MÁ.",
+    "narracao": "Qual é a sílaba mais forte em matemática?",
+    "narracaoExplicacao": "Fale devagar: ma-te-MÁ-ti-ca. A voz fica mais forte no MÁ.",
+    "narracaoAlternativas": [
+      "ma",
+      "te",
+      "MÁ",
+      "ti"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-1-01",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": "Lia tem um gato branco. O nome dele é Floco.",
+    "enunciado": "Qual é a cor do gato?",
+    "alternativas": [
+      "Preto",
+      "Branco",
+      "Cinza",
+      "Amarelo"
+    ],
+    "correta": 1,
+    "explicacao": "O texto diz que Lia tem um gato branco.",
+    "narracao": "Escute o texto. Lia tem um gato branco. O nome dele é Floco. Agora, a pergunta: Qual é a cor do gato?",
+    "narracaoExplicacao": "O texto diz que Lia tem um gato branco.",
+    "narracaoAlternativas": [
+      "Preto",
+      "Branco",
+      "Cinza",
+      "Amarelo"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-1-02",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": "Rafa foi ao parque com a mãe. Ele andou de balanço.",
+    "enunciado": "Com quem Rafa foi ao parque?",
+    "alternativas": [
+      "Com o pai",
+      "Com a avó",
+      "Com a mãe",
+      "Sozinho"
+    ],
+    "correta": 2,
+    "explicacao": "O texto diz que Rafa foi ao parque com a mãe.",
+    "narracao": "Escute o texto. Rafa foi ao parque com a mãe. Ele andou de balanço. Agora, a pergunta: Com quem Rafa foi ao parque?",
+    "narracaoExplicacao": "O texto diz que Rafa foi ao parque com a mãe.",
+    "narracaoAlternativas": [
+      "Com o pai",
+      "Com a avó",
+      "Com a mãe",
+      "Sozinho"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-1-03",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": "Bruno comeu uma banana no lanche.",
+    "enunciado": "O que Bruno comeu no lanche?",
+    "alternativas": [
+      "Uma maçã",
+      "Um pão",
+      "Um bolo",
+      "Uma banana"
+    ],
+    "correta": 3,
+    "explicacao": "O texto diz que Bruno comeu uma banana.",
+    "narracao": "Escute o texto. Bruno comeu uma banana no lanche. Agora, a pergunta: O que Bruno comeu no lanche?",
+    "narracaoExplicacao": "O texto diz que Bruno comeu uma banana.",
+    "narracaoAlternativas": [
+      "Uma maçã",
+      "Um pão",
+      "Um bolo",
+      "Uma banana"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-1-04",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": "Está chovendo. Nina pegou o guarda-chuva.",
+    "enunciado": "Por que Nina pegou o guarda-chuva?",
+    "alternativas": [
+      "Porque está chovendo",
+      "Porque está calor",
+      "Porque vai à praia",
+      "Porque está com fome"
+    ],
+    "correta": 0,
+    "explicacao": "O texto conta que está chovendo. Por isso, Nina pegou o guarda-chuva.",
+    "narracao": "Escute o texto. Está chovendo. Nina pegou o guarda-chuva. Agora, a pergunta: Por que Nina pegou o guarda-chuva?",
+    "narracaoExplicacao": "O texto conta que está chovendo. Por isso, Nina pegou o guarda-chuva.",
+    "narracaoAlternativas": [
+      "Porque está chovendo",
+      "Porque está calor",
+      "Porque vai à praia",
+      "Porque está com fome"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-1-05",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": "O cachorro Pipoca gosta de correr atrás da bola.",
+    "enunciado": "Do que o cachorro Pipoca gosta?",
+    "alternativas": [
+      "De dormir na cama",
+      "De correr atrás da bola",
+      "De tomar banho",
+      "De comer bolo"
+    ],
+    "correta": 1,
+    "explicacao": "O texto diz que Pipoca gosta de correr atrás da bola.",
+    "narracao": "Escute o texto. O cachorro Pipoca gosta de correr atrás da bola. Agora, a pergunta: Do que o cachorro Pipoca gosta?",
+    "narracaoExplicacao": "O texto diz que Pipoca gosta de correr atrás da bola.",
+    "narracaoAlternativas": [
+      "De dormir na cama",
+      "De correr atrás da bola",
+      "De tomar banho",
+      "De comer bolo"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-1-06",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": "Tiago tem três carrinhos: um azul, um verde e um vermelho.",
+    "enunciado": "Quantos carrinhos Tiago tem?",
+    "alternativas": [
+      "Dois",
+      "Quatro",
+      "Três",
+      "Um"
+    ],
+    "correta": 2,
+    "explicacao": "Um azul, um verde e um vermelho: são três carrinhos.",
+    "narracao": "Escute o texto. Tiago tem três carrinhos: um azul, um verde e um vermelho. Agora, a pergunta: Quantos carrinhos Tiago tem?",
+    "narracaoExplicacao": "Um azul, um verde e um vermelho: são três carrinhos.",
+    "narracaoAlternativas": [
+      "Dois",
+      "Quatro",
+      "Três",
+      "Um"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-1-07",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": "A festa de Clara foi no sábado. Teve bolo de chocolate.",
+    "enunciado": "Em que dia foi a festa de Clara?",
+    "alternativas": [
+      "No domingo",
+      "Na segunda-feira",
+      "Na sexta-feira",
+      "No sábado"
+    ],
+    "correta": 3,
+    "explicacao": "O texto diz que a festa foi no sábado.",
+    "narracao": "Escute o texto. A festa de Clara foi no sábado. Teve bolo de chocolate. Agora, a pergunta: Em que dia foi a festa de Clara?",
+    "narracaoExplicacao": "O texto diz que a festa foi no sábado.",
+    "narracaoAlternativas": [
+      "No domingo",
+      "Na segunda-feira",
+      "Na sexta-feira",
+      "No sábado"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-1-08",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": "Paulo plantou uma semente. Todo dia ele regava a terra.",
+    "enunciado": "O que Paulo fazia todo dia?",
+    "alternativas": [
+      "Regava a terra",
+      "Colhia frutas",
+      "Pintava a casa",
+      "Lia um livro"
+    ],
+    "correta": 0,
+    "explicacao": "O texto diz que todo dia Paulo regava a terra.",
+    "narracao": "Escute o texto. Paulo plantou uma semente. Todo dia ele regava a terra. Agora, a pergunta: O que Paulo fazia todo dia?",
+    "narracaoExplicacao": "O texto diz que todo dia Paulo regava a terra.",
+    "narracaoAlternativas": [
+      "Regava a terra",
+      "Colhia frutas",
+      "Pintava a casa",
+      "Lia um livro"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-1-09",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": "Sofia acordou cedo e foi para a escola de ônibus.",
+    "enunciado": "Como Sofia foi para a escola?",
+    "alternativas": [
+      "A pé",
+      "De ônibus",
+      "De bicicleta",
+      "De carro"
+    ],
+    "correta": 1,
+    "explicacao": "O texto diz que Sofia foi de ônibus.",
+    "narracao": "Escute o texto. Sofia acordou cedo e foi para a escola de ônibus. Agora, a pergunta: Como Sofia foi para a escola?",
+    "narracaoExplicacao": "O texto diz que Sofia foi de ônibus.",
+    "narracaoAlternativas": [
+      "A pé",
+      "De ônibus",
+      "De bicicleta",
+      "De carro"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-2-01",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": "Davi e Ana fizeram um bolo. Primeiro, misturaram os ovos e a farinha. Depois, levaram o bolo ao forno.",
+    "enunciado": "O que Davi e Ana fizeram primeiro?",
+    "alternativas": [
+      "Levaram o bolo ao forno",
+      "Comeram o bolo",
+      "Misturaram os ovos e a farinha",
+      "Lavaram a louça"
+    ],
+    "correta": 2,
+    "explicacao": "A palavra \"primeiro\" mostra o que veio antes: misturar os ovos e a farinha.",
+    "narracao": "Escute o texto. Davi e Ana fizeram um bolo. Primeiro, misturaram os ovos e a farinha. Depois, levaram o bolo ao forno. Agora, a pergunta: O que Davi e Ana fizeram primeiro?",
+    "narracaoExplicacao": "A palavra primeiro mostra o que veio antes: misturar os ovos e a farinha.",
+    "narracaoAlternativas": [
+      "Levaram o bolo ao forno",
+      "Comeram o bolo",
+      "Misturaram os ovos e a farinha",
+      "Lavaram a louça"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-2-02",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": "A tartaruga Tita era muito lenta, mas nunca desistia. Ela chegou ao fim da trilha depois de todos.",
+    "enunciado": "Como era a tartaruga Tita?",
+    "alternativas": [
+      "Rápida e cansada",
+      "Brava e preguiçosa",
+      "Pequena e medrosa",
+      "Lenta, mas não desistia"
+    ],
+    "correta": 3,
+    "explicacao": "O texto diz que Tita era lenta, mas nunca desistia.",
+    "narracao": "Escute o texto. A tartaruga Tita era muito lenta, mas nunca desistia. Ela chegou ao fim da trilha depois de todos. Agora, a pergunta: Como era a tartaruga Tita?",
+    "narracaoExplicacao": "O texto diz que Tita era lenta, mas nunca desistia.",
+    "narracaoAlternativas": [
+      "Rápida e cansada",
+      "Brava e preguiçosa",
+      "Pequena e medrosa",
+      "Lenta, mas não desistia"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-2-03",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": "Na escola, Júlia emprestou seu lápis para Caio, que tinha esquecido o dele.",
+    "enunciado": "Por que Júlia emprestou o lápis?",
+    "alternativas": [
+      "Porque Caio esqueceu o dele",
+      "Porque o lápis quebrou",
+      "Porque Caio pediu um caderno",
+      "Porque Júlia não gostava do lápis"
+    ],
+    "correta": 0,
+    "explicacao": "Caio tinha esquecido o lápis dele. Por isso, Júlia emprestou o seu.",
+    "narracao": "Escute o texto. Na escola, Júlia emprestou seu lápis para Caio, que tinha esquecido o dele. Agora, a pergunta: Por que Júlia emprestou o lápis?",
+    "narracaoExplicacao": "Caio tinha esquecido o lápis dele. Por isso, Júlia emprestou o seu.",
+    "narracaoAlternativas": [
+      "Porque Caio esqueceu o dele",
+      "Porque o lápis quebrou",
+      "Porque Caio pediu um caderno",
+      "Porque Júlia não gostava do lápis"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-2-04",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": "O passarinho fez um ninho na árvore do quintal. Logo nasceram três filhotes.",
+    "enunciado": "Onde o passarinho fez o ninho?",
+    "alternativas": [
+      "No telhado",
+      "Na árvore do quintal",
+      "Na janela",
+      "No jardim da escola"
+    ],
+    "correta": 1,
+    "explicacao": "O texto diz que o ninho foi feito na árvore do quintal.",
+    "narracao": "Escute o texto. O passarinho fez um ninho na árvore do quintal. Logo nasceram três filhotes. Agora, a pergunta: Onde o passarinho fez o ninho?",
+    "narracaoExplicacao": "O texto diz que o ninho foi feito na árvore do quintal.",
+    "narracaoAlternativas": [
+      "No telhado",
+      "Na árvore do quintal",
+      "Na janela",
+      "No jardim da escola"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-2-05",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": "Marcos perdeu sua bola. Ele procurou na sala e na cozinha. Depois, achou a bola embaixo da cama.",
+    "enunciado": "Onde Marcos achou a bola?",
+    "alternativas": [
+      "Na sala",
+      "Na cozinha",
+      "Embaixo da cama",
+      "No quintal"
+    ],
+    "correta": 2,
+    "explicacao": "Ele procurou na sala e na cozinha, mas achou embaixo da cama.",
+    "narracao": "Escute o texto. Marcos perdeu sua bola. Ele procurou na sala e na cozinha. Depois, achou a bola embaixo da cama. Agora, a pergunta: Onde Marcos achou a bola?",
+    "narracaoExplicacao": "Ele procurou na sala e na cozinha, mas achou embaixo da cama.",
+    "narracaoAlternativas": [
+      "Na sala",
+      "Na cozinha",
+      "Embaixo da cama",
+      "No quintal"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-2-06",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": "Lucas estava triste porque seu amigo mudou de cidade. Então, ele escreveu uma carta para o amigo.",
+    "enunciado": "Como Lucas estava?",
+    "alternativas": [
+      "Feliz",
+      "Com raiva",
+      "Com sono",
+      "Triste"
+    ],
+    "correta": 3,
+    "explicacao": "O texto diz que Lucas estava triste porque o amigo mudou de cidade.",
+    "narracao": "Escute o texto. Lucas estava triste porque seu amigo mudou de cidade. Então, ele escreveu uma carta para o amigo. Agora, a pergunta: Como Lucas estava?",
+    "narracaoExplicacao": "O texto diz que Lucas estava triste porque o amigo mudou de cidade.",
+    "narracaoAlternativas": [
+      "Feliz",
+      "Com raiva",
+      "Com sono",
+      "Triste"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-2-07",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": "No piquenique, as crianças levaram suco, frutas e sanduíches. Depois de comer, jogaram bola.",
+    "enunciado": "O que as crianças fizeram depois de comer?",
+    "alternativas": [
+      "Jogaram bola",
+      "Levaram suco",
+      "Foram dormir",
+      "Fizeram sanduíches"
+    ],
+    "correta": 0,
+    "explicacao": "A palavra \"depois\" mostra o que veio em seguida: jogaram bola.",
+    "narracao": "Escute o texto. No piquenique, as crianças levaram suco, frutas e sanduíches. Depois de comer, jogaram bola. Agora, a pergunta: O que as crianças fizeram depois de comer?",
+    "narracaoExplicacao": "A palavra depois mostra o que veio em seguida: jogaram bola.",
+    "narracaoAlternativas": [
+      "Jogaram bola",
+      "Levaram suco",
+      "Foram dormir",
+      "Fizeram sanduíches"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-2-08",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": "A professora pediu silêncio porque ia contar uma história sobre um dragão gentil.",
+    "enunciado": "Sobre o que era a história da professora?",
+    "alternativas": [
+      "Sobre uma princesa brava",
+      "Sobre um dragão gentil",
+      "Sobre um gato perdido",
+      "Sobre uma viagem à praia"
+    ],
+    "correta": 1,
+    "explicacao": "O texto diz que a história era sobre um dragão gentil.",
+    "narracao": "Escute o texto. A professora pediu silêncio porque ia contar uma história sobre um dragão gentil. Agora, a pergunta: Sobre o que era a história da professora?",
+    "narracaoExplicacao": "O texto diz que a história era sobre um dragão gentil.",
+    "narracaoAlternativas": [
+      "Sobre uma princesa brava",
+      "Sobre um dragão gentil",
+      "Sobre um gato perdido",
+      "Sobre uma viagem à praia"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-2-09",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 2,
+    "pontos": 200,
+    "texto": "Beto tem 8 anos. Sua irmã, Lia, é mais velha: tem 11 anos.",
+    "enunciado": "Quem é mais velho?",
+    "alternativas": [
+      "Beto",
+      "Os dois têm a mesma idade",
+      "Lia",
+      "O texto não diz"
+    ],
+    "correta": 2,
+    "explicacao": "Lia tem 11 anos e Beto tem 8. Lia é mais velha.",
+    "narracao": "Escute o texto. Beto tem 8 anos. Sua irmã, Lia, é mais velha: tem 11 anos. Agora, a pergunta: Quem é mais velho?",
+    "narracaoExplicacao": "Lia tem 11 anos e Beto tem 8. Lia é mais velha.",
+    "narracaoAlternativas": [
+      "Beto",
+      "Os dois têm a mesma idade",
+      "Lia",
+      "O texto não diz"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-3-01",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": "Todo sábado, vovó Rosa faz pão caseiro. A casa fica com um cheiro gostoso, e os netos correm para a cozinha.",
+    "enunciado": "Por que os netos correm para a cozinha?",
+    "alternativas": [
+      "Porque estão com sono",
+      "Porque a vovó chamou para lavar a louça",
+      "Porque querem brincar lá fora",
+      "Por causa do cheiro gostoso do pão"
+    ],
+    "correta": 3,
+    "explicacao": "O pão deixa a casa com um cheiro gostoso, e os netos correm para a cozinha.",
+    "narracao": "Escute o texto. Todo sábado, vovó Rosa faz pão caseiro. A casa fica com um cheiro gostoso, e os netos correm para a cozinha. Agora, a pergunta: Por que os netos correm para a cozinha?",
+    "narracaoExplicacao": "O pão deixa a casa com um cheiro gostoso, e os netos correm para a cozinha.",
+    "narracaoAlternativas": [
+      "Porque estão com sono",
+      "Porque a vovó chamou para lavar a louça",
+      "Porque querem brincar lá fora",
+      "Por causa do cheiro gostoso do pão"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-3-02",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": "Pedro queria ganhar a corrida da escola. Por isso, treinou todos os dias depois da aula. No dia da corrida, chegou em segundo lugar e ficou orgulhoso do seu esforço.",
+    "enunciado": "Qual é a ideia principal do texto?",
+    "alternativas": [
+      "O esforço de Pedro para a corrida",
+      "Pedro não gosta de correr",
+      "A escola de Pedro é grande",
+      "Pedro ganhou o primeiro lugar"
+    ],
+    "correta": 0,
+    "explicacao": "O texto conta como Pedro treinou e ficou orgulhoso do seu esforço.",
+    "narracao": "Escute o texto. Pedro queria ganhar a corrida da escola. Por isso, treinou todos os dias depois da aula. No dia da corrida, chegou em segundo lugar e ficou orgulhoso do seu esforço. Agora, a pergunta: Qual é a ideia principal do texto?",
+    "narracaoExplicacao": "O texto conta como Pedro treinou e ficou orgulhoso do seu esforço.",
+    "narracaoAlternativas": [
+      "O esforço de Pedro para a corrida",
+      "Pedro não gosta de correr",
+      "A escola de Pedro é grande",
+      "Pedro ganhou o primeiro lugar"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-3-03",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": "A turma plantou uma horta. Cada aluno cuidou de uma parte. Depois de dois meses, colheram alfaces e cenouras para o lanche.",
+    "enunciado": "O que o texto mostra?",
+    "alternativas": [
+      "Que ninguém cuidou da horta",
+      "Que o trabalho em grupo deu resultado",
+      "Que a horta não cresceu",
+      "Que a turma comprou verduras no mercado"
+    ],
+    "correta": 1,
+    "explicacao": "Cada aluno cuidou de uma parte, e todos colheram juntos.",
+    "narracao": "Escute o texto. A turma plantou uma horta. Cada aluno cuidou de uma parte. Depois de dois meses, colheram alfaces e cenouras para o lanche. Agora, a pergunta: O que o texto mostra?",
+    "narracaoExplicacao": "Cada aluno cuidou de uma parte, e todos colheram juntos.",
+    "narracaoAlternativas": [
+      "Que ninguém cuidou da horta",
+      "Que o trabalho em grupo deu resultado",
+      "Que a horta não cresceu",
+      "Que a turma comprou verduras no mercado"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-3-04",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": "Mia olhou pela janela: o céu estava escuro e cheio de nuvens. Ela pegou a capa de chuva antes de sair.",
+    "enunciado": "O que Mia imaginou que ia acontecer?",
+    "alternativas": [
+      "Que ia fazer muito calor",
+      "Que a escola estava fechada",
+      "Que ia chover",
+      "Que ia ganhar um presente"
+    ],
+    "correta": 2,
+    "explicacao": "Céu escuro e cheio de nuvens é sinal de chuva. Por isso, ela pegou a capa.",
+    "narracao": "Escute o texto. Mia olhou pela janela: o céu estava escuro e cheio de nuvens. Ela pegou a capa de chuva antes de sair. Agora, a pergunta: O que Mia imaginou que ia acontecer?",
+    "narracaoExplicacao": "Céu escuro e cheio de nuvens é sinal de chuva. Por isso, ela pegou a capa.",
+    "narracaoAlternativas": [
+      "Que ia fazer muito calor",
+      "Que a escola estava fechada",
+      "Que ia chover",
+      "Que ia ganhar um presente"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-3-05",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": "Na hora do recreio, Caio viu um colega sozinho. Ele se aproximou e chamou o colega para brincar.",
+    "enunciado": "Que atitude Caio teve?",
+    "alternativas": [
+      "Ignorou o colega",
+      "Brigou com o colega",
+      "Foi embora para casa",
+      "Foi gentil e chamou o colega para brincar"
+    ],
+    "correta": 3,
+    "explicacao": "Caio viu o colega sozinho e o convidou para brincar. Foi uma atitude gentil.",
+    "narracao": "Escute o texto. Na hora do recreio, Caio viu um colega sozinho. Ele se aproximou e chamou o colega para brincar. Agora, a pergunta: Que atitude Caio teve?",
+    "narracaoExplicacao": "Caio viu o colega sozinho e o convidou para brincar. Foi uma atitude gentil.",
+    "narracaoAlternativas": [
+      "Ignorou o colega",
+      "Brigou com o colega",
+      "Foi embora para casa",
+      "Foi gentil e chamou o colega para brincar"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-3-06",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": "O sapo Juca queria atravessar o rio, mas não sabia nadar bem. A garça ofereceu ajuda, e ele atravessou nas costas dela.",
+    "enunciado": "Quem ajudou o sapo Juca?",
+    "alternativas": [
+      "A garça",
+      "O peixe",
+      "A tartaruga",
+      "Ninguém"
+    ],
+    "correta": 0,
+    "explicacao": "A garça ofereceu ajuda e levou Juca nas costas.",
+    "narracao": "Escute o texto. O sapo Juca queria atravessar o rio, mas não sabia nadar bem. A garça ofereceu ajuda, e ele atravessou nas costas dela. Agora, a pergunta: Quem ajudou o sapo Juca?",
+    "narracaoExplicacao": "A garça ofereceu ajuda e levou Juca nas costas.",
+    "narracaoAlternativas": [
+      "A garça",
+      "O peixe",
+      "A tartaruga",
+      "Ninguém"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-3-07",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": "Laura deixou o sorvete fora da geladeira durante a tarde quente. Quando voltou, o pote estava cheio de líquido.",
+    "enunciado": "O que aconteceu com o sorvete?",
+    "alternativas": [
+      "Congelou ainda mais",
+      "Derreteu por causa do calor",
+      "Alguém comeu tudo",
+      "Virou um bolo"
+    ],
+    "correta": 1,
+    "explicacao": "Fora da geladeira, na tarde quente, o sorvete virou líquido: derreteu.",
+    "narracao": "Escute o texto. Laura deixou o sorvete fora da geladeira durante a tarde quente. Quando voltou, o pote estava cheio de líquido. Agora, a pergunta: O que aconteceu com o sorvete?",
+    "narracaoExplicacao": "Fora da geladeira, na tarde quente, o sorvete virou líquido: derreteu.",
+    "narracaoAlternativas": [
+      "Congelou ainda mais",
+      "Derreteu por causa do calor",
+      "Alguém comeu tudo",
+      "Virou um bolo"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-3-08",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": "Os bombeiros chegaram rápido, apagaram o fogo e ninguém se machucou. Os moradores agradeceram muito.",
+    "enunciado": "Por que os moradores agradeceram?",
+    "alternativas": [
+      "Porque os bombeiros chegaram atrasados",
+      "Porque houve uma festa",
+      "Porque os bombeiros apagaram o fogo",
+      "Porque a casa foi pintada"
+    ],
+    "correta": 2,
+    "explicacao": "Os bombeiros apagaram o fogo e ninguém se machucou.",
+    "narracao": "Escute o texto. Os bombeiros chegaram rápido, apagaram o fogo e ninguém se machucou. Os moradores agradeceram muito. Agora, a pergunta: Por que os moradores agradeceram?",
+    "narracaoExplicacao": "Os bombeiros apagaram o fogo e ninguém se machucou.",
+    "narracaoAlternativas": [
+      "Porque os bombeiros chegaram atrasados",
+      "Porque houve uma festa",
+      "Porque os bombeiros apagaram o fogo",
+      "Porque a casa foi pintada"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "POR-INT-3-09",
+    "disciplina": "portugues",
+    "conteudo": "interpretacao",
+    "nivel": 3,
+    "pontos": 300,
+    "texto": "Tom guardou suas moedas no cofrinho durante um ano. No fim, comprou a bicicleta que tanto queria.",
+    "enunciado": "Qual é a ideia principal do texto?",
+    "alternativas": [
+      "Tom ganhou a bicicleta de presente",
+      "Tom perdeu o cofrinho",
+      "Tom não gostava de bicicleta",
+      "Juntar dinheiro com paciência ajudou Tom"
+    ],
+    "correta": 3,
+    "explicacao": "Tom guardou moedas durante um ano e conseguiu comprar a bicicleta.",
+    "narracao": "Escute o texto. Tom guardou suas moedas no cofrinho durante um ano. No fim, comprou a bicicleta que tanto queria. Agora, a pergunta: Qual é a ideia principal do texto?",
+    "narracaoExplicacao": "Tom guardou moedas durante um ano e conseguiu comprar a bicicleta.",
+    "narracaoAlternativas": [
+      "Tom ganhou a bicicleta de presente",
+      "Tom perdeu o cofrinho",
+      "Tom não gostava de bicicleta",
+      "Juntar dinheiro com paciência ajudou Tom"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  }
+]

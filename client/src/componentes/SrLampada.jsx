@@ -1,0 +1,56 @@
+import { useEffect, useRef, useState } from 'react';
+import { criarSrLampada } from '../tres-d/sr-lampada-3d.js';
+import { srLampadaSVG } from '../tres-d/sr-lampada-2d.js';
+import { aoMudarFala, estaFalando } from '../audio/narrador.js';
+import { Pincelada } from './Graficos.jsx';
+
+/**
+ * Sr. Lâmpada em 3D, com a pincelada de luz atrás. Se o aparelho não tiver
+ * 3D (ou o professor escolher o modo leve), mostra a versão 2D.
+ * A boca acompanha a narração automaticamente.
+ */
+export function SrLampada({ estado = 'boasVindas', tranquilo = false, modo2D = false, className = '' }) {
+  const ref = useRef(null);
+  const instancia = useRef(null);
+  const [sem3D, setSem3D] = useState(modo2D);
+
+  useEffect(() => {
+    if (modo2D) {
+      setSem3D(true);
+      return undefined;
+    }
+    let inst = null;
+    try {
+      inst = criarSrLampada(ref.current, { estado, tranquilo });
+    } catch (e) {
+      console.warn('Sr. Lâmpada 3D indisponível; usando 2D.', e);
+    }
+    instancia.current = inst;
+    setSem3D(!inst);
+    if (inst && estaFalando()) inst.definirFalando(true);
+    const desligar = aoMudarFala((v) => inst?.definirFalando(v));
+    return () => {
+      desligar();
+      inst?.destruir();
+      instancia.current = null;
+    };
+    // O modelo é criado uma vez por tela; estado e modo mudam pelos efeitos abaixo.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modo2D]);
+
+  useEffect(() => {
+    instancia.current?.definirEstado(estado);
+  }, [estado]);
+
+  useEffect(() => {
+    instancia.current?.definirTranquilo(tranquilo);
+  }, [tranquilo]);
+
+  return (
+    <div className={`sr-lampada ${className}`}>
+      <Pincelada />
+      <div className="sr-3d" ref={ref} hidden={sem3D} />
+      {sem3D && <div className="sr-2d" role="img" aria-label="Sr. Lâmpada" dangerouslySetInnerHTML={{ __html: srLampadaSVG(estado) }} />}
+    </div>
+  );
+}

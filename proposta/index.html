@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desafio do Sr. Lâmpada — proposta de identidade visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }</script>
+<style>
+  :root {
+    --creme: #FFFDF7;
+    --bege: #F5F0E6;
+    --luz: #F6D3A1;
+    --luz-viva: #F0B866;
+    --ary: #4E3D7A;
+    --traco: #2E4A6B;
+    --texto: #354451;
+    --texto-suave: #5B6B78;
+    --ceu: #DCEAF5;
+    --menta: #DDEDE4;
+    --salvia: #BFD5C4;
+    --lavanda: #E8E1F2;
+    --pessego: #F4DFD2;
+    --pei: #AFC5D5;
+    --linha: #E6DFD2;
+    --f-titulo: 'Fredoka', 'Nunito', sans-serif;
+    --f-texto: 'Nunito', system-ui, sans-serif;
+    --f-leitura: 'Atkinson Hyperlegible', 'Nunito', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--creme); color: var(--texto);
+    font: 400 17px/1.6 var(--f-texto);
+  }
+  img, svg { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--ary); outline-offset: 3px; border-radius: 6px; }
+  .pular { position: absolute; left: -999px; }
+  .pular:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+
+  .barra {
+    position: sticky; top: 0; z-index: 5; background: rgba(255,253,247,.94);
+    border-bottom: 1px solid var(--linha); backdrop-filter: blur(6px);
+  }
+  .barra-dentro { max-width: 1160px; margin: 0 auto; padding: .6rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .barra img { width: 64px; height: auto; mix-blend-mode: multiply; }
+  .barra strong { font: 600 1.05rem var(--f-titulo); color: var(--ary); }
+  .barra span { color: var(--texto-suave); font-size: .95rem; }
+  .barra .chave { margin-left: auto; }
+
+  .chave { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; cursor: pointer; background: none; border: 0; color: var(--texto); font: 700 .95rem var(--f-texto); padding: .4rem; }
+  .chave .trilho { width: 46px; height: 26px; border-radius: 99px; background: var(--pei); position: relative; transition: background .25s; }
+  .chave .trilho::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .25s; box-shadow: 0 1px 2px rgba(46,74,107,.25); }
+  .chave[aria-checked="true"] .trilho { background: var(--ary); }
+  .chave[aria-checked="true"] .trilho::after { transform: translateX(20px); }
+
+  main { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+  section { padding-top: 4.5rem; scroll-margin-top: 90px; }
+  h1, h2, h3 { font-family: var(--f-titulo); color: var(--ary); line-height: 1.15; margin: 0; }
+  h1 { font-size: clamp(2.4rem, 5.2vw, 3.7rem); font-weight: 600; letter-spacing: -.01em; }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 600; margin-bottom: .6rem; }
+  h3 { font-size: 1.2rem; font-weight: 600; }
+  p { margin: .6rem 0; max-width: 68ch; }
+  .intro { font-size: 1.12rem; color: var(--texto-suave); max-width: 60ch; }
+
+  /* Herói: o personagem vivo */
+  .heroi { display: grid; grid-template-columns: 1fr 1.05fr; gap: 2rem; align-items: center; padding-top: 2.5rem; }
+  .palco { position: relative; aspect-ratio: 1 / 1.02; width: 100%; max-width: 560px; justify-self: center; }
+  .palco .pincelada { position: absolute; inset: 4% 4% 6%; width: 92%; height: 90%; }
+  .palco .canvas3d, .palco .fallback2d { position: absolute; inset: 0; }
+  .palco .fallback2d { display: none; padding: 14% 22%; }
+  .palco.sem3d .fallback2d { display: block; }
+  .estados { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0 1rem; padding: 0; list-style: none; }
+  .estados button {
+    font: 700 .95rem var(--f-texto); color: var(--texto); background: #fff; border: 2px solid var(--linha);
+    border-radius: 14px; padding: .55rem .9rem; cursor: pointer; min-height: 44px;
+  }
+  .estados button:hover { border-color: var(--pei); }
+  .estados button[aria-pressed="true"] { background: var(--lavanda); border-color: var(--ary); color: var(--ary); }
+  .fala {
+    background: #fff; border: 2px solid var(--linha); border-radius: 20px; padding: 1rem 1.2rem;
+    display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; align-items: center; max-width: 34rem;
+  }
+  .fala q { font: 700 1.15rem/1.45 var(--f-leitura); color: var(--texto); quotes: none; grid-column: 1 / -1; }
+  .fala .controles { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; grid-column: 1 / -1; }
+  .fala label { font-size: .9rem; color: var(--texto-suave); display: flex; align-items: center; gap: .5rem; }
+  .fala input[type=range] { accent-color: var(--ary); width: 110px; }
+  .aviso-voz { font-size: .88rem; color: var(--texto-suave); grid-column: 1 / -1; margin: 0; }
+
+  .botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px;
+    font: 700 1rem var(--f-texto); border-radius: 16px; padding: .6rem 1.2rem; cursor: pointer; border: 2px solid transparent;
+    text-decoration: none;
+  }
+  .botao svg { width: 20px; height: 20px; }
+  .botao.primario { background: var(--ary); color: #fff; }
+  .botao.secundario { background: var(--luz); color: var(--texto); }
+  .botao.contorno { background: #fff; color: var(--traco); border-color: var(--pei); }
+
+  /* Logo */
+  .logo-grade { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 2.5rem; align-items: start; margin-top: 1.5rem; }
+  .logo-cartao { background: #fff; border-radius: 24px; padding: 1.5rem; border: 1px solid var(--linha); }
+  .logo-cartao img { width: 100%; height: auto; }
+  .logo-cartao p { font-size: .9rem; color: var(--texto-suave); margin-bottom: 0; }
+  .traducoes { margin: 0; display: grid; gap: 1.1rem; }
+  .traducoes div { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--linha); }
+  .traducoes div:last-child { border-bottom: 0; }
+  .traducoes dt { font-weight: 800; color: var(--traco); }
+  .traducoes dd { margin: 0; }
+
+  /* Paleta */
+  .paleta { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .cor { border-radius: 20px; overflow: hidden; border: 1px solid var(--linha); background: #fff; }
+  .cor .amostra { height: 96px; display: flex; align-items: flex-end; padding: .7rem .9rem; font: 600 1.05rem var(--f-titulo); }
+  .cor .info { padding: .7rem .9rem .9rem; font-size: .92rem; }
+  .cor .info b { display: block; color: var(--texto); }
+  .cor code { font-size: .85rem; color: var(--texto-suave); }
+  .cor .contraste { color: var(--texto-suave); font-size: .85rem; margin-top: .2rem; }
+  .paleta-grupo { margin-top: 2rem; }
+  .paleta-grupo > h3 { margin-bottom: .2rem; }
+  .evitar { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; margin: .8rem 0 0; }
+  .evitar li { background: var(--bege); border-radius: 99px; padding: .3rem .8rem; font-size: .9rem; }
+
+  /* Tipografia */
+  .tipos { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .tipo { display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem; align-items: baseline; background: #fff; border: 1px solid var(--linha); border-radius: 20px; padding: 1.3rem 1.5rem; }
+  .tipo .papel b { display: block; color: var(--traco); }
+  .tipo .papel span { font-size: .9rem; color: var(--texto-suave); }
+  .tipo .exemplo-titulo { font: 600 2.6rem/1.1 var(--f-titulo); color: var(--ary); }
+  .tipo .exemplo-leitura { font: 700 1.9rem/1.35 var(--f-leitura); }
+  .tipo .exemplo-texto { font: 600 1.25rem/1.5 var(--f-texto); }
+  .escala { margin-top: 1rem; border-collapse: collapse; width: 100%; max-width: 760px; font-size: .95rem; }
+  .escala th, .escala td { text-align: left; padding: .5rem .8rem; border-bottom: 1px solid var(--linha); }
+  .escala th { color: var(--traco); font-weight: 800; }
+
+  /* Seis momentos */
+  .momentos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+  .momentos li { background: #fff; border: 1px solid var(--linha); border-radius: 20px; padding: 1rem .8rem .9rem; text-align: center; }
+  .momentos .sr { height: 150px; display: flex; justify-content: center; }
+  .momentos .sr svg { height: 100%; }
+  .momentos b { display: block; margin-top: .6rem; font-size: .95rem; color: var(--traco); line-height: 1.3; }
+  .momentos span { font-size: .85rem; color: var(--texto-suave); }
+
+  /* Telas */
+  .telas { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.6rem; margin-top: 1.5rem; }
+  figure { margin: 0; }
+  figcaption { margin-top: .7rem; font-size: .95rem; color: var(--texto-suave); max-width: 60ch; }
+  figcaption b { color: var(--texto); }
+  .tela {
+    container-type: inline-size; aspect-ratio: 16 / 10; width: 100%; position: relative; overflow: hidden;
+    background: var(--creme); border-radius: 18px; border: 1px solid var(--linha);
+    box-shadow: 0 1px 0 var(--linha), 0 18px 40px -28px rgba(46,74,107,.35);
+    font-family: var(--f-texto); color: var(--texto);
+  }
+  .tela svg { max-width: none; }
+  .tela .ico { width: 1em; height: 1em; display: inline-block; vertical-align: -.12em; }
+  .tela .btn { display: flex; align-items: center; gap: 1.2cqw; border-radius: 2cqw; font: 800 2cqw var(--f-texto); padding: 0 2.4cqw; height: 6.4cqw; border: .3cqw solid transparent; }
+  .tela .btn.primario { background: var(--ary); color: #fff; }
+  .tela .btn.secundario { background: var(--luz); }
+  .tela .btn.contorno { background: #fff; border-color: var(--pei); color: var(--traco); }
+  .tela .redondo { width: 5.4cqw; height: 5.4cqw; border-radius: 50%; background: #fff; border: .25cqw solid var(--linha); display: grid; place-items: center; font-size: 2.4cqw; color: var(--traco); }
+  .tela .chip { display: inline-flex; align-items: center; gap: .8cqw; background: #fff; border: .2cqw solid var(--linha); border-radius: 99px; padding: .5cqw 1.6cqw; font: 700 1.5cqw var(--f-texto); }
+  .tela .pinc { position: absolute; }
+
+  /* tela inicial */
+  .t-inicio { display: grid; grid-template-columns: 54% 46%; }
+  .t-inicio .esq { padding: 5cqw 0 0 6cqw; display: flex; flex-direction: column; }
+  .t-inicio .esq img { width: 11cqw; mix-blend-mode: multiply; }
+  .t-inicio h4 { font: 600 5.6cqw/1.05 var(--f-titulo); color: var(--ary); margin: 2.2cqw 0 1cqw; }
+  .t-inicio .sub { font: 600 2.2cqw var(--f-texto); color: var(--texto-suave); margin: 0 0 3cqw; }
+  .t-inicio .acoes { display: grid; gap: 1.3cqw; width: 34cqw; }
+  .t-inicio .dir { position: relative; }
+  .t-inicio .dir .pinc { inset: 10cqw 3cqw 7cqw 0; }
+  .t-inicio .dir .sr { position: absolute; left: 9cqw; right: 12cqw; top: 13cqw; }
+  .t-inicio .topo { position: absolute; right: 2.6cqw; top: 2.6cqw; display: flex; gap: 1.2cqw; }
+
+  /* tela pergunta */
+  .t-perg .topo { display: flex; align-items: center; gap: 1.4cqw; padding: 2.4cqw 3cqw 0; }
+  .t-perg .progresso { margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: .7cqw; font: 700 1.5cqw var(--f-texto); color: var(--texto-suave); }
+  .t-perg .barras { display: flex; gap: .5cqw; }
+  .t-perg .barras i { width: 2.6cqw; height: .9cqw; border-radius: 9px; background: var(--linha); }
+  .t-perg .barras i.feita { background: var(--salvia); }
+  .t-perg .barras i.agora { background: var(--ary); }
+  .t-perg .pontos { font: 600 2cqw var(--f-titulo); color: var(--traco); }
+  .t-perg .relogio { width: 6.4cqw; height: 6.4cqw; position: relative; display: grid; place-items: center; font: 700 1.5cqw var(--f-texto); color: var(--traco); }
+  .t-perg .relogio svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .t-perg .corpo { display: grid; grid-template-columns: 21cqw 1fr; gap: 2.4cqw; padding: 2cqw 3cqw 0; }
+  .t-perg .guia { display: flex; flex-direction: column; align-items: center; gap: 1.2cqw; }
+  .t-perg .guia .sr { width: 15cqw; }
+  .t-perg .guia .btn { height: 5cqw; font-size: 1.6cqw; padding: 0 1.6cqw; }
+  .t-perg .enunciado { background: #fff; border-radius: 2.4cqw; border: .2cqw solid var(--linha); padding: 2cqw 2.6cqw; }
+  .t-perg .enunciado p { font: 700 2.7cqw/1.35 var(--f-leitura); margin: 0; max-width: none; }
+  .t-perg .apoio { display: flex; align-items: center; gap: 1cqw; margin-top: 1.4cqw; }
+  .t-perg .apoio svg { width: 4.2cqw; height: 4.2cqw; }
+  .t-perg .apoio .op { font: 600 3.4cqw var(--f-titulo); color: var(--ary); margin: 0 1cqw; }
+  .alternativas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4cqw; margin-top: 1.6cqw; }
+  .alt { display: flex; align-items: center; gap: 1.6cqw; height: 9cqw; border-radius: 2cqw; padding: 0 2cqw; border: .3cqw solid; font: 700 3.2cqw var(--f-leitura); position: relative; }
+  .alt svg { width: 3cqw; height: 3cqw; flex: none; }
+  .alt.a { background: var(--ceu); border-color: #A9C4DC; }
+  .alt.b { background: var(--menta); border-color: #A9CDB6; }
+  .alt.c { background: var(--pessego); border-color: #E2B9A1; }
+  .alt.d { background: var(--lavanda); border-color: #C3B4DE; }
+  .alt.apagada { opacity: .45; }
+  .alt.certa { background: var(--menta); border-color: #6FA585; box-shadow: 0 0 0 .5cqw rgba(111,165,133,.25); opacity: 1; }
+  .alt .selo { position: absolute; right: 1.6cqw; width: 3.8cqw; height: 3.8cqw; border-radius: 50%; background: #6FA585; color: #fff; display: grid; place-items: center; font-size: 2.2cqw; }
+  .alt .rotulo { position: absolute; right: 1.6cqw; font: 700 1.3cqw var(--f-texto); color: var(--texto-suave); }
+
+  /* feedback */
+  .t-feed { display: grid; grid-template-columns: 40% 60%; }
+  .t-feed .esq { position: relative; }
+  .t-feed .esq .pinc { inset: 6cqw 1cqw 6cqw 3cqw; }
+  .t-feed .esq .sr { position: absolute; left: 10cqw; right: 8cqw; top: 9cqw; }
+  .t-feed .dir { padding: 0 6cqw 0 1cqw; display: flex; flex-direction: column; justify-content: center; }
+  .t-feed h4 { font: 600 4.6cqw var(--f-titulo); color: var(--ary); margin: 0 0 1.4cqw; }
+  .t-feed .conta { font: 600 6cqw var(--f-titulo); color: var(--traco); letter-spacing: .02em; display: flex; gap: 1.4cqw; align-items: baseline; text-shadow: 0 .5cqw 0 rgba(46,74,107,.12); }
+  .t-feed .conta .res { color: #4F8A67; }
+  .t-feed .explica { font: 400 2.1cqw/1.5 var(--f-leitura); background: #fff; border: .2cqw solid var(--linha); border-radius: 2cqw; padding: 1.6cqw 2cqw; margin: 2cqw 0 2.4cqw; max-width: none; }
+  .t-feed .btn { align-self: flex-start; }
+  .silabas { display: flex; gap: 1cqw; margin: 1cqw 0 .6cqw; }
+  .silabas span { font: 600 5.4cqw var(--f-titulo); color: var(--traco); background: #fff; border: .25cqw solid var(--linha); border-radius: 1.8cqw; padding: .4cqw 2.4cqw; text-shadow: 0 .5cqw 0 rgba(46,74,107,.12); }
+  .silabas span.tonica { background: var(--luz); border-color: var(--luz-viva); color: var(--ary); }
+  .sua { font: 700 1.6cqw var(--f-texto); color: var(--texto-suave); display: flex; gap: 1cqw; align-items: center; }
+  .sua i { font-style: normal; border: .25cqw dashed var(--pei); border-radius: 1cqw; padding: .2cqw 1.2cqw; color: var(--texto); }
+
+  /* ranking */
+  .t-rank { padding: 3cqw 4cqw; display: grid; grid-template-columns: 58% 42%; gap: 3cqw; }
+  .t-rank h4 { font: 600 3.6cqw var(--f-titulo); color: var(--ary); margin: 0 0 .4cqw; grid-column: 1 / -1; }
+  .podio { display: flex; align-items: flex-end; gap: 1.2cqw; height: 34cqw; }
+  .degrau { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .8cqw; }
+  .degrau .av { width: 7cqw; height: 7cqw; border-radius: 50%; display: grid; place-items: center; border: .35cqw solid #fff; box-shadow: 0 0 0 .25cqw var(--linha); }
+  .degrau .av svg { width: 3.6cqw; height: 3.6cqw; }
+  .degrau .nome { font: 800 1.7cqw var(--f-texto); text-align: center; line-height: 1.2; }
+  .degrau .ac { font: 600 1.4cqw var(--f-texto); color: var(--texto-suave); }
+  .degrau .bloco { width: 100%; border-radius: 1.6cqw 1.6cqw 0 0; display: grid; place-items: start center; padding-top: 1.2cqw; font: 600 4.4cqw var(--f-titulo); color: var(--ary); box-shadow: inset 0 -1cqw 0 rgba(46,74,107,.07); }
+  .degrau.p1 .bloco { height: 19cqw; background: var(--luz); }
+  .degrau.p2 .bloco { height: 14cqw; background: var(--ceu); }
+  .degrau.p3 .bloco { height: 10.5cqw; background: var(--pessego); }
+  .lista-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 1cqw; align-content: start; }
+  .lista-rank li { display: grid; grid-template-columns: 3cqw 1fr auto; align-items: center; gap: 1.2cqw; background: #fff; border: .2cqw solid var(--linha); border-radius: 1.6cqw; padding: 1.1cqw 1.6cqw; font: 700 1.6cqw var(--f-texto); }
+  .lista-rank li b { font: 600 2cqw var(--f-titulo); color: var(--traco); }
+  .lista-rank li small { font: 600 1.4cqw var(--f-texto); color: var(--texto-suave); }
+  .selos { grid-column: 1 / -1; display: flex; gap: 1.4cqw; }
+  .selos div { flex: 1; background: var(--menta); border-radius: 1.6cqw; padding: 1.2cqw 1.6cqw; font: 700 1.5cqw var(--f-texto); display: flex; gap: 1.2cqw; align-items: center; }
+  .selos div:nth-child(2) { background: var(--lavanda); }
+  .selos svg { width: 2.6cqw; height: 2.6cqw; flex: none; }
+
+  /* professor */
+  .t-prof { display: grid; grid-template-columns: 19cqw 1fr; }
+  .t-prof nav { background: var(--lavanda); padding: 3cqw 1.6cqw; display: flex; flex-direction: column; gap: .6cqw; }
+  .t-prof nav img { width: 9cqw; mix-blend-mode: multiply; margin: 0 0 2cqw 1cqw; }
+  .t-prof nav span { display: flex; align-items: center; gap: 1cqw; font: 700 1.6cqw var(--f-texto); padding: 1cqw 1.2cqw; border-radius: 1.2cqw; color: var(--texto); }
+  .t-prof nav span.ativo { background: #fff; color: var(--ary); }
+  .t-prof .principal { padding: 3cqw 3.4cqw; display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.4cqw; align-content: start; }
+  .t-prof h4 { font: 600 3cqw var(--f-titulo); color: var(--ary); margin: 0; grid-column: 1 / -1; }
+  .t-prof .caixa { background: #fff; border: .2cqw solid var(--linha); border-radius: 2cqw; padding: 1.8cqw 2cqw; }
+  .t-prof .pin { font: 600 6cqw/1 var(--f-titulo); color: var(--traco); letter-spacing: .08em; margin: .4cqw 0 .8cqw; }
+  .t-prof .rot { font: 700 1.4cqw var(--f-texto); color: var(--texto-suave); }
+  .t-prof .alunos { display: flex; flex-wrap: wrap; gap: .7cqw; margin-top: 1cqw; }
+  .t-prof .alunos .chip { font-size: 1.3cqw; }
+  .t-prof .ajuste { display: flex; justify-content: space-between; align-items: center; font: 700 1.5cqw var(--f-texto); padding: .9cqw 0; border-bottom: .15cqw solid var(--linha); }
+  .t-prof .ajuste:last-of-type { border-bottom: 0; }
+  .t-prof .seg { display: flex; background: var(--bege); border-radius: 1cqw; padding: .3cqw; }
+  .t-prof .seg i { font-style: normal; font: 700 1.2cqw var(--f-texto); padding: .4cqw 1cqw; border-radius: .8cqw; }
+  .t-prof .seg i.on { background: #fff; color: var(--ary); }
+  .t-prof .mini-chave { width: 4.6cqw; height: 2.6cqw; border-radius: 99px; background: var(--ary); position: relative; }
+  .t-prof .mini-chave::after { content: ''; position: absolute; right: .35cqw; top: .35cqw; width: 1.9cqw; height: 1.9cqw; border-radius: 50%; background: #fff; }
+  .t-prof .mini-chave.off { background: var(--pei); }
+  .t-prof .mini-chave.off::after { right: auto; left: .35cqw; }
+  .t-prof .barra-ref { margin-top: 1cqw; }
+  .t-prof .barra-ref div { font: 700 1.35cqw var(--f-texto); display: grid; grid-template-columns: 11cqw 1fr 4cqw; align-items: center; gap: 1cqw; margin: .8cqw 0; }
+  .t-prof .barra-ref .trilho { height: 1.2cqw; background: var(--bege); border-radius: 9px; overflow: hidden; }
+  .t-prof .barra-ref .trilho b { display: block; height: 100%; background: var(--pei); border-radius: 9px; }
+  .t-prof .btn { margin-top: 1.4cqw; }
+
+  /* Arquitetura */
+  .diagrama { display: grid; grid-template-columns: 1fr auto 1.1fr auto 0.9fr; align-items: center; gap: .8rem; margin-top: 1.5rem; }
+  .no { background: #fff; border: 2px solid var(--linha); border-radius: 20px; padding: 1rem 1.1rem; }
+  .no h3 { font-size: 1.05rem; margin-bottom: .3rem; }
+  .no ul { margin: .3rem 0 0; padding-left: 1.1rem; font-size: .92rem; }
+  .no.servidor { border-color: var(--pei); background: var(--ceu); }
+  .no.banco { border-color: var(--salvia); background: var(--menta); }
+  .pilha { display: grid; gap: .8rem; }
+  .ligacao { text-align: center; font-size: .82rem; color: var(--texto-suave); font-weight: 700; line-height: 1.3; }
+  .ligacao svg { width: 54px; height: 16px; margin: .2rem auto; }
+  .colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+  pre {
+    background: #fff; border: 1px solid var(--linha); border-radius: 18px; padding: 1.1rem 1.3rem; overflow-x: auto;
+    font: 500 .86rem/1.55 ui-monospace, 'Cascadia Code', Consolas, monospace; color: var(--texto); margin: .8rem 0 0;
+  }
+  .decisoes { display: grid; gap: .9rem; margin: .8rem 0 0; padding: 0; list-style: none; }
+  .decisoes li { background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: .9rem 1.1rem; }
+  .decisoes b { color: var(--traco); display: block; }
+
+  .aprovar { background: var(--lavanda); border-radius: 28px; padding: 2rem 2.2rem; margin-top: 4.5rem; }
+  .aprovar ol { padding-left: 1.3rem; margin: .8rem 0 0; }
+  .aprovar li { margin: .5rem 0; max-width: 72ch; }
+
+  /* Modo Tranquilo: mesmas posições, menos estímulo */
+  body.tranquilo .pincelada .respingo { display: none; }
+  body.tranquilo .pincelada g { filter: none; }
+  body.tranquilo .tela .sr .enfeite, body.tranquilo .tela .estrela-extra { display: none; }
+  body.tranquilo *, body.tranquilo *::after { transition: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::after { transition: none !important; }
+  }
+
+  @media (max-width: 960px) {
+    .heroi, .logo-grade, .colunas, .telas { grid-template-columns: 1fr; }
+    .momentos { grid-template-columns: repeat(3, 1fr); }
+    .diagrama { grid-template-columns: 1fr; }
+    .ligacao svg { transform: rotate(90deg); }
+    .tipo { grid-template-columns: 1fr; gap: .5rem; }
+    .traducoes div { grid-template-columns: 1fr; gap: .2rem; }
+  }
+  @media (max-width: 560px) {
+    .momentos { grid-template-columns: repeat(2, 1fr); }
+    .barra span { display: none; }
+    .tipo .exemplo-titulo { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Textura de pincel reaproveitada em todos os anéis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="pincel" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="barra">
+  <div class="barra-dentro">
+    <img src="assets/logo-ary-gomes.jpg" alt="Logo PEI Ary Gomes">
+    <div><strong>Desafio do Sr. Lâmpada</strong><br><span>Proposta de identidade visual para aprovação</span></div>
+    <button class="chave" role="switch" aria-checked="false" id="chaveTranquilo">
+      <span class="trilho" aria-hidden="true"></span> Modo Tranquilo
+    </button>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" aria-labelledby="titulo">
+    <div>
+      <h1 id="titulo">O Sr. Lâmpada nasceu da logo da escola</h1>
+      <p class="intro">Ele é a lâmpada da logo, com a mesma pincelada de luz ao redor e o lápis como corpo. Escolha um momento do jogo para ver como ele reage e ouça a voz do narrador.</p>
+      <ul class="estados" id="estados" aria-label="Momentos do personagem">
+        <li><button type="button" data-estado="boasVindas" aria-pressed="true">Boas-vindas</button></li>
+        <li><button type="button" data-estado="explicando" aria-pressed="false">Lendo a pergunta</button></li>
+        <li><button type="button" data-estado="comemorando" aria-pressed="false">Comemorando</button></li>
+        <li><button type="button" data-estado="incentivando" aria-pressed="false">Incentivando</button></li>
+        <li><button type="button" data-estado="explicacao" aria-pressed="false">Explicando a resposta</button></li>
+        <li><button type="button" data-estado="final" aria-pressed="false">Resultado final</button></li>
+      </ul>
+      <div class="fala">
+        <q id="falaTexto" aria-live="polite">Oi! Eu sou o Sr. Lâmpada. Vamos aprender juntos?</q>
+        <div class="controles">
+          <button class="botao primario" type="button" id="ouvir"><span data-icone="volume"></span>Ouvir o Sr. Lâmpada</button>
+          <label>Velocidade <input type="range" id="velocidade" min="0.6" max="1.2" step="0.1" value="0.9"></label>
+        </div>
+        <p class="aviso-voz" id="avisoVoz" hidden></p>
+      </div>
+    </div>
+    <div class="palco" id="palco">
+      <svg class="pincelada" viewBox="0 0 400 400" aria-hidden="true">
+        <g filter="url(#pincel)">
+          <circle cx="200" cy="200" r="150" fill="#FFFFFF" opacity=".75"/>
+          <circle cx="200" cy="200" r="152" fill="none" stroke="#F6D3A1" stroke-width="46"/>
+          <circle class="respingo" cx="200" cy="200" r="160" fill="none" stroke="#F0B866" stroke-width="9" stroke-dasharray="300 110 190 160" opacity=".5"/>
+        </g>
+      </svg>
+      <div class="canvas3d" id="canvas3d"></div>
+      <div class="fallback2d" id="fallback2d"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-logo">
+    <h2 id="t-logo">O que a logo da escola nos dá</h2>
+    <p>Cada elemento do personagem e da interface vem de um traço da logo. Nada foi copiado: tudo foi redesenhado para virar personagem, cor e ritmo de tela.</p>
+    <div class="logo-grade">
+      <div class="logo-cartao">
+        <img src="assets/logo-ary-gomes.jpg" alt="Logo PEI Ary Gomes: lâmpada com lápis dentro de uma pincelada laranja e o nome Ary Gomes em roxo">
+        <p>Logo enviada como referência.</p>
+      </div>
+      <dl class="traducoes">
+        <div><dt>Pincelada laranja</dt><dd>Vira a <b>pincelada de luz</b>: um anel pintado à mão, atrás do Sr. Lâmpada e no temporizador. O laranja forte foi suavizado para um âmbar claro, que acolhe sem cansar a vista.</dd></div>
+        <div><dt>Lâmpada em traço azul</dt><dd>É a cabeça do personagem. O azul-marinho do contorno vira a cor de todos os traços, ícones e expressões do rosto.</dd></div>
+        <div><dt>Filamento em laço</dt><dd>O laço cursivo dentro da lâmpada vira o <b>topete</b> do Sr. Lâmpada, a marca que o torna reconhecível mesmo em tamanho pequeno.</dd></div>
+        <div><dt>Lápis como base</dt><dd>É o corpo dele. O Sr. Lâmpada se equilibra na ponta do lápis, e o grafite escreve em roxo, a cor do nome da escola.</dd></div>
+        <div><dt>Ary Gomes em roxo</dt><dd>O roxo escrito à mão vira a cor dos títulos e do botão principal. Ele tem contraste de leitura alto sobre o fundo creme.</dd></div>
+        <div><dt>PEI em cinza-azulado</dt><dd>Vira a cor de apoio: bordas, trilhos, barras de progresso e informações secundárias.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-paleta">
+    <h2 id="t-paleta">Paleta</h2>
+    <p>As cores de referência do briefing foram mantidas e ajustadas à logo. O contraste mostrado em cada cor foi calculado nesta página, com o texto principal ou branco sobre ela.</p>
+
+    <div class="paleta-grupo">
+      <h3>Cores da escola</h3>
+      <div class="paleta" id="paletaEscola"></div>
+    </div>
+    <div class="paleta-grupo">
+      <h3>Fundos e respostas</h3>
+      <p>As quatro alternativas usam cores diferentes e também uma forma diferente (círculo, triângulo, quadrado e estrela), para que crianças com daltonismo não dependam só da cor.</p>
+      <div class="paleta" id="paletaFundos"></div>
+    </div>
+    <div class="paleta-grupo">
+      <h3>Fica de fora</h3>
+      <ul class="evitar">
+        <li>vermelho intenso, inclusive no erro</li><li>amarelo fluorescente</li><li>verde neon</li><li>azul elétrico</li><li>fundos muito coloridos</li><li>qualquer efeito piscante</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-tipo">
+    <h2 id="t-tipo">Tipografia</h2>
+    <p>Três famílias, cada uma com uma função. Todas serão instaladas junto com o jogo, sem buscar fontes na internet durante a aula.</p>
+    <div class="tipos">
+      <div class="tipo"><div class="papel"><b>Fredoka</b><span>Títulos, números grandes e chamadas</span></div><div class="exemplo-titulo">Vamos aprender?</div></div>
+      <div class="tipo"><div class="papel"><b>Atkinson Hyperlegible</b><span>Enunciados, alternativas e explicações</span></div><div class="exemplo-leitura">Ana tem 2 maçãs. Ganhou mais 3. Quantas maçãs Ana tem agora?</div></div>
+      <div class="tipo"><div class="papel"><b>Nunito</b><span>Instruções, botões e menus</span></div><div class="exemplo-texto">Toque na resposta que você acha certa. Se quiser, ouça de novo.</div></div>
+    </div>
+    <table class="escala">
+      <thead><tr><th>Uso</th><th>Fonte</th><th>Tamanho no computador</th><th>No celular</th></tr></thead>
+      <tbody>
+        <tr><td>Título da tela</td><td>Fredoka 600</td><td>48 px</td><td>34 px</td></tr>
+        <tr><td>Enunciado</td><td>Atkinson 700</td><td>32 px</td><td>24 px</td></tr>
+        <tr><td>Alternativa</td><td>Atkinson 700</td><td>30 px</td><td>22 px</td></tr>
+        <tr><td>Explicação</td><td>Atkinson 400</td><td>22 px</td><td>19 px</td></tr>
+        <tr><td>Instrução e botão</td><td>Nunito 700–800</td><td>20 px</td><td>18 px</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="t-momentos">
+    <h2 id="t-momentos">O Sr. Lâmpada em seis momentos</h2>
+    <p>Estes desenhos em 2D são a versão que entra automaticamente em aparelhos sem suporte a 3D. Assim nenhum aluno fica sem o personagem.</p>
+    <ul class="momentos" id="momentos"></ul>
+  </section>
+
+  <section aria-labelledby="t-telas">
+    <h2 id="t-telas">As telas principais</h2>
+    <p>Os botões ficam sempre no mesmo lugar, e cada tela mostra uma tarefa por vez. Ligue o Modo Tranquilo no topo da página para ver o que muda.</p>
+    <div class="telas">
+
+      <figure>
+        <div class="tela t-inicio" role="img" aria-label="Tela inicial">
+          <div class="esq">
+            <img src="assets/logo-ary-gomes.jpg" alt="">
+            <h4>Desafio do Sr.&nbsp;Lâmpada</h4>
+            <p class="sub">Vamos aprender brincando?</p>
+            <div class="acoes">
+              <span class="btn primario"><span data-icone="jogar"></span>Começar a jogar</span>
+              <span class="btn secundario"><span data-icone="entrar"></span>Entrar em uma sala</span>
+              <span class="btn contorno"><span data-icone="ajuda"></span>Como jogar</span>
+            </div>
+          </div>
+          <div class="dir">
+            <div class="topo"><span class="redondo"><span data-icone="volume"></span></span><span class="redondo"><span data-icone="ajustes"></span></span></div>
+            <svg class="pinc pincelada" viewBox="0 0 400 400" aria-hidden="true"><g filter="url(#pincel)"><circle cx="200" cy="200" r="150" fill="#fff" opacity=".75"/><circle cx="200" cy="200" r="152" fill="none" stroke="#F6D3A1" stroke-width="46"/><circle class="respingo" cx="200" cy="200" r="160" fill="none" stroke="#F0B866" stroke-width="9" stroke-dasharray="300 110 190 160" opacity=".5"/></g></svg>
+            <div class="sr" data-sr="boasVindas"></div>
+          </div>
+        </div>
+        <figcaption><b>Tela inicial.</b> Logo, personagem e três caminhos. Os botões de som e de ajustes ficam sempre no canto superior direito, em todas as telas.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="tela t-perg" role="img" aria-label="Tela de pergunta">
+          <div class="topo">
+            <span class="chip">Adição</span><span class="chip">Aprendendo</span>
+            <div class="progresso">Pergunta 3 de 10<div class="barras"><i class="feita"></i><i class="feita"></i><i class="agora"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <span class="pontos">2.150 pontos</span>
+            <span class="relogio" aria-label="tempo restante"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#F1E8DA" stroke-width="5"/><circle cx="20" cy="20" r="16" fill="none" stroke="#F0B866" stroke-width="5" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="30" transform="rotate(-90 20 20)"/></svg>42</span>
+          </div>
+          <div class="corpo">
+            <div class="guia"><div class="sr" data-sr="explicando"></div><span class="btn contorno"><span data-icone="repetir"></span>Ouvir de novo</span></div>
+            <div>
+              <div class="enunciado">
+                <p>Ana tem 2 maçãs. Ganhou mais 3. Quantas maçãs Ana tem agora?</p>
+                <div class="apoio" data-apoio="2+3"></div>
+              </div>
+              <div class="alternativas">
+                <div class="alt a"><span data-forma="circulo"></span>4</div>
+                <div class="alt b"><span data-forma="triangulo"></span>5</div>
+                <div class="alt c"><span data-forma="quadrado"></span>6</div>
+                <div class="alt d"><span data-forma="estrela"></span>3</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Pergunta.</b> O narrador lê o enunciado e as alternativas. O tempo aparece num anel de pincel que esvazia devagar e nunca fica vermelho; no nível Aprendendo ele pode ser desligado.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="tela t-feed" role="img" aria-label="Tela de acerto">
+          <div class="esq">
+            <svg class="pinc pincelada" viewBox="0 0 400 400" aria-hidden="true"><g filter="url(#pincel)"><circle cx="200" cy="200" r="150" fill="#fff" opacity=".75"/><circle cx="200" cy="200" r="152" fill="none" stroke="#F6D3A1" stroke-width="46"/><circle class="respingo" cx="200" cy="200" r="160" fill="none" stroke="#F0B866" stroke-width="9" stroke-dasharray="300 110 190 160" opacity=".5"/></g></svg>
+            <div class="sr" data-sr="comemorando"></div>
+          </div>
+          <div class="dir">
+            <h4>Muito bem!</h4>
+            <div class="conta"><span>2</span><span>+</span><span>3</span><span>=</span><span class="res">5</span></div>
+            <p class="explica">Juntamos as 2 maçãs com as 3 maçãs. Contando todas, temos 5 maçãs.</p>
+            <span class="btn primario">Continuar</span>
+          </div>
+        </div>
+        <figcaption><b>Acerto.</b> A lâmpada acende, uma estrela aparece e a conta é mostrada em números grandes (em 3D no jogo). Depois vem a explicação, para fixar o porquê.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="tela t-feed" role="img" aria-label="Tela de resposta para revisar">
+          <div class="esq">
+            <svg class="pinc pincelada" viewBox="0 0 400 400" aria-hidden="true"><g filter="url(#pincel)"><circle cx="200" cy="200" r="150" fill="#fff" opacity=".75"/><circle cx="200" cy="200" r="152" fill="none" stroke="#F6D3A1" stroke-width="46"/><circle class="respingo" cx="200" cy="200" r="160" fill="none" stroke="#F0B866" stroke-width="9" stroke-dasharray="300 110 190 160" opacity=".5"/></g></svg>
+            <div class="sr" data-sr="incentivando"></div>
+          </div>
+          <div class="dir">
+            <h4>Quase lá!</h4>
+            <div class="silabas"><span>ca</span><span class="tonica">FÉ</span></div>
+            <div class="sua">Sua resposta: <i>CA</i></div>
+            <p class="explica">Fale devagar: ca-FÉ. A voz fica mais forte no FÉ. Por isso, FÉ é a sílaba tônica.</p>
+            <span class="btn primario">Continuar</span>
+          </div>
+        </div>
+        <figcaption><b>Erro.</b> Sem vermelho, sem tremor e sem som de erro. A resposta da criança aparece em tom neutro, e o Sr. Lâmpada mostra o caminho certo com calma.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="tela t-rank" role="img" aria-label="Ranking da partida">
+          <h4>Ranking da partida</h4>
+          <div class="podio">
+            <div class="degrau p2"><span class="av" style="background:var(--ceu)" data-forma="triangulo"></span><span class="nome">Raposa Gentil</span><span class="ac">8 acertos</span><div class="bloco">2</div></div>
+            <div class="degrau p1"><span class="av" style="background:var(--luz)" data-forma="estrela"></span><span class="nome">Coruja Azul</span><span class="ac">9 acertos</span><div class="bloco">1</div></div>
+            <div class="degrau p3"><span class="av" style="background:var(--pessego)" data-forma="quadrado"></span><span class="nome">Tatu Sábio</span><span class="ac">8 acertos</span><div class="bloco">3</div></div>
+          </div>
+          <ol class="lista-rank">
+            <li><b>4</b><span>Pato Curioso <small>7 acertos</small></span><small>7.240</small></li>
+            <li><b>5</b><span>Gato Atento <small>7 acertos</small></span><small>7.010</small></li>
+            <li><b>6</b><span>Arara Feliz <small>6 acertos</small></span><small>6.120</small></li>
+            <li><b>7</b><span>Peixe Calmo <small>6 acertos</small></span><small>6.050</small></li>
+          </ol>
+          <div class="selos">
+            <div><span data-icone="grafico"></span>Quem mais evoluiu: Peixe Calmo</div>
+            <div><span data-icone="usuarios"></span>Todos os 12 participaram até o fim</div>
+          </div>
+        </div>
+        <figcaption><b>Ranking.</b> Ordenado primeiro por acertos e só depois pela rapidez. Selos de evolução e participação aparecem para todos. Os apelidos ilustram o formato: nenhum nome real é exibido.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="tela t-prof" role="img" aria-label="Área do professor">
+          <nav>
+            <img src="assets/logo-ary-gomes.jpg" alt="">
+            <span class="ativo"><span data-icone="salas"></span>Salas</span>
+            <span><span data-icone="usuarios"></span>Turmas</span>
+            <span><span data-icone="grafico"></span>Relatórios</span>
+            <span><span data-icone="livro"></span>Perguntas</span>
+            <span><span data-icone="ajustes"></span>Ajustes</span>
+          </nav>
+          <div class="principal">
+            <h4>Sala aberta: 5º ano B</h4>
+            <div class="caixa">
+              <div class="rot">Código para entrar</div>
+              <div class="pin">482 913</div>
+              <div class="rot">8 alunos na sala</div>
+              <div class="alunos"><span class="chip">Coruja Azul</span><span class="chip">Tatu Sábio</span><span class="chip">Raposa Gentil</span><span class="chip">Pato Curioso</span><span class="chip">Gato Atento</span><span class="chip">Arara Feliz</span><span class="chip">Peixe Calmo</span><span class="chip">Lobo Amigo</span></div>
+              <span class="btn primario"><span data-icone="jogar"></span>Iniciar partida</span>
+            </div>
+            <div class="caixa">
+              <div class="ajuste">Modo <span class="seg"><i>Competir</i><i class="on">Cooperar</i><i>Individual</i></span></div>
+              <div class="ajuste">Tempo por pergunta <span class="chip">40 s</span></div>
+              <div class="ajuste">Nível <span class="chip">Aprendendo</span></div>
+              <div class="ajuste">Modo Tranquilo <span class="mini-chave"></span></div>
+              <div class="ajuste">Narração <span class="mini-chave"></span></div>
+              <div class="barra-ref">
+                <div class="rot">Precisa de reforço na turma</div>
+                <div>Subtração<span class="trilho"><b style="width:48%"></b></span>48%</div>
+                <div>Sílaba tônica<span class="trilho"><b style="width:55%"></b></span>55%</div>
+                <div>Divisão<span class="trilho"><b style="width:61%"></b></span>61%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Área do professor.</b> Abrir a sala gera o código. O professor ajusta modo, tempo, nível e acessibilidade antes de iniciar, e vê os conteúdos em que a turma acerta menos.</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="t-arq">
+    <h2 id="t-arq">Arquitetura técnica</h2>
+    <p>Um computador da escola roda o servidor. Os alunos abrem o jogo pelo navegador, na rede da escola, sem instalar nada nos tablets e sem nenhum serviço pago.</p>
+
+    <div class="diagrama">
+      <div class="pilha">
+        <div class="no"><h3>Tablet ou PC do aluno</h3><ul><li>React + Vite</li><li>Sr. Lâmpada e letras 3D (React Three Fiber)</li><li>Narração pela Web Speech API</li></ul></div>
+        <div class="no"><h3>PC do professor</h3><ul><li>Área protegida por login</li><li>Salas, relatórios, perguntas</li></ul></div>
+      </div>
+      <div class="ligacao"><svg viewBox="0 0 54 16" aria-hidden="true"><path d="M2 8h50M8 2 2 8l6 6M46 2l6 6-6 6" fill="none" stroke="#8FA8BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>tempo real<br>(Socket.IO)<br>e API</div>
+      <div class="no servidor"><h3>Servidor Node.js</h3><ul><li>Express: API de perguntas, resultados e relatórios</li><li>Socket.IO: salas com código, respostas e ranking ao vivo</li><li>Pontuação calculada no servidor</li><li>Validação de dados (zod), senhas com bcrypt</li></ul></div>
+      <div class="ligacao"><svg viewBox="0 0 54 16" aria-hidden="true"><path d="M2 8h50M8 2 2 8l6 6M46 2l6 6-6 6" fill="none" stroke="#8FA8BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>SQL</div>
+      <div class="no banco"><h3>PostgreSQL</h3><ul><li>Já instalado neste computador (versão 18.6)</li><li>Perguntas, turmas, partidas, respostas, evolução</li></ul></div>
+    </div>
+
+    <div class="colunas">
+      <div>
+        <h3>Estrutura de pastas</h3>
+<pre>jogo_culminancia/
+  client/                 jogo (React + Vite)
+    src/
+      telas/              Início, Disciplina, Conteúdo,
+                          Nível, Pergunta, Feedback,
+                          Ranking, Resultado, Professor
+      componentes/        botões, cartões, temporizador
+      tres-d/             Sr. Lâmpada, letras, estrelas,
+                          medalhas, pódio (+ versão 2D)
+      narracao/           fila de falas pt-BR
+      acessibilidade/     Modo Tranquilo, preferências
+      estado/             sessão do jogador, reconexão
+  server/                 Node + Express + Socket.IO
+    src/
+      rotas/              perguntas, professor, relatórios
+      partidas/           salas, PIN, ciclo da partida
+      pontuacao/          regras de pontos e ranking
+      banco/              conexão e consultas
+    db/
+      schema.sql          tabelas
+      seed-questoes.sql   120 questões iniciais
+  .env.example
+  README.md</pre>
+        <h3 style="margin-top:1.6rem">Tabelas principais</h3>
+<pre>professores       login e senha protegida
+turmas            nome da turma, professor
+alunos            apelido e código; sem nome completo
+questoes          disciplina, conteúdo, nível, enunciado,
+                  alternativas, resposta, explicação,
+                  texto de narração, apoio visual
+partidas          PIN, modo, tempo, nível, situação
+participantes     aluno ou apelido em cada partida
+respostas         questão, escolha, acerto, tempo
+resultados        resumo por partida e por conteúdo</pre>
+      </div>
+      <div>
+        <h3>Decisões que já tomei</h3>
+        <ul class="decisoes">
+          <li><b>Pontuação justa para quem precisa de tempo</b>Cada acerto vale 1.000 pontos. A rapidez rende no máximo 200 a mais, e só começa a contar depois de um tempo mínimo de leitura. O ranking ordena por acertos primeiro.</li>
+          <li><b>Recarregar a página não apaga nada</b>A pontuação mora no servidor. Se o tablet recarregar, o aluno volta para a mesma sala com os mesmos pontos.</li>
+          <li><b>Partidas separadas de verdade</b>Cada sala tem seu PIN e seu canal no servidor. Respostas de uma sala nunca chegam a outra.</li>
+          <li><b>Narração sem atropelos</b>Uma fila única de falas: uma frase termina antes da próxima começar. Escolhe a voz em português do Brasil disponível no aparelho, com velocidade e volume ajustáveis.</li>
+          <li><b>3D leve, com plano B</b>O personagem é desenhado em código, sem arquivos pesados. Em aparelhos fracos ou sem 3D, entra a versão 2D automaticamente.</li>
+          <li><b>LGPD</b>Sem nome completo, sem anúncios, sem rastreadores. Fontes e bibliotecas ficam no próprio servidor. Só o professor vê relatórios, após login.</li>
+          <li><b>Banco de questões editável</b>As 120 questões iniciais (60 de Matemática, 60 de Português, divididas por conteúdo e nível) ficam no banco, e o professor pode cadastrar novas pela área dele.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="aprovar" aria-labelledby="t-aprovar">
+    <h2 id="t-aprovar">O que preciso que você aprove</h2>
+    <ol>
+      <li>O visual do Sr. Lâmpada: lâmpada com topete em laço, corpo de lápis e a pincelada de luz atrás.</li>
+      <li>A paleta, com o roxo do nome da escola nos títulos e o âmbar suave da pincelada.</li>
+      <li>A tipografia: Fredoka, Atkinson Hyperlegible e Nunito.</li>
+      <li>O jeito das telas mostradas acima.</li>
+      <li>A arquitetura: um servidor Node.js na escola, com PostgreSQL, acessado pelos tablets na rede local.</li>
+    </ol>
+    <p>Com a aprovação, começo a implementação pela etapa 2 (interface), já com o personagem 3D integrado.</p>
+  </section>
+</main>
+
+<script type="module">
+  import { srLampadaSVG } from './js/sr-lampada-2d.js';
+
+  // ---------- Ícones (traço único, mesmo estilo em toda a interface) ----------
+  const ICONES = {
+    volume: '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
+    repetir: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+    jogar: '<path d="M7 4.5v15l12-7.5z"/>',
+    entrar: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/>',
+    ajuda: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+    ajustes: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+    usuarios: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    grafico: '<path d="M3 3v18h18"/><path d="M8 16v-4M13 16V8M18 16v-7"/>',
+    salas: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+    livro: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+  };
+  const icone = (n) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[n]}</svg>`;
+  document.querySelectorAll('[data-icone]').forEach((el) => (el.outerHTML = icone(el.dataset.icone)));
+
+  const FORMAS = {
+    circulo: '<circle cx="12" cy="12" r="9"/>',
+    triangulo: '<path d="M12 3 22 20H2z"/>',
+    quadrado: '<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/>',
+    estrela: '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/>',
+  };
+  document.querySelectorAll('[data-forma]').forEach((el) => {
+    const svg = `<svg viewBox="0 0 24 24" fill="#2E4A6B" stroke="#2E4A6B" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">${FORMAS[el.dataset.forma]}</svg>`;
+    if (el.classList.contains('av')) el.innerHTML = svg;
+    else el.outerHTML = svg;
+  });
+
+  // Personagem 2D nas telas
+  document.querySelectorAll('[data-sr]').forEach((el) => (el.innerHTML = srLampadaSVG(el.dataset.sr)));
+
+  // Apoio visual: maçãs
+  const maca = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 12c-3-3-13-3-13 9 0 8 5 14 9 14 2 0 3-1 4-1s2 1 4 1c4 0 9-6 9-14 0-12-10-12-13-9z" fill="#EBA79A" stroke="#2E4A6B" stroke-width="2"/><path d="M20 12c0-3 1-6 3-7" fill="none" stroke="#2E4A6B" stroke-width="2" stroke-linecap="round"/><path d="M22 9c3-3 7-2 8-1-2 3-6 3-8 1z" fill="#BFD5C4" stroke="#2E4A6B" stroke-width="1.6"/></svg>';
+  document.querySelectorAll('[data-apoio]').forEach((el) => {
+    const [x, y] = el.dataset.apoio.split('+').map(Number);
+    el.innerHTML = maca.repeat(x) + '<span class="op">+</span>' + maca.repeat(y);
+    el.setAttribute('aria-label', `${x} maçãs mais ${y} maçãs`);
+  });
+
+  // ---------- Seis momentos ----------
+  const MOMENTOS = [
+    ['boasVindas', 'Boas-vindas', 'acena ao abrir o jogo'],
+    ['explicando', 'Lendo a pergunta', 'inclina a cabeça e fala'],
+    ['comemorando', 'Comemorando', 'acende e ganha estrelas'],
+    ['incentivando', 'Incentivando', 'olhar acolhedor, sem bronca'],
+    ['explicacao', 'Explicando', 'aponta para a explicação'],
+    ['final', 'Resultado final', 'dá uma volta de alegria'],
+  ];
+  document.getElementById('momentos').innerHTML = MOMENTOS.map(
+    ([e, t, d]) => `<li><div class="sr">${srLampadaSVG(e, { titulo: 'Sr. Lâmpada: ' + t })}</div><b>${t}</b><span>${d}</span></li>`
+  ).join('');
+
+  // ---------- Paleta com contraste calculado ----------
+  const lum = (hex) => {
+    const c = hex.match(/\w\w/g).map((h) => parseInt(h, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const fmt = (n) => n.toFixed(1).replace('.', ',') + ':1';
+  const cartao = ([nome, hex, papel, texto]) => {
+    const r = contraste(hex, texto);
+    return `<div class="cor"><div class="amostra" style="background:${hex};color:${texto}">${nome}</div>
+      <div class="info"><b>${papel}</b><code>${hex}</code><div class="contraste">Texto sobre ela: ${fmt(r)} ${r >= 7 ? '(AAA)' : r >= 4.5 ? '(AA)' : '(só decoração)'}</div></div></div>`;
+  };
+  const T = '#354451';
+  document.getElementById('paletaEscola').innerHTML = [
+    ['Roxo Ary', '#4E3D7A', 'Títulos e botão principal', '#FFFFFF'],
+    ['Azul traço', '#2E4A6B', 'Contornos, ícones, rosto', '#FFFFFF'],
+    ['Luz', '#F6D3A1', 'Pincelada, botão secundário', T],
+    ['Âmbar', '#F0B866', 'Estrelas e temporizador', T],
+    ['Cinza PEI', '#AFC5D5', 'Bordas e trilhos', T],
+    ['Texto', '#354451', 'Todo texto de leitura', '#FFFFFF'],
+  ].map(cartao).join('');
+  document.getElementById('paletaFundos').innerHTML = [
+    ['Creme', '#FFFDF7', 'Fundo de todas as telas', T],
+    ['Bege', '#F5F0E6', 'Áreas de apoio', T],
+    ['Céu', '#DCEAF5', 'Alternativa do círculo', T],
+    ['Menta', '#DDEDE4', 'Alternativa do triângulo, acerto', T],
+    ['Pêssego', '#F4DFD2', 'Alternativa do quadrado', T],
+    ['Lavanda', '#E8E1F2', 'Alternativa da estrela', T],
+    ['Sálvia', '#BFD5C4', 'Progresso concluído', T],
+  ].map(cartao).join('');
+
+  // ---------- Narração (fila única, pt-BR) ----------
+  const FALAS = {
+    boasVindas: 'Oi! Eu sou o Sr. Lâmpada. Vamos aprender juntos?',
+    explicando: 'Ana tem duas maçãs. Ela ganhou mais três. Quantas maçãs Ana tem agora?',
+    comemorando: 'Muito bem! Duas maçãs mais três maçãs são cinco maçãs.',
+    incentivando: 'Quase lá! Vamos ver juntos qual é a resposta certa.',
+    explicacao: 'Olhe aqui: juntamos as duas maçãs com as três maçãs e contamos todas. Dá cinco.',
+    final: 'Parabéns! Você acertou oito perguntas. Você está aprendendo muito!',
+  };
+  const falaTexto = document.getElementById('falaTexto');
+  const aviso = document.getElementById('avisoVoz');
+  const velocidade = document.getElementById('velocidade');
+  let estadoAtual = 'boasVindas';
+  const temVoz = 'speechSynthesis' in window;
+  const vozPtBR = () => speechSynthesis.getVoices().find((v) => v.lang.replace('_', '-').toLowerCase() === 'pt-br') || speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith('pt'));
+  function falar(texto) {
+    if (!temVoz) { aviso.hidden = false; aviso.textContent = 'Este navegador não tem narração. O jogo continua funcionando com o texto na tela.'; return; }
+    speechSynthesis.cancel();
+    const f = new SpeechSynthesisUtterance(texto);
+    f.lang = 'pt-BR';
+    const v = vozPtBR();
+    if (v) f.voice = v;
+    else { aviso.hidden = false; aviso.textContent = 'Não encontrei uma voz em português neste aparelho. A fala usa a voz padrão.'; }
+    f.rate = Number(velocidade.value);
+    f.pitch = 1.05;
+    speechSynthesis.speak(f);
+  }
+  document.getElementById('ouvir').addEventListener('click', () => falar(FALAS[estadoAtual]));
+
+  // ---------- Personagem 3D ----------
+  const palco = document.getElementById('palco');
+  document.getElementById('fallback2d').innerHTML = srLampadaSVG('boasVindas');
+  let personagem = null;
+  try {
+    const { criarSrLampada } = await import('./js/sr-lampada-3d.js');
+    personagem = criarSrLampada(document.getElementById('canvas3d'), { estado: 'boasVindas' });
+  } catch (erro) {
+    console.warn('3D indisponível, usando 2D', erro);
+  }
+  if (!personagem) palco.classList.add('sem3d');
+
+  document.getElementById('estados').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-estado]');
+    if (!b) return;
+    estadoAtual = b.dataset.estado;
+    document.querySelectorAll('#estados button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    falaTexto.textContent = FALAS[estadoAtual];
+    if (personagem) personagem.definirEstado(estadoAtual);
+    else document.getElementById('fallback2d').innerHTML = srLampadaSVG(estadoAtual);
+  });
+
+  // ---------- Modo Tranquilo ----------
+  const chave = document.getElementById('chaveTranquilo');
+  chave.addEventListener('click', () => {
+    const ligado = chave.getAttribute('aria-checked') !== 'true';
+    chave.setAttribute('aria-checked', String(ligado));
+    document.body.classList.toggle('tranquilo', ligado);
+    if (personagem) personagem.definirTranquilo(ligado);
+  });
+</script>
+</body>
+</html>

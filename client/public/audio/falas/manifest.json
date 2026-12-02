@@ -1,0 +1,4 @@
+{
+  "_comentario": "Para usar uma gravação no lugar da voz sintetizada, coloque o arquivo nesta pasta e adicione a chave abaixo. Ex.: \"acerto\": \"acerto.mp3\". Chaves: boasVindas, inicioRodada, vamosLa, apresentandoPergunta, acerto, erro, tempo, final, finalTodos, teste, pausa.",
+  "falas": {}
+}
