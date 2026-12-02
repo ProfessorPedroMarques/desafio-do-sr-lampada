@@ -37,10 +37,10 @@ function partidaJogada(n) {
     });
 }
 
-test('serve as 150 questões', async () => {
+test('serve as 156 questões', async () => {
   const r = await fetch(`${base}/api/questoes`);
   assert.equal(r.status, 200);
-  assert.equal((await r.json()).questoes.length, 150);
+  assert.equal((await r.json()).questoes.length, 156);
 });
 
 test('salva o resultado da partida uma única vez', async () => {

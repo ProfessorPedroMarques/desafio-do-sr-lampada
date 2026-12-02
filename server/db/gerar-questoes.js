@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { matematica, portugues } from './fonte-questoes.js';
+import { matematica, portugues, comImagens } from './fonte-questoes.js';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 export const PONTOS_POR_NIVEL = { 1: 100, 2: 200, 3: 300 };
@@ -145,13 +145,36 @@ export function gerar() {
     }
   }
 
+  // Questões com imagens nas alternativas (só imagem, ou texto e imagem)
+  comImagens.forEach((q, i) => {
+    questoes.push({
+      id: `MAT-${SIGLA[q.conteudo]}-${q.nivel}-I${String(i + 1).padStart(2, '0')}`,
+      disciplina: 'matematica',
+      conteudo: q.conteudo,
+      nivel: q.nivel,
+      pontos: PONTOS_POR_NIVEL[q.nivel],
+      texto: null,
+      enunciado: q.texto,
+      alternativas: q.alternativas,
+      correta: q.correta,
+      explicacao: q.explicacao,
+      narracao: paraFala(q.texto),
+      narracaoExplicacao: paraFala(q.explicacao),
+      // Alternativa só com imagem não tem texto para narrar (null).
+      narracaoAlternativas: q.alternativas.map((a) => (a.texto ? paraFala(a.texto) : null)),
+      conta: null,
+      apoioVisual: null,
+    });
+  });
+
   // Conferências básicas
   const ids = new Set();
   for (const q of questoes) {
     if (ids.has(q.id)) throw new Error('ID repetido: ' + q.id);
     ids.add(q.id);
     if (q.alternativas.length !== 4) throw new Error('Questão sem 4 alternativas: ' + q.id);
-    if (new Set(q.alternativas.map((a) => a.toLowerCase())).size !== 4) throw new Error('Alternativas repetidas: ' + q.id);
+    if (new Set(q.alternativas.map((a) => JSON.stringify(a).toLowerCase())).size !== 4) throw new Error('Alternativas repetidas: ' + q.id);
+    if (!Number.isInteger(q.correta) || q.correta < 0 || q.correta > 3) throw new Error('Resposta inválida: ' + q.id);
   }
   return questoes;
 }

@@ -1,16 +1,16 @@
-// Gera com antecedência a voz de todas as falas fixas e das 150 questões,
+// Gera com antecedência a voz de todas as falas fixas e das questões,
 // para o Sr. Lâmpada responder na hora durante a partida.
 // Uso: npm run voz:preparar  (pode levar de 20 a 60 minutos na primeira vez;
 // pode ser interrompido e retomado: o que já foi gerado fica guardado).
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { criarVoz } from '../server/src/voz.js';
+import { criarVoz, chaveDe } from '../server/src/voz.js';
 import { falasFixas } from '../client/src/audio/falas.js';
 
 const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const banco = JSON.parse(readFileSync(path.join(raiz, 'server', 'data', 'questoes.json'), 'utf8'));
-const voz = criarVoz();
+const voz = criarVoz({ prioridadeBaixa: false });
 
 if (!voz.disponivel) {
   console.error('A voz offline não está instalada. Rode antes: npm run voz:instalar');
@@ -18,6 +18,22 @@ if (!voz.disponivel) {
 }
 
 const itens = falasFixas(banco);
+
+// Remove áudios antigos (de textos ou ritmos que mudaram). Falas com nomes de
+// alunos também saem: são geradas de novo quando forem usadas.
+const pasta = path.dirname(voz.arquivo('x'));
+const manter = new Set(itens.map((i) => `${chaveDe(i.texto, i.estilo)}.wav`));
+let removidos = 0;
+for (const f of readdirSync(pasta)) {
+  if (!f.endsWith('.wav') || manter.has(f)) continue;
+  try {
+    rmSync(path.join(pasta, f));
+    removidos++;
+  } catch {
+    /* arquivo em uso: fica para a próxima vez */
+  }
+}
+if (removidos) console.log(`${removidos} áudios antigos removidos.`);
 const faltam = itens.filter((i) => !voz.pronto(i.texto, i.estilo));
 console.log(`${itens.length} falas no total; ${itens.length - faltam.length} já prontas; gerando ${faltam.length}.`);
 

@@ -4173,5 +4173,339 @@
     ],
     "conta": null,
     "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-1-I01",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual imagem mostra 5 maçãs?",
+    "alternativas": [
+      {
+        "imagem": {
+          "objeto": "maca",
+          "grupos": [
+            4
+          ]
+        }
+      },
+      {
+        "imagem": {
+          "objeto": "maca",
+          "grupos": [
+            5
+          ]
+        }
+      },
+      {
+        "imagem": {
+          "objeto": "maca",
+          "grupos": [
+            6
+          ]
+        }
+      },
+      {
+        "imagem": {
+          "objeto": "maca",
+          "grupos": [
+            3
+          ]
+        }
+      }
+    ],
+    "correta": 1,
+    "explicacao": "Contando uma por uma: 1, 2, 3, 4, 5. A imagem certa tem 5 maçãs.",
+    "narracao": "Qual imagem mostra 5 maçãs?",
+    "narracaoExplicacao": "Contando uma por uma: 1, 2, 3, 4, 5. A imagem certa tem 5 maçãs.",
+    "narracaoAlternativas": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-1-I02",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Lia tem 2 bolas e ganhou mais 2. Com quantas bolas ela ficou?",
+    "alternativas": [
+      {
+        "texto": "3",
+        "imagem": {
+          "objeto": "bola",
+          "grupos": [
+            3
+          ]
+        }
+      },
+      {
+        "texto": "5",
+        "imagem": {
+          "objeto": "bola",
+          "grupos": [
+            5
+          ]
+        }
+      },
+      {
+        "texto": "2",
+        "imagem": {
+          "objeto": "bola",
+          "grupos": [
+            2
+          ]
+        }
+      },
+      {
+        "texto": "4",
+        "imagem": {
+          "objeto": "bola",
+          "grupos": [
+            4
+          ]
+        }
+      }
+    ],
+    "correta": 3,
+    "explicacao": "2 + 2 = 4. Juntando as 2 bolas com mais 2 bolas, ficamos com 4 bolas.",
+    "narracao": "Lia tem 2 bolas e ganhou mais 2. Com quantas bolas ela ficou?",
+    "narracaoExplicacao": "2 mais 2 é igual a 4. Juntando as 2 bolas com mais 2 bolas, ficamos com 4 bolas.",
+    "narracaoAlternativas": [
+      "3",
+      "5",
+      "2",
+      "4"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-ADI-1-I03",
+    "disciplina": "matematica",
+    "conteudo": "adicao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual opção tem 3 lápis?",
+    "alternativas": [
+      {
+        "texto": "2 lápis"
+      },
+      {
+        "imagem": {
+          "objeto": "lapis",
+          "grupos": [
+            4
+          ]
+        }
+      },
+      {
+        "imagem": {
+          "objeto": "lapis",
+          "grupos": [
+            3
+          ]
+        }
+      },
+      {
+        "texto": "5 lápis"
+      }
+    ],
+    "correta": 2,
+    "explicacao": "Contando os lápis da alternativa C: 1, 2, 3. São 3 lápis.",
+    "narracao": "Qual opção tem 3 lápis?",
+    "narracaoExplicacao": "Contando os lápis da alternativa C: 1, 2, 3. São 3 lápis.",
+    "narracaoAlternativas": [
+      "2 lápis",
+      null,
+      null,
+      "5 lápis"
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-SUB-1-I04",
+    "disciplina": "matematica",
+    "conteudo": "subtracao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Havia 5 flores. Bia pegou 2. Qual imagem mostra as flores que sobraram?",
+    "alternativas": [
+      {
+        "imagem": {
+          "objeto": "flor",
+          "grupos": [
+            3
+          ]
+        }
+      },
+      {
+        "imagem": {
+          "objeto": "flor",
+          "grupos": [
+            2
+          ]
+        }
+      },
+      {
+        "imagem": {
+          "objeto": "flor",
+          "grupos": [
+            5
+          ]
+        }
+      },
+      {
+        "imagem": {
+          "objeto": "flor",
+          "grupos": [
+            4
+          ]
+        }
+      }
+    ],
+    "correta": 0,
+    "explicacao": "5 − 2 = 3. Tirando 2 das 5 flores, sobram 3 flores.",
+    "narracao": "Havia 5 flores. Bia pegou 2. Qual imagem mostra as flores que sobraram?",
+    "narracaoExplicacao": "5 menos 2 é igual a 3. Tirando 2 das 5 flores, sobram 3 flores.",
+    "narracaoAlternativas": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-MUL-1-I05",
+    "disciplina": "matematica",
+    "conteudo": "multiplicacao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "Qual imagem mostra 2 grupos com 3 estrelas em cada um?",
+    "alternativas": [
+      {
+        "imagem": {
+          "objeto": "estrela",
+          "grupos": [
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "imagem": {
+          "objeto": "estrela",
+          "grupos": [
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "imagem": {
+          "objeto": "estrela",
+          "grupos": [
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "imagem": {
+          "objeto": "estrela",
+          "grupos": [
+            2,
+            2,
+            2
+          ]
+        }
+      }
+    ],
+    "correta": 2,
+    "explicacao": "2 × 3 = 6. São 2 grupos, e cada grupo tem 3 estrelas.",
+    "narracao": "Qual imagem mostra 2 grupos com 3 estrelas em cada um?",
+    "narracaoExplicacao": "2 vezes 3 é igual a 6. São 2 grupos, e cada grupo tem 3 estrelas.",
+    "narracaoAlternativas": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "conta": null,
+    "apoioVisual": null
+  },
+  {
+    "id": "MAT-DIV-1-I06",
+    "disciplina": "matematica",
+    "conteudo": "divisao",
+    "nivel": 1,
+    "pontos": 100,
+    "texto": null,
+    "enunciado": "São 6 peixes para 2 aquários iguais. Quantos peixes ficam em cada aquário?",
+    "alternativas": [
+      {
+        "texto": "2",
+        "imagem": {
+          "objeto": "peixe",
+          "grupos": [
+            2
+          ]
+        }
+      },
+      {
+        "texto": "4",
+        "imagem": {
+          "objeto": "peixe",
+          "grupos": [
+            4
+          ]
+        }
+      },
+      {
+        "texto": "6",
+        "imagem": {
+          "objeto": "peixe",
+          "grupos": [
+            6
+          ]
+        }
+      },
+      {
+        "texto": "3",
+        "imagem": {
+          "objeto": "peixe",
+          "grupos": [
+            3
+          ]
+        }
+      }
+    ],
+    "correta": 3,
+    "explicacao": "6 ÷ 2 = 3. Repartindo 6 peixes em 2 aquários iguais, cada um fica com 3.",
+    "narracao": "São 6 peixes para 2 aquários iguais. Quantos peixes ficam em cada aquário?",
+    "narracaoExplicacao": "6 dividido por 2 é igual a 3. Repartindo 6 peixes em 2 aquários iguais, cada um fica com 3.",
+    "narracaoAlternativas": [
+      "2",
+      "4",
+      "6",
+      "3"
+    ],
+    "conta": null,
+    "apoioVisual": null
   }
 ]

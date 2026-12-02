@@ -21,6 +21,8 @@ const ICONES = {
   seguir: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
   usuarios: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   lua: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  sino: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  semSino: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M2 2l20 20"/>',
 };
 
 export function Icone({ nome, tamanho = '1.25em' }) {
@@ -211,6 +213,27 @@ function Objeto({ tipo, riscado = false }) {
 }
 
 const repetir = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+
+const NOME_OBJETO = { maca: ['maçã', 'maçãs'], bola: ['bola', 'bolas'], flor: ['flor', 'flores'], lapis: ['lápis', 'lápis'], peixe: ['peixe', 'peixes'], estrela: ['estrela', 'estrelas'] };
+const descreverGrupo = (objeto, n) => `${n} ${NOME_OBJETO[objeto]?.[n === 1 ? 0 : 1] ?? objeto}`;
+
+/**
+ * Imagem de uma alternativa: um ou mais grupos de objetos desenhados.
+ * A descrição fica só para leitores de tela; o Sr. Lâmpada não a narra.
+ */
+export function ImagemDeAlternativa({ imagem }) {
+  const { objeto, grupos } = imagem;
+  const descricao = grupos.length > 1 ? `${grupos.length} grupos de ${descreverGrupo(objeto, grupos[0])}` : descreverGrupo(objeto, grupos[0]);
+  return (
+    <span className="alt-imagem" role="img" aria-label={descricao}>
+      {grupos.map((n, g) => (
+        <span key={g} className={`grupo-obj ${grupos.length > 1 ? 'caixa' : ''}`}>
+          {repetir(n, (i) => <Objeto key={i} tipo={objeto} />)}
+        </span>
+      ))}
+    </span>
+  );
+}
 
 /** Desenha a conta com objetos (apenas nas questões do nível fácil). */
 export function Apoio({ apoio }) {

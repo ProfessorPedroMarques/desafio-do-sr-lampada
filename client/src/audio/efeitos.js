@@ -1,44 +1,29 @@
 // Efeitos sonoros sintetizados com Web Audio: nenhum arquivo para baixar,
 // funcionam sem internet. Sons curtos, de sino suave, sem alarmes.
 
-let ctx = null;
-let mestre = null;
+import { contexto, canal, audioLiberado } from './mixer.js';
+
+export { desbloquearAudio } from './mixer.js';
+
 let ocupadoAte = 0; // performance.now() em que o último efeito termina
-let ajustes = { sons: true, volume: 0.8, tranquilo: false, tiqueNoTranquilo: false };
+let ajustes = { sons: true, tranquilo: false, tiqueNoTranquilo: false };
 let silenciarQuando = () => false;
 
+// O volume dos efeitos fica no canal "efeitos" da mesa de som (mixer.js).
 export function configurarEfeitos(novos, opcoes = {}) {
   ajustes = { ...ajustes, ...novos };
   if (opcoes.silenciarQuando) silenciarQuando = opcoes.silenciarQuando;
-  if (mestre) mestre.gain.value = volumeMestre();
-}
-
-const volumeMestre = () => ajustes.volume * (ajustes.tranquilo ? 0.6 : 1);
-
-/** Precisa ser chamado num clique: navegadores só liberam áudio após um gesto. */
-export function desbloquearAudio() {
-  try {
-    if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      ctx = new AC();
-      mestre = ctx.createGain();
-      mestre.gain.value = volumeMestre();
-      mestre.connect(ctx.destination);
-    }
-    if (ctx.state === 'suspended') ctx.resume();
-  } catch {
-    ctx = null;
-  }
 }
 
 function nota(freq, inicio, duracao, { tipo = 'sine', ganho = 0.2, harmonico = 0.25 } = {}) {
+  const ctx = contexto();
+  const saida = canal('efeitos');
   const t0 = ctx.currentTime + inicio;
   const env = ctx.createGain();
   env.gain.setValueAtTime(0.0001, t0);
   env.gain.exponentialRampToValueAtTime(ganho, t0 + 0.012);
   env.gain.exponentialRampToValueAtTime(0.0001, t0 + duracao);
-  env.connect(mestre);
+  env.connect(saida);
   const osc = ctx.createOscillator();
   osc.type = tipo;
   osc.frequency.value = freq;
@@ -51,7 +36,7 @@ function nota(freq, inicio, duracao, { tipo = 'sine', ganho = 0.2, harmonico = 0
     env2.gain.setValueAtTime(0.0001, t0);
     env2.gain.exponentialRampToValueAtTime(ganho * harmonico, t0 + 0.01);
     env2.gain.exponentialRampToValueAtTime(0.0001, t0 + duracao * 0.6);
-    env2.connect(mestre);
+    env2.connect(saida);
     const o2 = ctx.createOscillator();
     o2.frequency.value = freq * 2;
     o2.connect(env2);
@@ -60,10 +45,14 @@ function nota(freq, inicio, duracao, { tipo = 'sine', ganho = 0.2, harmonico = 0
   }
 }
 
+// Um efeito nunca toca por cima de outro: se ainda houver um tocando, o
+// novo começa logo depois dele.
 function tocar(notas, duracaoTotal) {
-  if (!ajustes.sons || !ctx || ctx.state !== 'running') return false;
-  notas.forEach(([f, ini, dur, op]) => nota(f, ini, dur, op));
-  ocupadoAte = Math.max(ocupadoAte, performance.now() + duracaoTotal * 1000);
+  if (!ajustes.sons || !audioLiberado()) return false;
+  const agora = performance.now();
+  const atraso = Math.max(0, (ocupadoAte - agora) / 1000);
+  notas.forEach(([f, ini, dur, op]) => nota(f, ini + atraso, dur, op));
+  ocupadoAte = agora + (atraso + duracaoTotal) * 1000;
   return true;
 }
 
@@ -77,7 +66,7 @@ export function aguardarSilencio() {
 export function tique(urgente = false) {
   if (ajustes.tranquilo && !ajustes.tiqueNoTranquilo) return;
   if (silenciarQuando()) return;
-  if (!ajustes.sons || !ctx || ctx.state !== 'running') return;
+  if (!ajustes.sons || !audioLiberado()) return;
   nota(urgente ? 880 : 660, 0, urgente ? 0.09 : 0.06, { ganho: urgente ? 0.09 : 0.05, harmonico: 0 });
 }
 

@@ -28,6 +28,12 @@ globalThis.Audio = class {
   constructor(url) {
     this.url = url;
   }
+  set src(u) {
+    this.url = u;
+  }
+  get src() {
+    return this.url;
+  }
   play() {
     tocados.push(decodeURIComponent(this.url.split('/').pop()));
     setTimeout(() => this.onended?.(), 10);

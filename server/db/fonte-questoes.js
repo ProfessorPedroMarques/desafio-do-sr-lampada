@@ -224,3 +224,71 @@ export const portugues = {
     ],
   },
 };
+
+// ---------------------------------------------------------------- COM IMAGENS
+// Questões em que as alternativas são imagens (grupos de objetos desenhados)
+// ou misturam texto e imagem. O narrador lê só o rótulo ("Alternativa B.")
+// quando a alternativa é apenas imagem, e lê o texto quando ele existe.
+// imagem: { objeto, grupos: [quantidade em cada grupo] }
+const img = (objeto, ...grupos) => ({ objeto, grupos });
+
+export const comImagens = [
+  {
+    conteudo: 'adicao',
+    nivel: 1,
+    texto: 'Qual imagem mostra 5 maçãs?',
+    alternativas: [{ imagem: img('maca', 4) }, { imagem: img('maca', 5) }, { imagem: img('maca', 6) }, { imagem: img('maca', 3) }],
+    correta: 1,
+    explicacao: 'Contando uma por uma: 1, 2, 3, 4, 5. A imagem certa tem 5 maçãs.',
+  },
+  {
+    conteudo: 'adicao',
+    nivel: 1,
+    texto: 'Lia tem 2 bolas e ganhou mais 2. Com quantas bolas ela ficou?',
+    alternativas: [
+      { texto: '3', imagem: img('bola', 3) },
+      { texto: '5', imagem: img('bola', 5) },
+      { texto: '2', imagem: img('bola', 2) },
+      { texto: '4', imagem: img('bola', 4) },
+    ],
+    correta: 3,
+    explicacao: '2 + 2 = 4. Juntando as 2 bolas com mais 2 bolas, ficamos com 4 bolas.',
+  },
+  {
+    conteudo: 'adicao',
+    nivel: 1,
+    texto: 'Qual opção tem 3 lápis?',
+    alternativas: [{ texto: '2 lápis' }, { imagem: img('lapis', 4) }, { imagem: img('lapis', 3) }, { texto: '5 lápis' }],
+    correta: 2,
+    explicacao: 'Contando os lápis da alternativa C: 1, 2, 3. São 3 lápis.',
+  },
+  {
+    conteudo: 'subtracao',
+    nivel: 1,
+    texto: 'Havia 5 flores. Bia pegou 2. Qual imagem mostra as flores que sobraram?',
+    alternativas: [{ imagem: img('flor', 3) }, { imagem: img('flor', 2) }, { imagem: img('flor', 5) }, { imagem: img('flor', 4) }],
+    correta: 0,
+    explicacao: '5 − 2 = 3. Tirando 2 das 5 flores, sobram 3 flores.',
+  },
+  {
+    conteudo: 'multiplicacao',
+    nivel: 1,
+    texto: 'Qual imagem mostra 2 grupos com 3 estrelas em cada um?',
+    alternativas: [{ imagem: img('estrela', 2, 2) }, { imagem: img('estrela', 3, 3, 3) }, { imagem: img('estrela', 3, 3) }, { imagem: img('estrela', 2, 2, 2) }],
+    correta: 2,
+    explicacao: '2 × 3 = 6. São 2 grupos, e cada grupo tem 3 estrelas.',
+  },
+  {
+    conteudo: 'divisao',
+    nivel: 1,
+    texto: 'São 6 peixes para 2 aquários iguais. Quantos peixes ficam em cada aquário?',
+    alternativas: [
+      { texto: '2', imagem: img('peixe', 2) },
+      { texto: '4', imagem: img('peixe', 4) },
+      { texto: '6', imagem: img('peixe', 6) },
+      { texto: '3', imagem: img('peixe', 3) },
+    ],
+    correta: 3,
+    explicacao: '6 ÷ 2 = 3. Repartindo 6 peixes em 2 aquários iguais, cada um fica com 3.',
+  },
+];

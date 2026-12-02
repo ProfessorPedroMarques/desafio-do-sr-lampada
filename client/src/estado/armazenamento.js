@@ -40,7 +40,11 @@ export const AJUSTES_PADRAO = Object.freeze({
   // Som e voz
   narracao: true,
   sons: true,
-  volume: 0.8,
+  musica: true,
+  volume: 0.8, // volume geral
+  volumeVoz: 1,
+  volumeMusica: 0.45,
+  volumeEfeitos: 0.8,
   vozId: 'auto', // 'auto', 'piper' ou 'nav:<voz do navegador>'
   velocidade: 1, // multiplicador para as vozes do navegador
   // Acessibilidade

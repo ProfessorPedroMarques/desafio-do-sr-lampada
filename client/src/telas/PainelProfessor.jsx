@@ -154,11 +154,22 @@ export function PainelProfessor({ partida, ajustes, atualizar, fechar, agir, aoR
         <section className="painel-secao" aria-labelledby="p-som">
           <h3 id="p-som">Voz e sons</h3>
           <Chave ligada={ajustes.narracao} aoMudar={(v) => atualizar({ narracao: v })}>Narração do Sr. Lâmpada</Chave>
+          <Chave ligada={ajustes.musica} aoMudar={(v) => atualizar({ musica: v })} descricao="Desligar a música não desliga a narração.">
+            Música de fundo
+          </Chave>
           <Chave ligada={ajustes.sons} aoMudar={(v) => atualizar({ sons: v })}>Efeitos sonoros</Chave>
-          <label className="campo">
-            Volume: {Math.round(ajustes.volume * 100)}%
-            <input type="range" min="0" max="1" step="0.05" value={ajustes.volume} onChange={(e) => atualizar({ volume: Number(e.target.value) })} />
-          </label>
+          {[
+            ['volume', 'Volume geral'],
+            ['volumeVoz', 'Voz do Sr. Lâmpada'],
+            ['volumeMusica', 'Música'],
+            ['volumeEfeitos', 'Efeitos sonoros'],
+          ].map(([chave, rotulo]) => (
+            <label className="campo" key={chave}>
+              {rotulo}: {Math.round(ajustes[chave] * 100)}%
+              <input type="range" min="0" max="1" step="0.05" value={ajustes[chave]} onChange={(e) => atualizar({ [chave]: Number(e.target.value) })} />
+            </label>
+          ))}
+          <p className="nota">Enquanto o Sr. Lâmpada fala, a música abaixa sozinha.</p>
           <label className="campo">
             Voz do Sr. Lâmpada
             <select value={opcoes.some((o) => o.id === ajustes.vozId) ? ajustes.vozId : 'auto'} onChange={(e) => atualizar({ vozId: e.target.value })}>

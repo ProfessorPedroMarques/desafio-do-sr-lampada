@@ -18,16 +18,22 @@ export const NOME_VOZ = 'pt_BR-faber-medium';
 
 // Estilos de fala: parâmetros do próprio modelo neural (ritmo, variação e
 // pausas entre frases), sem filtros sobre o áudio.
+// length_scale < 1 deixa a fala mais rápida sem acelerar o áudio: o próprio
+// modelo pronuncia cada som em menos tempo, mantendo a dicção natural.
+// sentence_silence é a pausa entre frases, em segundos.
 export const ESTILOS = {
-  acolhedor: { length_scale: 1.08, noise_scale: 0.667, noise_w: 0.8, sentence_silence: 0.35 },
-  didatico: { length_scale: 1.15, noise_scale: 0.6, noise_w: 0.7, sentence_silence: 0.5 },
-  animado: { length_scale: 0.98, noise_scale: 0.75, noise_w: 0.9, sentence_silence: 0.3 },
+  acolhedor: { length_scale: 0.97, noise_scale: 0.667, noise_w: 0.8, sentence_silence: 0.2 },
+  didatico: { length_scale: 1.0, noise_scale: 0.62, noise_w: 0.75, sentence_silence: 0.25 },
+  animado: { length_scale: 0.92, noise_scale: 0.75, noise_w: 0.9, sentence_silence: 0.15 },
 };
 export const estiloValido = (e) => Object.hasOwn(ESTILOS, e);
 
 export const TEXTO_MAXIMO = 600;
 export const limparTexto = (t) => String(t ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, TEXTO_MAXIMO);
-export const chaveDe = (texto, estilo) => createHash('sha1').update(`${NOME_VOZ}|${estilo}|${limparTexto(texto)}`).digest('hex');
+// A chave inclui os parâmetros do estilo: mudar o ritmo gera áudios novos,
+// e o cache antigo nunca é servido com o ritmo errado.
+export const chaveDe = (texto, estilo) =>
+  createHash('sha1').update(`${NOME_VOZ}|${estilo}|${JSON.stringify(ESTILOS[estilo] ?? {})}|${limparTexto(texto)}`).digest('hex');
 
 // No Windows, o Piper avisa que terminou um instante antes de soltar o
 // arquivo. Tenta mover por até 2 segundos. A troca de nome é atômica: o
@@ -45,7 +51,7 @@ async function moverQuandoLiberar(origem, destino) {
 }
 
 class ProcessoPiper {
-  constructor(exe, modelo, estilo, log, aoMorrer) {
+  constructor(exe, modelo, estilo, log, aoMorrer, prioridadeBaixa = true) {
     this.estilo = estilo;
     this.fila = { agora: [], depois: [] };
     this.atual = null;
@@ -59,7 +65,7 @@ class ProcessoPiper {
     // Prioridade abaixo do normal: gerar voz nunca pode atrasar o navegador
     // (com o processador cheio, o áudio do jogo engasga).
     try {
-      os.setPriority(this.proc.pid, os.constants.priority.PRIORITY_BELOW_NORMAL);
+      if (prioridadeBaixa) os.setPriority(this.proc.pid, os.constants.priority.PRIORITY_BELOW_NORMAL);
     } catch {
       /* sem permissão: segue com a prioridade padrão */
     }
@@ -93,7 +99,7 @@ class ProcessoPiper {
     this.atual.limite = setTimeout(() => {
       this.log(`[voz] tempo esgotado gerando: "${this.atual?.texto.slice(0, 60)}"`);
       this.proc.kill();
-    }, 60000 + this.atual.texto.length * 400);
+    }, 120000 + this.atual.texto.length * 1000); // tolerante: computador lento ou ocupado
     this.proc.stdin.write(JSON.stringify({ text: this.atual.texto, output_file: tmp }) + '\n');
   }
 
@@ -165,6 +171,9 @@ export function criarVoz({
   modelo = process.env.PIPER_MODELO || path.join(raiz, 'ferramentas', 'vozes', `${NOME_VOZ}.onnx`),
   pastaCache = path.join(raiz, 'server', 'cache-voz'),
   log = console.warn,
+  // Durante o jogo, a voz não pode disputar o processador com o navegador.
+  // Na preparação antecipada (sem jogo rodando), pode usar prioridade normal.
+  prioridadeBaixa = true,
 } = {}) {
   const disponivel = existsSync(exe) && existsSync(modelo) && existsSync(modelo + '.json');
   if (disponivel) mkdirSync(pastaCache, { recursive: true });
@@ -179,7 +188,7 @@ export function criarVoz({
         // Repassa a fila para um processo novo (com uma pequena pausa).
         if (encerrado || !pendentes.length) return pendentes.forEach((t) => t.reject(erro));
         setTimeout(() => pendentes.forEach((t) => processo(estilo).pedir(t)), 300);
-      });
+      }, prioridadeBaixa);
     }
     return processos[estilo];
   };

@@ -12,8 +12,12 @@ export function Topo({ ajustes, atualizar, abrirPainel, children }) {
           <Icone nome={ajustes.narracao ? 'volume' : 'mudo'} />
           <span className="sr-only">{ajustes.narracao ? 'Narração ligada' : 'Narração desligada'}</span>
         </button>
+        <button type="button" className="redondo" aria-pressed={ajustes.musica} onClick={() => atualizar({ musica: !ajustes.musica })} title={ajustes.musica ? 'Desligar a música' : 'Ligar a música'}>
+          <Icone nome={ajustes.musica ? 'musica' : 'semMusica'} />
+          <span className="sr-only">{ajustes.musica ? 'Música ligada' : 'Música desligada'}</span>
+        </button>
         <button type="button" className="redondo" aria-pressed={ajustes.sons} onClick={() => atualizar({ sons: !ajustes.sons })} title={ajustes.sons ? 'Desligar efeitos sonoros' : 'Ligar efeitos sonoros'}>
-          <Icone nome={ajustes.sons ? 'musica' : 'semMusica'} />
+          <Icone nome={ajustes.sons ? 'sino' : 'semSino'} />
           <span className="sr-only">{ajustes.sons ? 'Efeitos sonoros ligados' : 'Efeitos sonoros desligados'}</span>
         </button>
         <button type="button" className="redondo" onClick={abrirPainel} title="Painel do professor">

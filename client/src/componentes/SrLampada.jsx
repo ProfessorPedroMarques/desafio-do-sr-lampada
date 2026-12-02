@@ -2,17 +2,24 @@ import { useEffect, useRef, useState } from 'react';
 import { criarSrLampada } from '../tres-d/sr-lampada-3d.js';
 import { srLampadaSVG } from '../tres-d/sr-lampada-2d.js';
 import { aoMudarFala, estaFalando } from '../audio/narrador.js';
+import { nivelDaVoz } from '../audio/mixer.js';
 import { Pincelada } from './Graficos.jsx';
 
 /**
- * Sr. Lâmpada em 3D, com a pincelada de luz atrás. Se o aparelho não tiver
- * 3D (ou o professor escolher o modo leve), mostra a versão 2D.
- * A boca acompanha a narração automaticamente.
+ * Sr. Lâmpada em 3D, com a pincelada de luz atrás e a cabeça iluminada.
+ * Se o aparelho não tiver 3D (ou o professor escolher o modo leve), mostra
+ * a versão 2D, que também brilha.
+ * - A boca e a luz da cabeça acompanham a narração automaticamente.
+ * - celebrar: mude o valor (ex.: número da rodada) para uma breve
+ *   comemoração de luz.
  */
-export function SrLampada({ estado = 'boasVindas', tranquilo = false, modo2D = false, className = '' }) {
+export function SrLampada({ estado = 'boasVindas', tranquilo = false, modo2D = false, celebrar = null, className = '' }) {
   const ref = useRef(null);
   const instancia = useRef(null);
   const [sem3D, setSem3D] = useState(modo2D);
+  const [falando, setFalando] = useState(estaFalando());
+
+  useEffect(() => aoMudarFala(setFalando), []);
 
   useEffect(() => {
     if (modo2D) {
@@ -27,7 +34,10 @@ export function SrLampada({ estado = 'boasVindas', tranquilo = false, modo2D = f
     }
     instancia.current = inst;
     setSem3D(!inst);
-    if (inst && estaFalando()) inst.definirFalando(true);
+    if (inst) {
+      inst.definirFonteDeVoz(nivelDaVoz);
+      if (estaFalando()) inst.definirFalando(true);
+    }
     const desligar = aoMudarFala((v) => inst?.definirFalando(v));
     return () => {
       desligar();
@@ -46,8 +56,12 @@ export function SrLampada({ estado = 'boasVindas', tranquilo = false, modo2D = f
     instancia.current?.definirTranquilo(tranquilo);
   }, [tranquilo]);
 
+  useEffect(() => {
+    if (celebrar !== null && celebrar !== undefined) instancia.current?.celebrar();
+  }, [celebrar]);
+
   return (
-    <div className={`sr-lampada ${className}`}>
+    <div className={`sr-lampada ${className} ${falando ? 'falando' : ''} estado-${estado}`}>
       <Pincelada />
       <div className="sr-3d" ref={ref} hidden={sem3D} />
       {sem3D && <div className="sr-2d" role="img" aria-label="Sr. Lâmpada" dangerouslySetInnerHTML={{ __html: srLampadaSVG(estado) }} />}

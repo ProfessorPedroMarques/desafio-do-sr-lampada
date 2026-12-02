@@ -117,7 +117,7 @@ test('o texto enviado à voz está completo: enunciado e as 4 alternativas', () 
     const itens = falasDaPergunta(q);
     assert.equal(itens.length, 6, q.id);
     assert.equal(itens[1].texto, q.narracao);
-    q.narracaoAlternativas.forEach((a, i) => assert.ok(itens[2 + i].texto.includes(a), `${q.id} alternativa ${i}`));
+    q.narracaoAlternativas.forEach((a, i) => assert.ok(a === null ? itens[2 + i].texto === `Alternativa ${'ABCD'[i]}.` : itens[2 + i].texto.includes(a), `${q.id} alternativa ${i}`));
   }
 });
 

@@ -91,11 +91,18 @@ export function srLampadaSVG(nomeEstado = 'boasVindas', { titulo = 'Sr. Lâmpada
 
   return `<svg viewBox="0 0 200 262" role="img" aria-label="${titulo}" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="${id}" cx="50%" cy="45%" r="60%">
-      <stop offset="0%" stop-color="${CORES.brilho}"/>
-      <stop offset="100%" stop-color="${CORES.vidro}"/>
+    <radialGradient id="${id}" cx="50%" cy="48%" r="62%">
+      <stop offset="0%" stop-color="#FFF6DE"/>
+      <stop offset="45%" stop-color="${CORES.brilho}"/>
+      <stop offset="100%" stop-color="#F8D9A4"/>
+    </radialGradient>
+    <radialGradient id="${id}h" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE8B4" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F9C46E" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F5A93F" stop-opacity="0"/>
     </radialGradient>
   </defs>
+  <circle class="sr-halo" cx="100" cy="86" r="92" fill="url(#${id}h)"/>
   <ellipse cx="100" cy="257" rx="26" ry="4" fill="${t}" opacity="0.12"/>
   <path d="M100 30 c-1 -12 5 -22 15 -22 c9 0 12 10 6 14 c-6 4 -12 -2 -8 -6" fill="none" stroke="${t}" stroke-width="5" stroke-linecap="round"/>
   <path d="M76 150 C76 132 44 120 44 86 A56 56 0 1 1 156 86 C156 120 124 132 124 150 Z" fill="url(#${id})" stroke="${t}" stroke-width="4" stroke-linejoin="round"/>

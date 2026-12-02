@@ -9,10 +9,10 @@ test('o arquivo de questões está atualizado com a fonte', () => {
   assert.deepEqual(banco, gerar());
 });
 
-test('banco tem 150 questões: 25 por nível em cada disciplina', () => {
-  assert.equal(banco.length, 150);
+test('banco tem 156 questões: pelo menos 25 por nível em cada disciplina', () => {
+  assert.equal(banco.length, 156);
   for (const d of ['matematica', 'portugues']) {
-    for (const n of [1, 2, 3]) assert.equal(banco.filter((q) => q.disciplina === d && q.nivel === n).length, 25, `${d} nível ${n}`);
+    for (const n of [1, 2, 3]) assert.ok(banco.filter((q) => q.disciplina === d && q.nivel === n).length >= 25, `${d} nível ${n}`);
   }
 });
 
@@ -24,7 +24,7 @@ test('cada questão está completa e coerente', () => {
     assert.equal(q.alternativas.length, 4, q.id);
     assert.ok(q.correta >= 0 && q.correta <= 3, q.id);
     assert.equal(q.pontos, { 1: 100, 2: 200, 3: 300 }[q.nivel], q.id);
-    if (q.disciplina === 'matematica') assert.equal(String(calcular(q.conta)), q.alternativas[q.correta], q.id);
+    if (q.conta) assert.equal(String(calcular(q.conta)), q.alternativas[q.correta], q.id);
   }
 });
 

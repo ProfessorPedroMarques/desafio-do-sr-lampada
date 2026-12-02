@@ -1,15 +1,38 @@
 import { useEffect, useRef, useState } from 'react';
 import * as M from '../jogo/motor.js';
 import { Topo, Temporizador } from '../componentes/Basicos.jsx';
-import { Avatar, Forma, Icone, Apoio } from '../componentes/Graficos.jsx';
+import { Avatar, Forma, Icone, Apoio, ImagemDeAlternativa } from '../componentes/Graficos.jsx';
+import { definirIntensidade } from '../audio/musica.js';
 import { SrLampada } from '../componentes/SrLampada.jsx';
 import { falar, parar } from '../audio/narrador.js';
 import { tique, somAcerto, somErro, somTempo, somCelebracao, somBoasVindas } from '../audio/efeitos.js';
-import { fala, falasDaVez, falasDaPergunta, falasDoFeedback, falasDaApresentacao, falasDoFinal, NOME_DISCIPLINA, NOME_CONTEUDO, NOME_NIVEL } from '../audio/falas.js';
+import { ROTULOS, fala, falasDaVez, falasDaPergunta, falasDoFeedback, falasDaApresentacao, falasDoFinal, NOME_DISCIPLINA, NOME_CONTEUDO, NOME_NIVEL } from '../audio/falas.js';
 import { criarPodio } from '../tres-d/podio-3d.js';
 import { nomeDoAvatar } from '../componentes/Graficos.jsx';
 
 const fmt = (n) => n.toLocaleString('pt-BR');
+
+/** Conteúdo de uma alternativa: texto, imagem ou os dois. */
+function ConteudoAlternativa({ alternativa }) {
+  const texto = typeof alternativa === 'string' ? alternativa : alternativa?.texto;
+  const imagem = typeof alternativa === 'object' ? alternativa?.imagem : null;
+  return (
+    <span className="alt-conteudo">
+      {imagem && <ImagemDeAlternativa imagem={imagem} />}
+      {texto && <span className="alt-texto">{texto}</span>}
+    </span>
+  );
+}
+
+/** Letra da alternativa (A, B, C, D) com a forma colorida, que ajuda quem não distingue cores. */
+function Rotulo({ indice }) {
+  return (
+    <span className="alt-rotulo">
+      <span className="alt-letra">{ROTULOS[indice]}</span>
+      <Forma indice={indice} />
+    </span>
+  );
+}
 
 /** Avatar e nome do jogador, ao lado do Sr. Lâmpada: deixa claro quem está respondendo. */
 function JogadorComSr({ jogador, texto }) {
@@ -155,7 +178,7 @@ export function SuaVez({ partida, agir, ajustes, atualizar, abrirPainel }) {
           </p>
           <ProgressoIndividual partida={partida} jogadorId={j.id} />
         </div>
-        <SrLampada estado="boasVindas" tranquilo={ajustes.tranquilo} modo2D={ajustes.modo2D} className="sr-chamando" />
+        <SrLampada estado="boasVindas" tranquilo={ajustes.tranquilo} modo2D={ajustes.modo2D} className="sr-chamando" celebrar={t.jogador === 0 && t.rodada > 0 ? t.rodada : null} />
         <button type="button" className="botao primario grande" onClick={() => agir(M.mostrarPergunta)}>
           Ver a pergunta
         </button>
@@ -211,12 +234,13 @@ export function Pergunta({ partida, agir, ajustes, atualizar, abrirPainel }) {
       setAgora(n);
       const r = partida.prazo - n;
       const s = Math.ceil(r / 1000);
-      if (s !== ultimoSegundo.current && s > 0 && s <= 10) tique(s <= 5);
+      if (s !== ultimoSegundo.current && s > 0 && s <= 5) tique(s <= 3);
+      definirIntensidade(1 - r / totalMs); // a trilha de suspense cresce conforme o tempo acaba
       ultimoSegundo.current = s;
       if (r <= 0) agir(M.encerrarTempo);
     }, 200);
     return () => clearInterval(id);
-  }, [respondendo, partida.pausada, partida.prazo, agir]);
+  }, [respondendo, partida.pausada, partida.prazo, agir, totalMs]);
 
   // Teclas 1 a 4 também respondem.
   useEffect(() => {
@@ -224,7 +248,9 @@ export function Pergunta({ partida, agir, ajustes, atualizar, abrirPainel }) {
     const tecla = (e) => {
       if (e.target.closest?.('input, select, textarea, .painel')) return;
       const n = Number(e.key);
+      const letra = ROTULOS.indexOf(e.key.toUpperCase());
       if (n >= 1 && n <= 4) escolher(n - 1);
+      else if (letra >= 0 && !e.ctrlKey && !e.metaKey && !e.altKey) escolher(letra);
     };
     window.addEventListener('keydown', tecla);
     return () => window.removeEventListener('keydown', tecla);
@@ -271,9 +297,9 @@ export function Pergunta({ partida, agir, ajustes, atualizar, abrirPainel }) {
             <div className="alternativas" role="group" aria-label="Alternativas">
               {q.alternativas.map((a, i) => (
                 <button key={i} type="button" className={`alt alt-${i} ${emLeitura === i ? 'lendo' : ''}`} onClick={() => escolher(i)} disabled={!respondendo || partida.pausada}>
-                  <Forma indice={i} />
-                  <span className="alt-texto">{a}</span>
-                  <span className="sr-only">(tecla {i + 1})</span>
+                  <Rotulo indice={i} />
+                  <ConteudoAlternativa alternativa={a} />
+                  <span className="sr-only">(tecla {i + 1} ou {ROTULOS[i]})</span>
                 </button>
               ))}
             </div>
@@ -332,13 +358,13 @@ export function Feedback({ partida, agir, ajustes, atualizar, abrirPainel }) {
           <p className="subtitulo">{subtitulo}</p>
           <p className="rotulo">{r.situacao === 'acerto' ? 'A resposta certa:' : 'A resposta certa é:'}</p>
           <div className="alt certa">
-            <Forma indice={q.correta} />
-            <span className="alt-texto">{q.alternativas[q.correta]}</span>
+            <Rotulo indice={q.correta} />
+            <ConteudoAlternativa alternativa={q.alternativas[q.correta]} />
             <span className="selo-certo"><Icone nome="check" /></span>
           </div>
           {r.situacao === 'erro' && (
             <p className="sua-resposta">
-              Sua resposta: <span>{q.alternativas[r.escolha]}</span>
+              Sua resposta: <span>{ROTULOS[r.escolha]}</span> <ConteudoAlternativa alternativa={q.alternativas[r.escolha]} />
             </p>
           )}
           <p className="explicacao">{q.explicacao}</p>
@@ -445,7 +471,7 @@ export function Podio({ partida, ajustes, atualizar, abrirPainel, aoNovaPartida,
   }, [ajustes.modo2D, ajustes.tranquilo]);
 
   useEffect(() => {
-    somCelebracao();
+    if (!ajustes.musica) somCelebracao();
     falar(falasDoFinal(partida.jogadores.map((j) => j.nome)), { esperaMax: 6000 });
     return () => parar();
     // eslint-disable-next-line react-hooks/exhaustive-deps

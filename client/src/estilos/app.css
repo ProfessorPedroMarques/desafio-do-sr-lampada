@@ -350,3 +350,25 @@ p { margin: 0; }
 .enunciado-cartao.lendo { border-color: var(--luz-viva); box-shadow: 0 0 0 5px rgba(240, 184, 102, .22); }
 .alt.lendo { box-shadow: 0 0 0 5px rgba(78, 61, 122, .22); border-color: var(--ary); }
 .tela-pergunta .alt.lendo:disabled { opacity: 1; }
+
+/* ------------------------------------------------------------ Alternativas: letra, forma e imagens */
+.alt-rotulo { display: inline-flex; align-items: center; gap: .45rem; flex: none; }
+.alt-letra {
+  display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 50%;
+  background: #fff; border: 2px solid currentColor; color: var(--traco);
+  font: 600 .62em var(--f-titulo);
+}
+.alt-rotulo .forma { width: 26px; height: 26px; }
+.alt-conteudo { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; min-width: 0; }
+.alt-imagem { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.alt-imagem .objeto { width: clamp(30px, 3vw, 44px); }
+.alt-imagem .grupo-obj.caixa { padding: .2rem .3rem; }
+.sua-resposta .alt-conteudo { font-size: 1rem; }
+
+/* ------------------------------------------------------------ Sr. Lâmpada iluminado (versão 2D) */
+.sr-2d .sr-halo { transform-origin: 100px 86px; opacity: .55; transition: opacity .3s ease; }
+.sr-lampada.falando .sr-2d .sr-halo { opacity: .8; }
+.sr-lampada.estado-comemorando .sr-2d .sr-halo, .sr-lampada.estado-final .sr-2d .sr-halo { opacity: .95; }
+@keyframes pulsar-luz { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.sr-2d .sr-halo { animation: pulsar-luz 3.2s ease-in-out infinite; }
+.sr-lampada.falando .sr-2d .sr-halo { animation-duration: 1.1s; }

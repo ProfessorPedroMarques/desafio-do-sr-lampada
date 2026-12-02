@@ -2,9 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import * as M from './jogo/motor.js';
 import { useAjustes, carregarPartida, salvarPartida, carregarRascunho, salvarRascunho, foiEnviada, marcarEnviada } from './estado/armazenamento.js';
 import { buscarQuestoes, enviarResultado } from './estado/api.js';
-import { configurarNarrador, iniciarNarrador, preparar, estaFalando, parar } from './audio/narrador.js';
+import { configurarNarrador, iniciarNarrador, preparar, estaFalando, aoMudarFala, parar } from './audio/narrador.js';
 import { falasComNomes, falasDaPergunta, falasDoFeedback } from './audio/falas.js';
-import { configurarEfeitos, desbloquearAudio } from './audio/efeitos.js';
+import { configurarEfeitos } from './audio/efeitos.js';
+import { configurarMixer, desbloquearAudio, abafarMusica } from './audio/mixer.js';
+import { configurarMusica, tocarMusica, pararMusica } from './audio/musica.js';
 import { FiltroPincel, Icone } from './componentes/Graficos.jsx';
 import { TelaInicio } from './telas/TelaInicio.jsx';
 import { TelaParticipantes } from './telas/TelaParticipantes.jsx';
@@ -32,24 +34,51 @@ export default function App() {
   const [rascunho, setRascunho] = useState(carregarRascunho);
   const [recuperada, setRecuperada] = useState(() => !!partida?.pausada);
 
-  // Áudio segue os ajustes
+  // Áudio segue os ajustes: mesa de som (volumes por categoria), voz,
+  // efeitos e música.
   useEffect(() => {
     configurarNarrador(ajustes);
     configurarEfeitos(ajustes, { silenciarQuando: estaFalando });
+    configurarMixer({
+      volumes: { geral: ajustes.volume, voz: ajustes.volumeVoz, musica: ajustes.volumeMusica, efeitos: ajustes.volumeEfeitos },
+      ligados: { musica: ajustes.musica, efeitos: ajustes.sons },
+      tranquilo: ajustes.tranquilo,
+    });
+    configurarMusica({ tranquilo: ajustes.tranquilo });
     document.documentElement.classList.toggle('tranquilo', ajustes.tranquilo);
   }, [ajustes]);
 
   // Navegadores só liberam som depois de um gesto da pessoa.
+  // A voz tem prioridade: enquanto o Sr. Lâmpada fala, a música abaixa.
   useEffect(() => {
     const liberar = () => desbloquearAudio();
     window.addEventListener('pointerdown', liberar);
     window.addEventListener('keydown', liberar);
     iniciarNarrador();
+    const desligarAbafamento = aoMudarFala(abafarMusica);
     return () => {
       window.removeEventListener('pointerdown', liberar);
       window.removeEventListener('keydown', liberar);
+      desligarAbafamento();
     };
   }, []);
+
+  // Trilha sonora: uma por fase do jogo, com transições suaves.
+  const fase = partida?.fase;
+  const pausadaAgora = partida?.pausada;
+  const turnoMusica = partida?.turno;
+  useEffect(() => {
+    if (tela !== 'jogo' || !partida || partida.pausada) return void pararMusica();
+    const t = M.turnoAtual(partida);
+    const id = partida.id;
+    if (fase === 'apresentacao') tocarMusica('abertura', { chave: `${id}-abertura`, emSeguida: 'perguntas' });
+    else if (fase === 'suaVez' && t?.jogador === 0 && t.rodada > 0) tocarMusica('rodada', { chave: `${id}-rodada-${t.rodada}`, emSeguida: 'perguntas' });
+    else if (fase === 'suaVez' || fase === 'lendo') tocarMusica('perguntas');
+    else if (fase === 'respondendo') tocarMusica('suspense');
+    else if (fase === 'feedback') pararMusica(0.4); // acerto/erro: a música sai para o efeito e a fala
+    else if (fase === 'resultados' || fase === 'podio') tocarMusica('encerramento', { chave: `${id}-encerramento` });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tela, fase, pausadaAgora, turnoMusica, partida?.id]);
 
   const carregarBanco = useCallback(() => {
     setErroBanco(false);

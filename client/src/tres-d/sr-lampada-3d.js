@@ -5,6 +5,10 @@ import * as THREE from 'three';
 const COR = {
   vidro: '#FFF5E2',
   brilho: '#FFC970',
+  // Cores da logo: o laranja da pincelada (luz) e o roxo do nome (partículas).
+  luzLogo: '#F5A93F',
+  luzClara: '#FFE3A8',
+  roxoLogo: '#B7A3E0',
   traco: '#2E4A6B',
   rosca: '#B9CCDA',
   roscaEscura: '#8FA8BC',
@@ -20,12 +24,12 @@ const COR = {
 };
 
 const EXPRESSOES = {
-  boasVindas: { olhos: 'abertos', boca: 'sorriso', sobrancelha: 0, brilho: 0.22 },
-  explicando: { olhos: 'abertos', boca: 'falando', sobrancelha: 0.06, brilho: 0.22 },
-  comemorando: { olhos: 'felizes', boca: 'aberta', sobrancelha: 0, brilho: 0.6 },
-  incentivando: { olhos: 'abertos', boca: 'suave', sobrancelha: -1, brilho: 0.3 },
-  explicacao: { olhos: 'abertos', boca: 'falando', sobrancelha: 0.06, brilho: 0.26 },
-  final: { olhos: 'felizes', boca: 'aberta', sobrancelha: 0, brilho: 0.65 },
+  boasVindas: { olhos: 'abertos', boca: 'sorriso', sobrancelha: 0, brilho: 0.5 },
+  explicando: { olhos: 'abertos', boca: 'falando', sobrancelha: 0.06, brilho: 0.55 },
+  comemorando: { olhos: 'felizes', boca: 'aberta', sobrancelha: 0, brilho: 0.95 },
+  incentivando: { olhos: 'abertos', boca: 'suave', sobrancelha: -1, brilho: 0.5 },
+  explicacao: { olhos: 'abertos', boca: 'falando', sobrancelha: 0.06, brilho: 0.55 },
+  final: { olhos: 'felizes', boca: 'aberta', sobrancelha: 0, brilho: 1.0 },
 };
 
 export function suportaWebGL() {
@@ -76,6 +80,71 @@ function formaEstrela(r = 0.22) {
   return s;
 }
 
+// Gradiente vertical em tons de cinza: controla onde a cabeça brilha mais
+// (paradas: [posição de baixo para cima 0..1, intensidade 0..1]).
+function texturaGradiente(paradas) {
+  const c = document.createElement('canvas');
+  c.width = 4;
+  c.height = 128;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 128, 0, 0); // de baixo (pescoço) para cima
+  paradas.forEach(([pos, v]) => {
+    const n = Math.round(v * 255);
+    grad.addColorStop(1 - pos, `rgb(${n},${n},${n})`);
+  });
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 4, 128);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// Halo suave em volta da cabeça, nas cores da pincelada da logo.
+function texturaHalo() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(128, 128, 10, 128, 128, 128);
+  grad.addColorStop(0, 'rgba(255,214,140,1)');
+  grad.addColorStop(0.4, 'rgba(248,182,90,0.7)');
+  grad.addColorStop(0.7, 'rgba(245,169,63,0.28)');
+  grad.addColorStop(1, 'rgba(245,169,63,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// Partículas de luz: poucas, suaves, nas cores da logo.
+function criarParticulas(quantidade = 18) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(32, 32, 2, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(0.4, 'rgba(255,255,255,0.6)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  const posicoes = new Float32Array(quantidade * 3);
+  const cores = new Float32Array(quantidade * 3);
+  const paleta = [COR.luzLogo, COR.luzClara, COR.roxoLogo].map((h) => new THREE.Color(h));
+  for (let i = 0; i < quantidade; i++) paleta[i % 3].toArray(cores, i * 3);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(posicoes, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(cores, 3));
+  const material = new THREE.PointsMaterial({ size: 0.16, map: new THREE.CanvasTexture(c), vertexColors: true, transparent: true, depthWrite: false, opacity: 0 });
+  const pontos = new THREE.Points(geo, material);
+  pontos.visible = false;
+  const velocidades = Array.from({ length: quantidade }, () => {
+    const a = Math.random() * Math.PI * 2;
+    const r = 0.5 + Math.random() * 0.7;
+    return [Math.cos(a) * r, 0.5 + Math.random() * 0.9, Math.sin(a) * r * 0.4 + 0.3];
+  });
+  return { pontos, velocidades, quantidade, inicio: null };
+}
+
 const suave = (atual, alvo, dt, vel = 7) => atual + (alvo - atual) * (1 - Math.exp(-dt * vel));
 const easeOutBack = (x) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
 
@@ -111,8 +180,31 @@ export function criarSrLampada(container, { estado = 'boasVindas', tranquilo = f
 
   // Bulbo
   const pontos = new THREE.SplineCurve(PERFIL.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(48);
-  const matVidro = mat(COR.vidro, { roughness: 0.3, emissive: COR.brilho, emissiveIntensity: 0.22 });
+  // Cabeça iluminada: a luz nasce no meio do bulbo e se espalha para as
+  // bordas (mapa de brilho em gradiente), com as cores da logo da escola.
+  const matVidro = mat(COR.vidro, {
+    roughness: 0.28,
+    emissive: COR.luzLogo,
+    emissiveMap: texturaGradiente([[0, 0.7], [0.4, 1], [0.75, 0.75], [1, 0.32]]),
+    emissiveIntensity: 0.3,
+  });
   cabeca.add(new THREE.Mesh(new THREE.LatheGeometry(pontos, 56), matVidro));
+
+  // Brilho externo (halo) atrás da cabeça e luz interna que aquece o
+  // corpo do personagem.
+  const halo = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: texturaHalo(), transparent: true, depthWrite: false, opacity: 0.4 })
+  );
+  halo.position.set(0, 0.45, -0.45);
+  halo.scale.setScalar(3.3);
+  cabeca.add(halo);
+  const luzInterna = new THREE.PointLight(COR.luzLogo, 0.6, 3.2, 2);
+  luzInterna.position.set(0, 0.35, 0.2);
+  cabeca.add(luzInterna);
+
+  // Partículas de luz (só em comemorações; desligadas no Modo Tranquilo).
+  const particulas = criarParticulas();
+  cabeca.add(particulas.pontos);
 
   // Reflexo no vidro
   const reflexo = new THREE.Mesh(
@@ -272,6 +364,8 @@ export function criarSrLampada(container, { estado = 'boasVindas', tranquilo = f
   let ultimoQuadro = 0;
   let quietoDesde = 0;
   let falaExterna = false;
+  let fonteDeVoz = null;
+  let explosaoDesde = -10;
 
   function aplicarExpressao() {
     const ex = EXPRESSOES[estadoAtual];
@@ -375,8 +469,39 @@ export function criarSrLampada(container, { estado = 'boasVindas', tranquilo = f
       raiz.rotation.y = suave(raiz.rotation.y % (Math.PI * 2), 0, dt, 6);
     }
 
-    // A lâmpada "acende" ao acertar
-    matVidro.emissiveIntensity = suave(matVidro.emissiveIntensity, ex.brilho, dt, 4);
+    // Luz da cabeça:
+    // - esperando: brilho suave com uma pulsação lenta (~3 s);
+    // - falando: um pouco mais forte, acompanhando a voz;
+    // - acerto e celebração: acende mais, com partículas.
+    let luz = ex.brilho + 0.05 * Math.sin(t * 2.1) * a;
+    if (falaExterna) {
+      const voz = fonteDeVoz ? fonteDeVoz() : 0.5 + 0.5 * Math.sin(t * 9);
+      luz += 0.1 + voz * (calmo() ? 0.12 : 0.3);
+    }
+    const desdeExplosao = t - explosaoDesde;
+    if (desdeExplosao < 1.4) luz += (1 - desdeExplosao / 1.4) * 0.5;
+    matVidro.emissiveIntensity = suave(matVidro.emissiveIntensity, luz, dt, 9);
+    const brilhoAtual = Math.min(1.3, matVidro.emissiveIntensity);
+    halo.material.opacity = Math.min(1, 0.35 + brilhoAtual * 0.5);
+    halo.scale.setScalar(3.2 * (1 + brilhoAtual * 0.12));
+    luzInterna.intensity = 0.3 + brilhoAtual * 1.4;
+
+    // Partículas de luz
+    let particulasAtivas = false;
+    if (particulas.inicio !== null) {
+      const p = t - particulas.inicio;
+      const pos = particulas.pontos.geometry.attributes.position;
+      if (p > 1.6) {
+        particulas.inicio = null;
+        particulas.pontos.visible = false;
+      } else {
+        particulasAtivas = true;
+        particulas.velocidades.forEach(([vx, vy, vz], i) => pos.setXYZ(i, vx * p, 0.6 + vy * p - 0.25 * p * p, vz * p));
+        pos.needsUpdate = true;
+        particulas.pontos.material.opacity = Math.max(0, 1 - p / 1.6);
+        particulas.pontos.material.size = 0.16 * (1 - p / 2.4);
+      }
+    }
 
     // Estrelas
     let estrelasAtivas = false;
@@ -396,7 +521,7 @@ export function criarSrLampada(container, { estado = 'boasVindas', tranquilo = f
     renderer.render(cena, camera);
 
     // No Modo Tranquilo, para de desenhar quando tudo assentou.
-    const assentado = s > 4 && !estrelasAtivas && !falaExterna;
+    const assentado = s > 4 && !estrelasAtivas && !falaExterna && !particulasAtivas && t - explosaoDesde > 1.5;
     if (calmo() && assentado) {
       if (!quietoDesde) quietoDesde = t;
       if (t - quietoDesde > 0.6) {
@@ -444,7 +569,20 @@ export function criarSrLampada(container, { estado = 'boasVindas', tranquilo = f
     quietoDesde = 0;
     estrelas.forEach((m) => (m.visible = false));
     aplicarExpressao();
-    if (nome === 'comemorando' || nome === 'final') mostrarEstrelas();
+    if (nome === 'comemorando' || nome === 'final') {
+      mostrarEstrelas();
+      explodirLuz();
+    }
+    iniciar();
+  }
+
+  /** Comemoração de luz: a cabeça acende e solta partículas (sem partículas no Modo Tranquilo). */
+  function explodirLuz() {
+    explosaoDesde = relogio.getElapsedTime();
+    if (!calmo()) {
+      particulas.inicio = explosaoDesde;
+      particulas.pontos.visible = true;
+    }
     iniciar();
   }
 
@@ -456,6 +594,12 @@ export function criarSrLampada(container, { estado = 'boasVindas', tranquilo = f
 
   return {
     definirEstado,
+    /** Breve celebração de luz (fim de rodada). */
+    celebrar: explodirLuz,
+    /** Função que devolve a intensidade da voz (0 a 1) para a luz acompanhar a fala. */
+    definirFonteDeVoz(f) {
+      fonteDeVoz = f;
+    },
     definirFalando(v) {
       falaExterna = !!v;
       quietoDesde = 0;

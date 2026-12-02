@@ -17,8 +17,9 @@
 // - As falas do navegador ficam guardadas numa lista enquanto tocam, para o
 //   Chrome não descartá-las antes do fim (o que fazia o "onend" sumir).
 import { aguardarSilencio } from './efeitos.js';
+import { conectarVoz, volumeDaVozDireta } from './mixer.js';
 
-let ajustes = { narracao: true, vozId: 'auto', velocidade: 1, volume: 0.9 };
+let ajustes = { narracao: true, vozId: 'auto', velocidade: 1 };
 let manifesto = {};
 let servidor = { disponivel: false, voz: null };
 let geracao = 0;
@@ -31,7 +32,8 @@ const ouvintesVozes = new Set();
 const falasVivas = new Set();
 const preparadas = new Set();
 
-const RITMO_NAVEGADOR = { acolhedor: 0.95, didatico: 0.9, animado: 1.0 };
+// Ritmo das vozes do navegador: mais ágil, ainda claro para as crianças.
+const RITMO_NAVEGADOR = { acolhedor: 1.02, didatico: 1.0, animado: 1.07 };
 const ESTILO_PADRAO = 'acolhedor';
 
 export const suportaVoz = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
@@ -200,7 +202,7 @@ function falarTrecho(texto, voz, ritmo, minha) {
     if (voz) u.voice = voz;
     u.rate = Math.min(1.4, Math.max(0.6, ritmo * ajustes.velocidade));
     u.pitch = 1; // sem alterar o tom: a naturalidade vem da voz neural
-    u.volume = ajustes.volume;
+    u.volume = volumeDaVozDireta();
     falasVivas.add(u);
     const inicio = Date.now();
     const duracaoMaxima = 6000 + (texto.length * 160) / u.rate;
@@ -257,11 +259,24 @@ async function pedirLote(itens, prioridade, esperarMs) {
   return r.json();
 }
 
-function tocarArquivo(url, minha) {
+/**
+ * Cria o elemento de áudio já carregando: assim o próximo item começa logo
+ * que o anterior termina, sem pausa entre o enunciado e as alternativas.
+ */
+function prepararAudio(url) {
+  const a = new Audio();
+  a.preload = 'auto';
+  a.src = url;
+  // Pela mesa de som (volume do canal "voz" e luz do Sr. Lâmpada) ou direto.
+  if (conectarVoz(a)) a.volume = 1;
+  else a.volume = volumeDaVozDireta();
+  return a;
+}
+
+function tocarArquivo(origem, minha) {
   return new Promise((resolve) => {
     if (minha !== geracao) return resolve('cancelada');
-    const a = new Audio(url);
-    a.volume = ajustes.volume;
+    const a = typeof origem === 'string' ? prepararAudio(origem) : origem;
     audioAtual = a;
     let terminou = false;
     const fim = (motivo) => {
@@ -283,7 +298,7 @@ function tocarArquivo(url, minha) {
  * Não toca nada; só adianta o trabalho.
  */
 export function preparar(itens) {
-  if (!servidor.disponivel || motorPreferido() !== 'servidor') return;
+  if (!ajustes.narracao || !servidor.disponivel || motorPreferido() !== 'servidor') return;
   const novos = itens.filter((i) => {
     const k = `${i.estilo}|${i.texto}`;
     return preparadas.has(k) ? false : preparadas.add(k);
@@ -320,6 +335,7 @@ export async function falar(itens, opcoes = {}) {
   if (motorPreferido() === 'servidor') {
     try {
       lote = await pedirLote(lista, 'agora', 0);
+      lote.audios = lote.urls.map((u, i) => (lote.prontos[i] ? prepararAudio(u) : null));
     } catch {
       lote = null;
     }
@@ -347,7 +363,7 @@ export async function falar(itens, opcoes = {}) {
     opcoes.aoItem?.(i, item);
     let r;
     if (gravacao) r = await tocarArquivo(`/audio/falas/${gravacao}`, minha);
-    else if (pronto) r = await tocarArquivo(lote.urls[i], minha);
+    else if (pronto) r = await tocarArquivo(lote.audios[i] || lote.urls[i], minha);
     else r = await falarNoNavegador(item, minha);
     if (r === 'erro' && pronto) r = await falarNoNavegador(item, minha); // áudio falhou: lê pelo navegador
     if (r === 'cancelada' || minha !== geracao) return false;

@@ -21,7 +21,6 @@ export const FALAS = {
 
 export const fala = (chave) => ({ chave, ...FALAS[chave] });
 
-export const FORMAS = ['Círculo', 'Triângulo', 'Quadrado', 'Estrela'];
 export const NOME_DISCIPLINA = { matematica: 'Matemática', portugues: 'Português' };
 export const NOME_CONTEUDO = {
   adicao: 'Adição',
@@ -47,19 +46,70 @@ export function falasDaVez(nome, rodada, disciplina, primeiroDaRodada) {
   return itens;
 }
 
+// ---------------------------------------------------------------- O que é falado
+// Antes de ir para a voz, cada pergunta é separada em:
+// 1. enunciado; 2. rótulo de cada alternativa (A, B, C, D); 3. texto que
+// pode ser falado; 4. elementos visuais (imagens), que nunca são narrados.
+// Só restos técnicos são retirados (nomes de arquivo, endereços, marcações
+// de imagem); palavras de verdade, como "triângulo" numa resposta escrita,
+// continuam sendo lidas.
+
+export const ROTULOS = ['A', 'B', 'C', 'D'];
+
+const RESTOS_TECNICOS = [
+  /!\[[^\]]*\]\([^)]*\)/g, // imagem em Markdown: ![quadrado](img/q.png)
+  /<[^>]+>/g, // marcação HTML: <img alt="quadrado" src="...">
+  /\[(?:imagem|figura|foto|img|image)\b[^\]]*\]/gi, // [imagem: um quadrado]
+  /https?:\/\/\S+/gi, // endereços
+  /(?:[\w.-]+[\\/])*[\w-]+\.(?:png|jpe?g|gif|svg|webp|bmp)\b/gi, // arquivos: figuras/triangulo_01.png
+  /\b(?:img|fig|imagem|figura)[-_][\w-]+\b/gi, // identificadores: img_triangulo, fig-03
+];
+
+/** Tira apenas restos técnicos de um texto, preservando o conteúdo. */
+export function limparParaFala(texto) {
+  let t = String(texto ?? '');
+  for (const re of RESTOS_TECNICOS) t = t.replace(re, ' ');
+  return t.replace(/\s+/g, ' ').replace(/\s+([.,!?:;])/g, '$1').trim();
+}
+
+const terminaComPontuacao = (t) => /[.!?]$/.test(t);
+
+/** Texto falável de uma alternativa, ou null quando ela é só imagem. */
+export function textoNarravelDaAlternativa(alternativa, narracaoPronta) {
+  const escrito = typeof alternativa === 'string' ? alternativa : alternativa?.texto;
+  if (!escrito) return null; // só imagem: nada a narrar além do rótulo
+  return limparParaFala(narracaoPronta ?? escrito) || null;
+}
+
+/** Separa enunciado, rótulos, texto narrável e elementos visuais. */
+export function prepararNarracao(q) {
+  const alternativas = q.alternativas.map((alt, i) => {
+    const rotulo = ROTULOS[i];
+    const texto = textoNarravelDaAlternativa(alt, q.narracaoAlternativas?.[i]);
+    const fala = texto ? `Alternativa ${rotulo}: ${texto}${terminaComPontuacao(texto) ? '' : '.'}` : `Alternativa ${rotulo}.`;
+    return { rotulo, texto, fala };
+  });
+  const visuais = q.alternativas
+    .map((alt, i) => (alt && typeof alt === 'object' && alt.imagem ? { rotulo: ROTULOS[i], imagem: alt.imagem } : null))
+    .filter(Boolean);
+  return { enunciado: limparParaFala(q.narracao ?? q.enunciado), alternativas, visuais };
+}
+
 /** 2. Enunciado completo e 3. todas as alternativas, na ordem da tela. */
 export function falasDaPergunta(q) {
+  const n = prepararNarracao(q);
   return [
     fala('apresentandoPergunta'),
-    { texto: q.narracao, estilo: 'didatico' },
-    ...q.narracaoAlternativas.map((a, i) => ({ texto: `${FORMAS[i]}: ${a}.`, estilo: 'didatico', alternativa: i })),
+    { texto: n.enunciado, estilo: 'didatico' },
+    ...n.alternativas.map((a, i) => ({ texto: a.fala, estilo: 'didatico', alternativa: i })),
   ];
 }
 
 export function falasDoFeedback(q, situacao) {
-  const explicacao = { texto: q.narracaoExplicacao, estilo: 'didatico' };
+  const explicacao = { texto: limparParaFala(q.narracaoExplicacao), estilo: 'didatico' };
   if (situacao === 'acerto') return [fala('acerto'), explicacao];
-  const certa = { texto: `A resposta certa é ${q.narracaoAlternativas[q.correta]}.`, estilo: 'acolhedor' };
+  const { rotulo, texto } = prepararNarracao(q).alternativas[q.correta];
+  const certa = { texto: `A resposta certa é a alternativa ${rotulo}${texto ? `: ${texto}` : ''}${texto && terminaComPontuacao(texto) ? '' : '.'}`, estilo: 'acolhedor' };
   return [fala(situacao === 'erro' ? 'erro' : 'tempo'), certa, explicacao];
 }
 

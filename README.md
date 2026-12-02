@@ -62,8 +62,12 @@ A proposta visual aprovada está na pasta [`proposta/`](proposta/).
 - **Cronômetro de 20 segundos**, que só começa depois da leitura da pergunta.
 - **Pontuação por dificuldade** (100, 200 e 300) com **bônus de rapidez** opcional.
 - **Voz neural do Sr. Lâmpada**: masculina, em português do Brasil, gerada **sem internet** pelo Piper, com jeitos de falar diferentes para receber, ensinar e comemorar.
-- **Leitura completa e sincronizada**: o enunciado e as quatro alternativas são lidos na ordem, com destaque na tela do que está sendo lido. O tempo só começa depois.
-- **Efeitos sonoros** suaves, que nunca tocam por cima da fala.
+- **Leitura completa, ágil e sincronizada**: o enunciado e as quatro alternativas (A, B, C e D) são lidos na ordem, com destaque na tela do que está sendo lido. O tempo só começa depois.
+- **Leitura inteligente das alternativas**: alternativas que são imagens são anunciadas só pela letra ("Alternativa B."); imagens, nomes de arquivos e descrições técnicas nunca são narrados.
+- **Sr. Lâmpada iluminado**: a cabeça brilha nas cores da logo, pulsa devagar enquanto espera, acompanha a voz quando fala e acende com partículas de luz nos acertos e no fim de cada rodada.
+- **Trilha sonora original**: abertura, música das perguntas, suspense leve no tempo de resposta (fica mais intenso no final), vinheta de fim de rodada e música de encerramento. A música abaixa sozinha quando o Sr. Lâmpada fala.
+- **Efeitos sonoros** suaves, que nunca tocam por cima da fala nem um por cima do outro.
+- **Volumes separados** para voz, música e efeitos, além do volume geral. Dá para desligar a música e manter a narração.
 - **Sr. Lâmpada em 3D** com seis expressões e versão 2D automática.
 - **Pódio 3D** com números e letras em relevo.
 - **Resultado individual**: pontos, acertos, erros, sem resposta, pontos por disciplina e aproveitamento.
@@ -86,8 +90,9 @@ A proposta visual aprovada está na pasta [`proposta/`](proposta/).
    ```
 
 4. As rodadas ímpares são de Matemática e as pares de Português. Cada criança responde **5 perguntas de cada**.
-5. Na mesma rodada, cada criança recebe uma pergunta **diferente**, para ninguém aproveitar a resposta do colega. Mas todas são da mesma disciplina, do mesmo conteúdo e do mesmo nível. Nenhuma pergunta se repete na partida.
-6. Depois da leitura, a criança tem **20 segundos**. Se não responder, a pergunta fecha sozinha e vale 0.
+5. As alternativas têm letra (A, B, C, D) e forma colorida. Algumas questões do nível fácil usam imagens nas alternativas, por exemplo "Qual imagem mostra 5 maçãs?".
+6. Na mesma rodada, cada criança recebe uma pergunta **diferente**, para ninguém aproveitar a resposta do colega. Mas todas são da mesma disciplina, do mesmo conteúdo e do mesmo nível. Nenhuma pergunta se repete na partida.
+7. Depois da leitura, a criança tem **20 segundos**. Se não responder, a pergunta fecha sozinha e vale 0.
 
 ### Pontuação
 
@@ -113,7 +118,7 @@ Uma partida com 5 jogadores tem 50 respostas e dura de **40 a 50 minutos** com a
 | 3D | Three.js (personagem e pódio feitos em código, sem arquivos pesados) |
 | Letras 3D | Fonte Fredoka convertida no navegador com opentype.js |
 | Voz | Piper (voz neural offline `pt_BR-faber-medium`) e Web Speech API como alternativa |
-| Sons | Web Audio API (sintetizados, sem arquivos) |
+| Música e efeitos | Web Audio API: trilhas originais compostas em código e sintetizadas na hora, sem arquivos de áudio |
 | Servidor | Node.js e Express |
 | Dados | Arquivos JSON ou PostgreSQL (opcional) |
 | Testes | `node:test` |
@@ -174,19 +179,19 @@ Abre pelo ícone de ajustes, em qualquer tela, sem interromper a partida.
 | Partida | Pausar, retomar, pular a leitura, reiniciar a rodada (com confirmação), cancelar e editar os jogadores |
 | Progresso dos alunos | Perguntas feitas, acertos, erros, sem resposta e pontos de cada criança, ao vivo |
 | Regras da partida | Bônus de rapidez e dificuldade (progressiva, só fáceis, só intermediárias ou só difíceis). Valem a partir da próxima partida |
-| Voz e sons | Narração, efeitos sonoros, volume, escolha da voz, voz em uso (offline ou do navegador) e botão de teste |
+| Voz e sons | Narração, música e efeitos (liga/desliga), volumes geral, da voz, da música e dos efeitos, escolha da voz, voz em uso e botão de teste |
 | Acessibilidade | Modo Tranquilo, marcação do tempo no Modo Tranquilo e personagem em 2D |
 
 ## Banco de questões
 
-São **150 questões** originais, em [`server/data/questoes.json`](server/data/questoes.json):
+São **156 questões** originais, em [`server/data/questoes.json`](server/data/questoes.json):
 
 | Disciplina | Conteúdos | Fácil | Intermediária | Difícil |
 |---|---|---|---|---|
-| Matemática | Adição, subtração, multiplicação, divisão | 25 | 25 | 25 |
+| Matemática | Adição, subtração, multiplicação, divisão | 31 (6 com imagens) | 25 | 25 |
 | Português | Verbos, sílaba tônica, interpretação de texto | 25 | 25 | 25 |
 
-São 25 questões por nível em cada disciplina: o suficiente para uma partida de 5 jogadores sem repetição, mesmo com a dificuldade fixa. As questões fáceis de Matemática têm desenhos de apoio (maçãs, bolas, flores, lápis, peixes, estrelas). Cada questão traz enunciado, quatro alternativas, resposta, explicação e texto de narração.
+São pelo menos 25 questões por nível em cada disciplina: o suficiente para uma partida de 5 jogadores sem repetição, mesmo com a dificuldade fixa. As questões fáceis de Matemática têm desenhos de apoio (maçãs, bolas, flores, lápis, peixes, estrelas). Cada questão traz enunciado, quatro alternativas, resposta, explicação e texto de narração.
 
 **Para editar ou acrescentar questões**, altere [`server/db/fonte-questoes.js`](server/db/fonte-questoes.js) e rode:
 
@@ -227,12 +232,14 @@ A voz padrão é **neural, masculina e offline**: o [Piper](https://github.com/r
 
 **Instalação.** `npm run voz:instalar` baixa o Piper e a voz para a pasta `ferramentas/`, que fica fora do Git.
 
+**Velocidade.** A fala é mais ágil, mas sem acelerar o áudio: o próprio modelo pronuncia cada som em menos tempo (`length_scale` entre 0,92 e 1,0). As pausas entre frases são curtas (0,15 a 0,25 s), e o próximo trecho já fica carregado enquanto o anterior toca, para não haver intervalo entre o enunciado e as alternativas.
+
 **Jeitos de falar.** O Sr. Lâmpada fala de três jeitos, ajustados nos parâmetros do próprio modelo neural (ritmo, variação e pausas), sem filtros sobre o som:
 
 | Estilo | Quando |
 |---|---|
 | Acolhedor | Boas-vindas, chamada do jogador, respostas a erros e tempo esgotado |
-| Didático | Perguntas, alternativas e explicações (mais pausado) |
+| Didático | Perguntas, alternativas e explicações (claro e ágil) |
 | Animado | Acertos e comemoração final |
 
 **Falas preparadas.** Gerar uma fala leva mais ou menos o tempo dela, ou mais num computador lento. Por isso:
@@ -243,6 +250,8 @@ A voz padrão é **neural, masculina e offline**: o [Piper](https://github.com/r
 Se algum áudio não ficar pronto a tempo, só aquela fala usa a voz do navegador.
 
 **Outras vozes.** No painel do professor dá para escolher uma voz do navegador. No Microsoft Edge, a voz **Antonio (neural)** é muito natural, mas precisa de internet.
+
+**Leitura inteligente.** Antes de ir para a voz, cada pergunta é separada em enunciado, letra de cada alternativa, texto que pode ser falado e elementos visuais. Uma alternativa só com imagem vira "Alternativa B."; com texto, vira "Alternativa B: 25 graus.". Só restos técnicos são retirados (nomes de arquivos, endereços, marcações de imagem). Palavras de verdade, como "triângulo" numa resposta escrita, continuam sendo lidas.
 
 **Garantias da leitura:**
 - O enunciado e as quatro alternativas são lidos inteiros, na ordem, com destaque na tela do que está sendo lido.
@@ -258,6 +267,29 @@ Se algum áudio não ficar pronto a tempo, só aquela fala usa a voz do navegado
 3. Rode `npm run build`.
 
 As falas com o nome das crianças continuam com a voz sintetizada.
+
+## Trilha sonora e efeitos
+
+Todas as músicas foram compostas para o jogo e são sintetizadas na hora pelo navegador: não há arquivos de música nem direitos de terceiros. Os instrumentos são suaves (sininhos, cordas dedilhadas, baixo redondo e percussão leve), sem vocais.
+
+| Momento | O que toca |
+|---|---|
+| Início da partida | Fanfarra curta de abertura, que emenda na música das perguntas |
+| Chamada e leitura da pergunta | Música instrumental alegre, em volume baixo |
+| Tempo de resposta | Suspense leve, com mais camadas e um pouco mais de ritmo conforme o tempo acaba |
+| Acerto | A música sai; som de conquista, luz e estrelas no Sr. Lâmpada |
+| Erro ou tempo esgotado | A música sai; som suave de orientação e fala de incentivo |
+| Fim de rodada | Vinheta curta e celebração de luz |
+| Encerramento | Música de celebração nos resultados e no pódio |
+
+**Mesa de som.** O arquivo [`mixer.js`](client/src/audio/mixer.js) controla tudo:
+- três canais (voz, música e efeitos), cada um com seu volume, mais o volume geral;
+- a música abaixa para 20% enquanto o Sr. Lâmpada fala;
+- só uma música por vez, com transições suaves;
+- um efeito nunca toca por cima de outro;
+- um compressor leve no fim evita picos de volume.
+
+Nada toca antes do primeiro clique, como exigem os navegadores. No Modo Tranquilo, a música e os efeitos ficam mais baixos, o suspense não aumenta e não há partículas.
 
 ## Acessibilidade
 
@@ -295,7 +327,7 @@ Testes automáticos:
 npm test
 ```
 
-São 40 testes. Eles cobrem:
+São 52 testes. Eles cobrem:
 - partidas com 1, 2, 3, 4 e 5 jogadores, com 10 perguntas cada;
 - alternância de jogadores e de disciplinas;
 - cronômetro, pausa e recarga da página;
@@ -305,7 +337,9 @@ São 40 testes. Eles cobrem:
 - validação dos nomes;
 - banco de questões e API do servidor;
 - narrador: leitura completa e na ordem, sem sobreposição, cancelamento, perda do aviso de fim da fala, voz que não começa e plano B;
-- voz offline: rotas, validação e geração real de áudio com o Piper (quando instalado).
+- voz offline: rotas, validação e geração real de áudio com o Piper (quando instalado);
+- leitura inteligente: figuras geométricas, alternativas mistas, restos técnicos e todas as 156 questões;
+- mesa de som e trilhas: uma música por vez, música abaixando na fala, volumes independentes, efeitos sem sobreposição e volume baixo das trilhas.
 
 | Comando | O que faz |
 |---|---|
@@ -328,7 +362,7 @@ desafio-do-sr-lampada/
       img/                     logo da escola
     src/
       jogo/motor.js            regras da partida (funções puras e testadas)
-      audio/                   narrador, falas e efeitos sonoros
+      audio/                   narrador, falas, mesa de som, trilhas e efeitos
       tres-d/                  Sr. Lâmpada 3D e 2D, pódio 3D, letras 3D
       telas/                   início, participantes, partida, pódio, painel
       componentes/             botões, cronômetro, avatares, ícones
@@ -367,6 +401,8 @@ Ou use `npm.cmd` no lugar de `npm` (por exemplo, `npm.cmd start`).
 **A voz está robótica.** A voz offline não está instalada ou ainda não foi preparada. Rode `npm run voz:instalar` e `npm run voz:preparar`, e reinicie o servidor. O painel do professor mostra qual voz está em uso.
 
 **"Concluído com falhas" no `voz:preparar`.** Rode o comando de novo: ele continua de onde parou.
+
+**O `voz:preparar` está demorando.** Feche o jogo e outros programas enquanto ele roda. Num computador mais lento, preparar as falas leva cerca de 1 hora. Faça isso antes do evento.
 
 **Computador lento.** Ative **Personagem em 2D** no painel do professor.
 
