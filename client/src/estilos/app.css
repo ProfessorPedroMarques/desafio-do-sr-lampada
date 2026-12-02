@@ -323,3 +323,30 @@ p { margin: 0; }
   .sr-feedback { max-width: 220px; justify-self: center; }
   .da-vez span { display: none; }
 }
+
+/* ------------------------------------------------------------ Avatares: galeria e identificação */
+.avatar-botao { display: flex; flex-direction: column; align-items: center; gap: .25rem; border-radius: 22px; padding: .5rem .8rem .45rem; }
+.avatar-legenda { display: flex; flex-direction: column; align-items: center; font: 600 1.05rem var(--f-titulo); color: var(--traco); line-height: 1.15; }
+.avatar-trocar { font: 800 .82rem var(--f-texto); color: var(--ary); text-decoration: underline; text-underline-offset: 3px; }
+.galeria { width: min(760px, 100%); }
+.grade-avatares { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .7rem; max-height: 62vh; overflow-y: auto; padding: .3rem; }
+.opcao-avatar {
+  display: flex; flex-direction: column; align-items: center; gap: .2rem; background: #fff; border: 3px solid var(--linha);
+  border-radius: 20px; padding: .6rem .4rem .7rem; cursor: pointer; font: 700 1rem var(--f-texto); color: var(--texto); min-height: 140px;
+}
+.opcao-avatar:hover:not(:disabled) { border-color: var(--pei); }
+.opcao-avatar.escolhido { border-color: var(--ary); background: var(--lavanda); }
+.opcao-avatar:disabled { opacity: .45; cursor: not-allowed; }
+.opcao-avatar small { font-size: .78rem; color: var(--texto-suave); font-weight: 700; }
+
+.jogador-com-sr { display: flex; align-items: center; gap: .6rem; background: #fff; border: 2px solid var(--linha); border-radius: 18px; padding: .45rem .9rem .45rem .5rem; }
+.jogador-com-sr span { display: block; font-size: .82rem; font-weight: 800; color: var(--texto-suave); }
+.jogador-com-sr strong { display: block; font: 600 1.3rem/1.1 var(--f-titulo); color: var(--ary); }
+.feedback-guia { display: flex; flex-direction: column; align-items: center; gap: .8rem; align-self: center; }
+.acumulado { grid-template-columns: auto 1fr; column-gap: .8rem; align-items: center; }
+.acumulado .avatar { grid-row: 1 / span 3; }
+
+/* Sincronia: o que o Sr. Lâmpada está lendo fica destacado, sem piscar */
+.enunciado-cartao.lendo { border-color: var(--luz-viva); box-shadow: 0 0 0 5px rgba(240, 184, 102, .22); }
+.alt.lendo { box-shadow: 0 0 0 5px rgba(78, 61, 122, .22); border-color: var(--ary); }
+.tela-pergunta .alt.lendo:disabled { opacity: 1; }

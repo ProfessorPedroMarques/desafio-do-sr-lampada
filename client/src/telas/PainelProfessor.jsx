@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as M from '../jogo/motor.js';
 import { Chave, Dialogo } from '../componentes/Basicos.jsx';
 import { Avatar, Icone } from '../componentes/Graficos.jsx';
-import { falar, parar, vozesPortugues, aoMudarVozes, suportaVoz } from '../audio/narrador.js';
+import { falar, parar, opcoesDeVoz, descricaoVozAtual, aoMudarVozes, iniciarNarrador, suportaVoz } from '../audio/narrador.js';
 import { fala, NOME_DISCIPLINA } from '../audio/falas.js';
 
 const FASES = {
@@ -21,10 +21,24 @@ const FASES = {
  */
 export function PainelProfessor({ partida, ajustes, atualizar, fechar, agir, aoReiniciar, aoCancelar }) {
   const [confirmar, setConfirmar] = useState(null);
-  const [vozes, setVozes] = useState(vozesPortugues());
+  const [opcoes, setOpcoes] = useState(opcoesDeVoz());
+  const [descricao, setDescricao] = useState(descricaoVozAtual());
   const ref = useRef(null);
 
-  useEffect(() => aoMudarVozes(() => setVozes(vozesPortugues())), []);
+  useEffect(() => {
+    const atualizarVozes = () => {
+      setOpcoes(opcoesDeVoz());
+      setDescricao(descricaoVozAtual());
+    };
+    iniciarNarrador().then(atualizarVozes);
+    return aoMudarVozes(atualizarVozes);
+  }, []);
+  // A descrição acompanha a escolha do professor.
+  // (espera o App repassar o ajuste ao narrador antes de ler a descrição)
+  useEffect(() => {
+    const id = setTimeout(() => setDescricao(descricaoVozAtual()), 0);
+    return () => clearTimeout(id);
+  }, [ajustes.vozId, ajustes.narracao]);
   useEffect(() => {
     const anterior = document.activeElement;
     ref.current?.querySelector('h2')?.focus();
@@ -145,31 +159,34 @@ export function PainelProfessor({ partida, ajustes, atualizar, fechar, agir, aoR
             Volume: {Math.round(ajustes.volume * 100)}%
             <input type="range" min="0" max="1" step="0.05" value={ajustes.volume} onChange={(e) => atualizar({ volume: Number(e.target.value) })} />
           </label>
-          {suportaVoz() ? (
-            <>
-              <label className="campo">
-                Voz
-                <select value={ajustes.vozURI} onChange={(e) => atualizar({ vozURI: e.target.value })}>
-                  <option value="">Automática (a mais suave disponível)</option>
-                  {vozes.map((v) => (
-                    <option key={v.voiceURI} value={v.voiceURI}>{v.name} ({v.lang})</option>
-                  ))}
-                </select>
-              </label>
-              {vozes.length === 0 && <p className="nota">Este aparelho não tem voz em português instalada. No Windows, o Microsoft Edge oferece as vozes Francisca e Thalita, mais naturais.</p>}
-              <label className="campo">
-                Velocidade da fala: {ajustes.velocidade.toFixed(2).replace('.', ',')}
-                <input type="range" min="0.6" max="1.3" step="0.05" value={ajustes.velocidade} onChange={(e) => atualizar({ velocidade: Number(e.target.value) })} />
-              </label>
-              <label className="campo">
-                Tom da voz: {ajustes.tom.toFixed(2).replace('.', ',')}
-                <input type="range" min="0.8" max="1.5" step="0.05" value={ajustes.tom} onChange={(e) => atualizar({ tom: Number(e.target.value) })} />
-              </label>
-              <button type="button" className="botao contorno" onClick={() => falar([fala('teste')])}>
-                <Icone nome="volume" /> Testar a voz
-              </button>
-            </>
-          ) : (
+          <label className="campo">
+            Voz do Sr. Lâmpada
+            <select value={opcoes.some((o) => o.id === ajustes.vozId) ? ajustes.vozId : 'auto'} onChange={(e) => atualizar({ vozId: e.target.value })}>
+              {opcoes.map((o) => (
+                <option key={o.id} value={o.id}>{o.nome}</option>
+              ))}
+            </select>
+          </label>
+          <p className="nota" aria-live="polite">Em uso: {descricao}</p>
+          {!opcoes.some((o) => o.id === 'piper') && (
+            <p className="nota">A voz offline não está instalada. Para instalar, rode "npm run voz:instalar" no computador do jogo. Enquanto isso, o Microsoft Edge oferece a voz neural Antonio (precisa de internet).</p>
+          )}
+          {ajustes.vozId?.startsWith('nav:') && (
+            <label className="campo">
+              Velocidade da fala: {ajustes.velocidade.toFixed(2).replace('.', ',')}
+              <input type="range" min="0.7" max="1.3" step="0.05" value={ajustes.velocidade} onChange={(e) => atualizar({ velocidade: Number(e.target.value) })} />
+            </label>
+          )}
+          <button
+            type="button"
+            className="botao contorno"
+            onClick={() => falar([fala('teste')]).then(() => setDescricao(descricaoVozAtual()))}
+            disabled={partida?.fase === 'lendo' && !partida.pausada}
+            title={partida?.fase === 'lendo' ? 'Espere o Sr. Lâmpada terminar de ler a pergunta' : undefined}
+          >
+            <Icone nome="volume" /> Testar a voz
+          </button>
+          {!suportaVoz() && !opcoes.some((o) => o.id === 'piper') && (
             <p className="nota">Este navegador não tem narração por voz. O jogo funciona normalmente com os textos na tela.</p>
           )}
         </section>

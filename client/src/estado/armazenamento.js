@@ -41,9 +41,8 @@ export const AJUSTES_PADRAO = Object.freeze({
   narracao: true,
   sons: true,
   volume: 0.8,
-  vozURI: '',
-  velocidade: 0.95,
-  tom: 1.15,
+  vozId: 'auto', // 'auto', 'piper' ou 'nav:<voz do navegador>'
+  velocidade: 1, // multiplicador para as vozes do navegador
   // Acessibilidade
   tranquilo: false,
   tiqueNoTranquilo: false,
@@ -51,7 +50,11 @@ export const AJUSTES_PADRAO = Object.freeze({
 });
 
 export function useAjustes() {
-  const [ajustes, setAjustes] = useState(() => ({ ...AJUSTES_PADRAO, ...(ler(CHAVE_AJUSTES) || {}) }));
+  const [ajustes, setAjustes] = useState(() => {
+    // Ajustes antigos de voz (tom alterado artificialmente) são descartados.
+    const { tom, vozURI, velocidade, ...salvos } = ler(CHAVE_AJUSTES) || {};
+    return { ...AJUSTES_PADRAO, ...salvos, ...(tom === undefined && velocidade !== undefined ? { velocidade } : {}) };
+  });
   useEffect(() => gravar(CHAVE_AJUSTES, ajustes), [ajustes]);
   const atualizar = useCallback((parcial) => setAjustes((a) => ({ ...a, ...parcial })), []);
   return [ajustes, atualizar];

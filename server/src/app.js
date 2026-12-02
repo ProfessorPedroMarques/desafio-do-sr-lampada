@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { chaveDe, estiloValido, limparTexto, TEXTO_MAXIMO } from './voz.js';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const PASTA_JOGO = path.join(aqui, '../../client/dist');
@@ -38,7 +39,9 @@ export function validarPartida(p, idsQuestoes) {
   return null;
 }
 
-export async function criarApp(armazenamento) {
+const SEM_VOZ = { disponivel: false };
+
+export async function criarApp(armazenamento, voz = SEM_VOZ) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '200kb' }));
@@ -88,6 +91,47 @@ export async function criarApp(armazenamento) {
     } catch (e) {
       next(e);
     }
+  });
+
+  // ---------------------------------------------------------- Voz neural offline
+  app.get('/api/voz/estado', (req, res) => {
+    res.json({ disponivel: voz.disponivel, voz: voz.disponivel ? voz.nome : null, fila: voz.disponivel ? voz.fila() : 0 });
+  });
+
+  /**
+   * Pede a voz de uma sequência de falas. Com prioridade "agora", espera até
+   * esperarMs pelas que faltam; com "depois", só prepara e responde na hora.
+   */
+  app.post('/api/voz/lote', async (req, res, next) => {
+    try {
+      if (!voz.disponivel) return res.status(503).json({ erro: 'A voz offline não está instalada.' });
+      const { itens, prioridade, esperarMs } = req.body || {};
+      if (!Array.isArray(itens) || itens.length < 1 || itens.length > 60) return res.status(400).json({ erro: 'Envie de 1 a 60 falas.' });
+      for (const i of itens) {
+        if (!i || typeof i.texto !== 'string' || !limparTexto(i.texto) || i.texto.length > TEXTO_MAXIMO || !estiloValido(i.estilo)) {
+          return res.status(400).json({ erro: 'Fala inválida.' });
+        }
+      }
+      const urls = itens.map((i) => `/api/voz/audio/${chaveDe(i.texto, i.estilo)}.wav`);
+      const promessas = itens.map((i) => voz.gerar(i.texto, i.estilo, prioridade === 'agora' ? 'agora' : 'depois'));
+      promessas.forEach((p) => p.catch(() => {}));
+      const espera = Math.min(Math.max(Number(esperarMs) || 0, 0), 20000);
+      const estados = () => itens.map((i) => voz.pronto(i.texto, i.estilo));
+      if (espera > 0 && !estados().every(Boolean)) {
+        await Promise.race([Promise.allSettled(promessas), new Promise((r) => setTimeout(r, espera))]);
+      }
+      const prontos = estados();
+      res.json({ pronto: prontos.every(Boolean), prontos, urls });
+    } catch (e) {
+      next(e);
+    }
+  });
+
+  app.get('/api/voz/audio/:arquivo', (req, res) => {
+    const m = /^([a-f0-9]{40})\.wav$/.exec(req.params.arquivo);
+    const arquivo = m && voz.disponivel ? voz.arquivo(m[1]) : null;
+    if (!arquivo || !existsSync(arquivo)) return res.status(404).json({ erro: 'Áudio não encontrado.' });
+    res.set('Cache-Control', 'public, max-age=31536000, immutable').sendFile(arquivo);
   });
 
   app.use('/api', (req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));

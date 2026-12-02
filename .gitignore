@@ -14,3 +14,7 @@ server/data/*.tmp
 Thumbs.db
 *.log
 .claude/settings.local.json
+
+# Voz neural offline (baixada com npm run voz:instalar) e áudios gerados
+ferramentas/
+server/cache-voz/

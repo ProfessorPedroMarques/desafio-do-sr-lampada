@@ -5,11 +5,24 @@ import { Avatar, Forma, Icone, Apoio } from '../componentes/Graficos.jsx';
 import { SrLampada } from '../componentes/SrLampada.jsx';
 import { falar, parar } from '../audio/narrador.js';
 import { tique, somAcerto, somErro, somTempo, somCelebracao, somBoasVindas } from '../audio/efeitos.js';
-import { fala, falasDaVez, falasDaPergunta, falasDoFeedback, NOME_DISCIPLINA, NOME_CONTEUDO, NOME_NIVEL } from '../audio/falas.js';
+import { fala, falasDaVez, falasDaPergunta, falasDoFeedback, falasDaApresentacao, falasDoFinal, NOME_DISCIPLINA, NOME_CONTEUDO, NOME_NIVEL } from '../audio/falas.js';
 import { criarPodio } from '../tres-d/podio-3d.js';
+import { nomeDoAvatar } from '../componentes/Graficos.jsx';
 
 const fmt = (n) => n.toLocaleString('pt-BR');
-const listaNomes = (nomes) => (nomes.length <= 1 ? nomes.join('') : `${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}`);
+
+/** Avatar e nome do jogador, ao lado do Sr. Lâmpada: deixa claro quem está respondendo. */
+function JogadorComSr({ jogador, texto }) {
+  return (
+    <div className="jogador-com-sr" aria-label={`${texto} ${jogador.nome}`}>
+      <Avatar indice={jogador.avatar} tamanho={64} titulo={nomeDoAvatar(jogador.avatar)} />
+      <div>
+        <span>{texto}</span>
+        <strong>{jogador.nome}</strong>
+      </div>
+    </div>
+  );
+}
 
 /** Chip com o jogador da vez: aparece no topo de todas as telas da partida. */
 function JogadorDaVez({ partida }) {
@@ -70,7 +83,8 @@ export function Apresentacao({ partida, agir, ajustes, atualizar, abrirPainel })
   useEffect(() => {
     if (partida.pausada) return undefined;
     somBoasVindas();
-    falar([fala('boasVindas'), `Hoje vamos jogar com ${listaNomes(nomes)}.`, fala('inicioRodada')]);
+    // Os nomes acabaram de ser digitados: espera um pouco mais a voz ficar pronta.
+    falar(falasDaApresentacao(nomes), { esperaMax: 9000 });
     return () => parar();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [partida.pausada]);
@@ -161,22 +175,33 @@ export function Pergunta({ partida, agir, ajustes, atualizar, abrirPainel }) {
   const respondendo = partida.fase === 'respondendo';
   const totalMs = partida.config.tempo * 1000;
   const restante = Math.min(totalMs, M.restanteMs(partida, agora));
+  const jogador = M.jogadorAtual(partida);
+  // O que o Sr. Lâmpada está lendo agora: 'enunciado', 0 a 3 (alternativa) ou null.
+  const [emLeitura, setEmLeitura] = useState(null);
+  const marcarLeitura = (_i, item) => setEmLeitura(item ? (item.alternativa ?? (item.chave ? null : 'enunciado')) : null);
 
-  // Leitura da pergunta e das alternativas; o cronômetro começa ao final.
+  // Leitura completa: enunciado e todas as alternativas, na ordem. O
+  // cronômetro só começa quando a última alternativa termina. Ao sair da
+  // fase de leitura a fala NÃO é cancelada (ela já terminou); só pausa,
+  // "Pular leitura" ou a saída da tela interrompem.
   useEffect(() => {
     if (!lendo || partida.pausada) return undefined;
     let vivo = true;
     let espera;
-    falar(falasDaPergunta(q)).then(() => {
-      if (vivo) espera = setTimeout(() => agir(M.iniciarCronometro), ajustes.narracao ? 250 : 1500);
+    falar(falasDaPergunta(q), { aoItem: (i, item) => vivo && marcarLeitura(i, item) }).then(() => {
+      if (!vivo) return;
+      setEmLeitura(null);
+      espera = setTimeout(() => agir(M.iniciarCronometro), ajustes.narracao ? 250 : 1500);
     });
     return () => {
       vivo = false;
       clearTimeout(espera);
-      parar();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [partida.turno, lendo, partida.pausada]);
+
+  // Saindo da tela (resposta dada, partida reiniciada), a voz para.
+  useEffect(() => () => parar(), []);
 
   // Relógio da tela: atualiza o anel, toca as marcações e encerra no zero.
   useEffect(() => {
@@ -211,7 +236,7 @@ export function Pergunta({ partida, agir, ajustes, atualizar, abrirPainel }) {
   }
 
   function ouvirDeNovo() {
-    falar([q.narracao, ...q.narracaoAlternativas.map((a, i) => `${['Círculo', 'Triângulo', 'Quadrado', 'Estrela'][i]}: ${a}.`)]);
+    falar(falasDaPergunta(q).slice(1), { aoItem: marcarLeitura });
   }
 
   return (
@@ -229,12 +254,13 @@ export function Pergunta({ partida, agir, ajustes, atualizar, abrirPainel }) {
         <div className="pergunta-grade">
           <aside className="pergunta-guia">
             <SrLampada estado="explicando" tranquilo={ajustes.tranquilo} modo2D={ajustes.modo2D} className="sr-guia" />
+            <JogadorComSr jogador={jogador} texto="Respondendo agora:" />
             <button type="button" className="botao contorno" onClick={ouvirDeNovo} disabled={lendo || !ajustes.narracao}>
               <Icone nome="repetir" /> Ouvir de novo
             </button>
           </aside>
           <section className="pergunta-conteudo" aria-labelledby="enunciado">
-            <div className="enunciado-cartao">
+            <div className={`enunciado-cartao ${emLeitura === 'enunciado' ? 'lendo' : ''}`}>
               {q.texto && <p className="texto-apoio">{q.texto}</p>}
               <p className="enunciado" id="enunciado">{q.enunciado}</p>
               <Apoio apoio={q.apoioVisual} />
@@ -244,7 +270,7 @@ export function Pergunta({ partida, agir, ajustes, atualizar, abrirPainel }) {
             </p>
             <div className="alternativas" role="group" aria-label="Alternativas">
               {q.alternativas.map((a, i) => (
-                <button key={i} type="button" className={`alt alt-${i}`} onClick={() => escolher(i)} disabled={!respondendo || partida.pausada}>
+                <button key={i} type="button" className={`alt alt-${i} ${emLeitura === i ? 'lendo' : ''}`} onClick={() => escolher(i)} disabled={!respondendo || partida.pausada}>
                   <Forma indice={i} />
                   <span className="alt-texto">{a}</span>
                   <span className="sr-only">(tecla {i + 1})</span>
@@ -297,7 +323,10 @@ export function Feedback({ partida, agir, ajustes, atualizar, abrirPainel }) {
         </div>
       </Topo>
       <main className="feedback-corpo">
-        <SrLampada estado={r.situacao === 'acerto' ? 'comemorando' : 'incentivando'} tranquilo={ajustes.tranquilo} modo2D={ajustes.modo2D} className="sr-feedback" />
+        <div className="feedback-guia">
+          <SrLampada estado={r.situacao === 'acerto' ? 'comemorando' : 'incentivando'} tranquilo={ajustes.tranquilo} modo2D={ajustes.modo2D} className="sr-feedback" />
+          <JogadorComSr jogador={j} texto="Resposta de" />
+        </div>
         <section className="feedback-texto" aria-live="polite">
           <h1>{titulo}</h1>
           <p className="subtitulo">{subtitulo}</p>
@@ -321,6 +350,7 @@ export function Feedback({ partida, agir, ajustes, atualizar, abrirPainel }) {
             <div className="total"><dt>Nesta pergunta</dt><dd>{fmt(r.total)}</dd></div>
           </dl>
           <div className="acumulado">
+            <Avatar indice={j.avatar} tamanho={56} />
             <span>Pontuação de {j.nome}</span>
             <strong>{fmt(res.pontos)}</strong>
             <span>{res.acertos} {res.acertos === 1 ? 'acerto' : 'acertos'} em {res.respondidas} {res.respondidas === 1 ? 'pergunta' : 'perguntas'}</span>
@@ -416,7 +446,7 @@ export function Podio({ partida, ajustes, atualizar, abrirPainel, aoNovaPartida,
 
   useEffect(() => {
     somCelebracao();
-    falar([fala('finalTodos'), `Parabéns, ${listaNomes(partida.jogadores.map((j) => j.nome))}!`]);
+    falar(falasDoFinal(partida.jogadores.map((j) => j.nome)), { esperaMax: 6000 });
     return () => parar();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

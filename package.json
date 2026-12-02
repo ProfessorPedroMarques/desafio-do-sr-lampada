@@ -4,13 +4,18 @@
   "private": true,
   "description": "Jogo educacional presencial de Matemática e Língua Portuguesa com o Sr. Lâmpada.",
   "type": "module",
-  "workspaces": ["client", "server"],
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
     "questoes": "node server/db/gerar-questoes.js",
     "dev": "concurrently -n servidor,jogo -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
     "start": "npm start -w server",
-    "test": "node --test \"tests/**/*.test.js\""
+    "test": "node --test \"tests/**/*.test.js\"",
+    "voz:instalar": "node scripts/instalar-voz.js",
+    "voz:preparar": "node scripts/preparar-voz.js"
   },
   "devDependencies": {
     "concurrently": "^9.2.0"

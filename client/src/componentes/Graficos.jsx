@@ -45,37 +45,122 @@ export function Forma({ indice }) {
 
 // ---------------------------------------------------------------- Avatares
 
+// Bichinhos desenhados no mesmo traço azul da logo, em cores suaves.
+const T = '#2E4A6B';
+const ESCURO = '#556270';
+const olhos = (y = 33, dx = 7) =>
+  `<circle cx="${32 - dx}" cy="${y}" r="3" fill="${T}" stroke="none"/><circle cx="${32 + dx}" cy="${y}" r="3" fill="${T}" stroke="none"/>` +
+  `<circle cx="${33 - dx}" cy="${y - 1}" r="1" fill="#fff" stroke="none"/><circle cx="${33 + dx}" cy="${y - 1}" r="1" fill="#fff" stroke="none"/>`;
+const bochechas = (y = 40, dx = 13) =>
+  `<circle cx="${32 - dx}" cy="${y}" r="3.2" fill="#F2B5A3" opacity=".75" stroke="none"/><circle cx="${32 + dx}" cy="${y}" r="3.2" fill="#F2B5A3" opacity=".75" stroke="none"/>`;
+const sorriso = (y = 43) => `<path d="M28 ${y} q4 3.5 8 0" fill="none"/>`;
+
+const juba = Array.from({ length: 12 }, (_, i) => {
+  const a = (i / 12) * Math.PI * 2;
+  return `<circle cx="${(32 + Math.cos(a) * 20).toFixed(1)}" cy="${(35 + Math.sin(a) * 20).toFixed(1)}" r="7" fill="#F0B866"/>`;
+}).join('');
+
 export const AVATARES = [
-  { forma: 'circulo', cor: '#BCD6EC', nome: 'Bolinha azul' },
-  { forma: 'triangulo', cor: '#BFDFCB', nome: 'Triângulo verde' },
-  { forma: 'quadrado', cor: '#F2C9B0', nome: 'Quadrado pêssego' },
-  { forma: 'estrela', cor: '#D5C8EC', nome: 'Estrela lilás' },
-  { forma: 'losango', cor: '#F6D3A1', nome: 'Losango dourado' },
-  { forma: 'hexagono', cor: '#C9DCCF', nome: 'Hexágono sálvia' },
-  { forma: 'coracao', cor: '#F1C6CB', nome: 'Coração rosado' },
-  { forma: 'gota', cor: '#C6D3DE', nome: 'Gota cinza-azulada' },
+  {
+    nome: 'Gato',
+    svg: `<path d="M15 27 L17 8 L29 18Z" fill="#F6CF9C"/><path d="M49 27 L47 8 L35 18Z" fill="#F6CF9C"/>
+      <path d="M18.5 13 L19.5 20 L24.5 17Z" fill="#F2B5A3" stroke="none"/><path d="M45.5 13 L44.5 20 L39.5 17Z" fill="#F2B5A3" stroke="none"/>
+      <circle cx="32" cy="36" r="20" fill="#F6CF9C"/>${olhos(34)}${bochechas(41)}
+      <path d="M30 39 h4 l-2 2.5z" fill="#E99A9A"/><path d="M32 41.5 q-2.5 3 -5 1 M32 41.5 q2.5 3 5 1" fill="none"/>
+      <path d="M11 38 h8 M11 43 l8 -2 M53 38 h-8 M53 43 l-8 -2" stroke-width="1.6"/>`,
+  },
+  {
+    nome: 'Cachorro',
+    svg: `<circle cx="32" cy="35" r="19" fill="#EBD9C2"/>
+      <path d="M15 21 q-9 4 -7 19 q2 6 8 4 q2 -10 4 -18z" fill="#C9A27E"/><path d="M49 21 q9 4 7 19 q-2 6 -8 4 q-2 -10 -4 -18z" fill="#C9A27E"/>
+      ${olhos(31)}<ellipse cx="32" cy="42" rx="9" ry="7" fill="#FFF7EC"/><ellipse cx="32" cy="39" rx="3.2" ry="2.4" fill="${T}"/>
+      <path d="M32 41.5 v2.5 M28.5 45 q3.5 2.5 7 0" fill="none"/>`,
+  },
+  {
+    nome: 'Coelho',
+    svg: `<ellipse cx="24" cy="15" rx="5.5" ry="13" fill="#E6DDF2"/><ellipse cx="40" cy="15" rx="5.5" ry="13" fill="#E6DDF2"/>
+      <ellipse cx="24" cy="16" rx="2.4" ry="9" fill="#F2C4CB" stroke="none"/><ellipse cx="40" cy="16" rx="2.4" ry="9" fill="#F2C4CB" stroke="none"/>
+      <circle cx="32" cy="40" r="17" fill="#E6DDF2"/>${olhos(38, 6)}${bochechas(44, 11)}
+      <path d="M30.5 43 h3 l-1.5 2z" fill="#E99A9A"/><path d="M32 45 q-2 3 -4 1.5 M32 45 q2 3 4 1.5" fill="none"/>`,
+  },
+  {
+    nome: 'Urso',
+    svg: `<circle cx="16" cy="20" r="7" fill="#D8B593"/><circle cx="48" cy="20" r="7" fill="#D8B593"/>
+      <circle cx="16" cy="20" r="3" fill="#F1E1CE" stroke="none"/><circle cx="48" cy="20" r="3" fill="#F1E1CE" stroke="none"/>
+      <circle cx="32" cy="36" r="20" fill="#D8B593"/>${olhos(32)}
+      <ellipse cx="32" cy="42" rx="8" ry="6.5" fill="#F1E1CE"/><ellipse cx="32" cy="39.5" rx="3" ry="2.2" fill="${T}"/>
+      <path d="M32 41.5 v2 M29 45 q3 2.2 6 0" fill="none"/>`,
+  },
+  {
+    nome: 'Coruja',
+    svg: `<path d="M14 25 L17 9 L26 17 Q32 15 38 17 L47 9 L50 25 Q54 44 44 53 Q32 59 20 53 Q10 44 14 25Z" fill="#D9C4AE"/>
+      <circle cx="25" cy="32" r="8" fill="#FFFFFF"/><circle cx="39" cy="32" r="8" fill="#FFFFFF"/>
+      <circle cx="25" cy="32" r="3.6" fill="${T}" stroke="none"/><circle cx="39" cy="32" r="3.6" fill="${T}" stroke="none"/>
+      <circle cx="26.2" cy="30.8" r="1.1" fill="#fff" stroke="none"/><circle cx="40.2" cy="30.8" r="1.1" fill="#fff" stroke="none"/>
+      <path d="M30 39 L34 39 L32 44Z" fill="#F0B866"/><path d="M25 49 q2 2 4 0 M35 49 q2 2 4 0" fill="none" stroke-width="1.6"/>`,
+  },
+  {
+    nome: 'Raposa',
+    svg: `<path d="M13 24 L17 6 L28 19Z" fill="#F2BE96"/><path d="M51 24 L47 6 L36 19Z" fill="#F2BE96"/>
+      <path d="M12 22 Q32 14 52 22 Q50 44 32 54 Q14 44 12 22Z" fill="#F2BE96"/>
+      <path d="M15 30 Q24 34 32 47 Q22 46 17 38Z" fill="#FFF7EC" stroke="none"/><path d="M49 30 Q40 34 32 47 Q42 46 47 38Z" fill="#FFF7EC" stroke="none"/>
+      ${olhos(31, 8)}<circle cx="32" cy="46" r="2.6" fill="${T}"/>`,
+  },
+  {
+    nome: 'Sapo',
+    svg: `<circle cx="21" cy="23" r="8.5" fill="#BFDFCB"/><circle cx="43" cy="23" r="8.5" fill="#BFDFCB"/>
+      <ellipse cx="32" cy="40" rx="23" ry="16" fill="#BFDFCB"/>
+      <circle cx="21" cy="23" r="5" fill="#fff"/><circle cx="43" cy="23" r="5" fill="#fff"/>
+      <circle cx="21" cy="23" r="2.6" fill="${T}" stroke="none"/><circle cx="43" cy="23" r="2.6" fill="${T}" stroke="none"/>
+      ${bochechas(43, 16)}<path d="M21 41 q11 9 22 0" fill="none"/>`,
+  },
+  {
+    nome: 'Panda',
+    svg: `<circle cx="16" cy="19" r="7" fill="${ESCURO}"/><circle cx="48" cy="19" r="7" fill="${ESCURO}"/>
+      <circle cx="32" cy="36" r="20" fill="#FFFFFF"/>
+      <ellipse cx="24" cy="33" rx="5.5" ry="7" transform="rotate(-25 24 33)" fill="${ESCURO}" stroke="none"/>
+      <ellipse cx="40" cy="33" rx="5.5" ry="7" transform="rotate(25 40 33)" fill="${ESCURO}" stroke="none"/>
+      <circle cx="24.5" cy="32.5" r="2.2" fill="#fff" stroke="none"/><circle cx="39.5" cy="32.5" r="2.2" fill="#fff" stroke="none"/>
+      <ellipse cx="32" cy="41" rx="3" ry="2" fill="${ESCURO}"/>${sorriso(44)}`,
+  },
+  {
+    nome: 'Leão',
+    svg: `${juba}<circle cx="32" cy="35" r="19" fill="#F0B866" stroke="none"/>
+      <circle cx="21" cy="23" r="4.5" fill="#F8DDB0"/><circle cx="43" cy="23" r="4.5" fill="#F8DDB0"/>
+      <circle cx="32" cy="36" r="15" fill="#F8DDB0"/>${olhos(34, 6)}
+      <path d="M29.5 39 h5 l-2.5 3z" fill="#C98A5B"/><path d="M32 42 q-2.5 3 -5 1 M32 42 q2.5 3 5 1" fill="none"/>`,
+  },
+  {
+    nome: 'Pinguim',
+    svg: `<circle cx="32" cy="35" r="21" fill="${ESCURO}"/>
+      <path d="M32 22 C24 16 14 24 16 34 C17 46 24 53 32 53 C40 53 47 46 48 34 C50 24 40 16 32 22Z" fill="#FFFFFF"/>
+      ${olhos(33, 6)}${bochechas(40, 10)}<path d="M28 39 L36 39 L32 44Z" fill="#F0B866"/>`,
+  },
+  {
+    nome: 'Pintinho',
+    svg: `<path d="M30 18 q-1 -7 4 -9 M33 17 q2 -6 6 -6" fill="none"/>
+      <circle cx="32" cy="37" r="20" fill="#F7E3A1"/>${olhos(34)}${bochechas(41)}
+      <path d="M28 40 L32 37 L36 40 L32 43Z" fill="#F0B866"/>
+      <path d="M13 42 q-3 -6 2 -9 M51 42 q3 -6 -2 -9" fill="none"/>`,
+  },
+  {
+    nome: 'Macaco',
+    svg: `<circle cx="12" cy="34" r="7" fill="#C9A27E"/><circle cx="52" cy="34" r="7" fill="#C9A27E"/>
+      <circle cx="12" cy="34" r="3.5" fill="#F1E1CE" stroke="none"/><circle cx="52" cy="34" r="3.5" fill="#F1E1CE" stroke="none"/>
+      <circle cx="32" cy="35" r="19" fill="#C9A27E"/>
+      <path d="M32 28 C26 21 17 25 19 33 C20 37 18 40 20 44 C23 52 41 52 44 44 C46 40 44 37 45 33 C47 25 38 21 32 28Z" fill="#F1E1CE"/>
+      ${olhos(33, 6)}<circle cx="30.5" cy="41" r="1" fill="${T}" stroke="none"/><circle cx="33.5" cy="41" r="1" fill="${T}" stroke="none"/>${sorriso(45)}`,
+  },
 ];
 
-const CORPO_AVATAR = {
-  circulo: ['<circle cx="32" cy="33" r="26"/>', 31],
-  triangulo: ['<path d="M32 6 60 57H4z"/>', 40],
-  quadrado: ['<rect x="7" y="8" width="50" height="50" rx="11"/>', 31],
-  estrela: ['<path d="M32 4l8 17 18.5 2.6-13.4 13 3.2 18.4L32 46.2 15.7 55l3.2-18.4-13.4-13L24 21z"/>', 31],
-  losango: ['<path d="M32 4 60 32 32 60 4 32z"/>', 30],
-  hexagono: ['<path d="M18 7h28l14 25-14 25H18L4 32z"/>', 30],
-  coracao: ['<path d="M32 57C11 43 4 31 8 20c4-10 18-12 24-2 6-10 20-8 24 2 4 11-3 23-24 37z"/>', 29],
-  gota: ['<path d="M32 5c11 15 23 25 23 36a23 23 0 0 1-46 0C9 30 21 20 32 5z"/>', 38],
-};
+const indiceValido = (indice) => ((Number(indice) % AVATARES.length) + AVATARES.length) % AVATARES.length;
+export const nomeDoAvatar = (indice) => AVATARES[indiceValido(indice)].nome;
 
 export function Avatar({ indice = 0, tamanho = 56, titulo }) {
-  const a = AVATARES[((indice % AVATARES.length) + AVATARES.length) % AVATARES.length];
-  const [corpo, y] = CORPO_AVATAR[a.forma];
+  const a = AVATARES[indiceValido(indice)];
   return (
     <svg className="avatar" width={tamanho} height={tamanho} viewBox="0 0 64 64" role="img" aria-label={titulo || a.nome}>
-      <g fill={a.cor} stroke="#2E4A6B" strokeWidth="2.6" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: corpo }} />
-      <circle cx="25.5" cy={y} r="3.2" fill="#2E4A6B" />
-      <circle cx="38.5" cy={y} r="3.2" fill="#2E4A6B" />
-      <path d={`M26.5 ${y + 7} q5.5 5 11 0`} fill="none" stroke="#2E4A6B" strokeWidth="2.6" strokeLinecap="round" />
+      <g stroke={T} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" dangerouslySetInnerHTML={{ __html: a.svg }} />
     </svg>
   );
 }

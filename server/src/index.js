@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { criarApp } from './app.js';
 import { criarArmazenamento } from './armazenamento.js';
+import { criarVoz } from './voz.js';
 
 // Lê o arquivo .env da raiz do projeto, se existir (sem dependências extras).
 const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -19,14 +20,22 @@ const PORTA = Number(process.env.PORT) || 3000;
 
 try {
   const armazenamento = await criarArmazenamento({ databaseUrl: process.env.DATABASE_URL || '' });
-  const app = await criarApp(armazenamento);
+  const voz = criarVoz();
+  const app = await criarApp(armazenamento, voz);
+  const encerrar = () => {
+    voz.encerrar?.();
+    process.exit(0);
+  };
+  process.on('SIGINT', encerrar);
+  process.on('SIGTERM', encerrar);
   app.listen(PORTA, () => {
     console.log(`\nDesafio do Sr. Lâmpada pronto.`);
     console.log(`  Neste computador: http://localhost:${PORTA}`);
     for (const lista of Object.values(networkInterfaces())) {
       for (const n of lista || []) if (n.family === 'IPv4' && !n.internal) console.log(`  Na rede da escola: http://${n.address}:${PORTA}`);
     }
-    console.log(`  Resultados guardados em: ${armazenamento.tipo}\n`);
+    console.log(`  Resultados guardados em: ${armazenamento.tipo}`);
+    console.log(voz.disponivel ? '  Voz do Sr. Lâmpada: neural offline (Piper)\n' : '  Voz do Sr. Lâmpada: voz do navegador (para a voz offline, rode "npm run voz:instalar")\n');
   });
 } catch (e) {
   console.error('Não foi possível iniciar o servidor:', e.message);

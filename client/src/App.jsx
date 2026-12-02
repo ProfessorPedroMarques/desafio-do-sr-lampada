@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import * as M from './jogo/motor.js';
 import { useAjustes, carregarPartida, salvarPartida, carregarRascunho, salvarRascunho, foiEnviada, marcarEnviada } from './estado/armazenamento.js';
 import { buscarQuestoes, enviarResultado } from './estado/api.js';
-import { configurarNarrador, carregarManifesto, estaFalando, parar } from './audio/narrador.js';
+import { configurarNarrador, iniciarNarrador, preparar, estaFalando, parar } from './audio/narrador.js';
+import { falasComNomes, falasDaPergunta, falasDoFeedback } from './audio/falas.js';
 import { configurarEfeitos, desbloquearAudio } from './audio/efeitos.js';
 import { FiltroPincel, Icone } from './componentes/Graficos.jsx';
 import { TelaInicio } from './telas/TelaInicio.jsx';
@@ -43,7 +44,7 @@ export default function App() {
     const liberar = () => desbloquearAudio();
     window.addEventListener('pointerdown', liberar);
     window.addEventListener('keydown', liberar);
-    carregarManifesto();
+    iniciarNarrador();
     return () => {
       window.removeEventListener('pointerdown', liberar);
       window.removeEventListener('keydown', liberar);
@@ -59,6 +60,19 @@ export default function App() {
   useEffect(carregarBanco, [carregarBanco]);
 
   useEffect(() => salvarPartida(partida), [partida]);
+
+  // Adianta a voz do servidor: nomes dos jogadores e as próximas perguntas.
+  const idPartida = partida?.id;
+  const turnoAtual = partida?.turno;
+  useEffect(() => {
+    if (!partida || ['resultados', 'podio'].includes(partida.fase)) return;
+    const proximas = partida.plano.slice(partida.turno, partida.turno + 3).map((t) => partida.questoes[t.questaoId]);
+    preparar([
+      ...falasComNomes(partida.jogadores.map((j) => j.nome)),
+      ...proximas.flatMap((q) => [...falasDaPergunta(q), ...falasDoFeedback(q, 'erro'), ...falasDoFeedback(q, 'acerto')]),
+    ]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idPartida, turnoAtual]);
 
   /** Aplica uma ação do motor com o horário atual. */
   const agir = useCallback((acao) => setPartida((p) => (p ? acao(p, Date.now()) : p)), []);

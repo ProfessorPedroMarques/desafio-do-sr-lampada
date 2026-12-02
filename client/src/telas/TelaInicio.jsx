@@ -3,6 +3,7 @@ import { SrLampada } from '../componentes/SrLampada.jsx';
 import { Topo, Dialogo } from '../componentes/Basicos.jsx';
 import { Icone } from '../componentes/Graficos.jsx';
 import { falar, parar } from '../audio/narrador.js';
+import { fala } from '../audio/falas.js';
 
 const PASSOS = [
   'O professor escreve o nome de até 5 jogadores.',
@@ -17,7 +18,7 @@ export function TelaInicio({ ajustes, atualizar, abrirPainel, aoComecar, partida
 
   function abrirComoJogar() {
     setComoJogar(true);
-    falar(['Como jogar.', ...PASSOS]);
+    falar([fala('comoJogar')]);
   }
 
   return (

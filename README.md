@@ -56,12 +56,13 @@ A proposta visual aprovada está na pasta [`proposta/`](proposta/).
 
 ## Funcionalidades
 
-- Cadastro de **1 a 5 jogadores** com nome e avatar.
+- Cadastro de **1 a 5 jogadores**, cada um com nome e um **avatar** escolhido numa galeria de 12 bichinhos (um avatar por criança).
 - **Perguntas alternadas** entre os jogadores, rodada por rodada.
 - **Matemática e Português intercalados** e garantidos pelo sistema.
 - **Cronômetro de 20 segundos**, que só começa depois da leitura da pergunta.
 - **Pontuação por dificuldade** (100, 200 e 300) com **bônus de rapidez** opcional.
-- **Narração** em português do Brasil, com controle de voz, velocidade, tom e volume.
+- **Voz neural do Sr. Lâmpada**: masculina, em português do Brasil, gerada **sem internet** pelo Piper, com jeitos de falar diferentes para receber, ensinar e comemorar.
+- **Leitura completa e sincronizada**: o enunciado e as quatro alternativas são lidos na ordem, com destaque na tela do que está sendo lido. O tempo só começa depois.
 - **Efeitos sonoros** suaves, que nunca tocam por cima da fala.
 - **Sr. Lâmpada em 3D** com seis expressões e versão 2D automática.
 - **Pódio 3D** com números e letras em relevo.
@@ -74,7 +75,7 @@ A proposta visual aprovada está na pasta [`proposta/`](proposta/).
 ## Como a partida funciona
 
 1. O professor cadastra de 1 a 5 jogadores.
-2. O Sr. Lâmpada apresenta os jogadores e chama um de cada vez: "Agora é a vez de Maria!"
+2. O Sr. Lâmpada apresenta os jogadores e chama um de cada vez: "Agora é a vez de Maria!". O avatar da criança aparece na chamada, na pergunta, ao lado do Sr. Lâmpada, na pontuação, no placar e no pódio.
 3. Todos respondem a pergunta 1, cada um na sua vez. Depois todos respondem a pergunta 2, e assim até a 10.
 
    ```
@@ -111,7 +112,7 @@ Uma partida com 5 jogadores tem 50 respostas e dura de **40 a 50 minutos** com a
 | Jogo | React 19, Vite, CSS |
 | 3D | Three.js (personagem e pódio feitos em código, sem arquivos pesados) |
 | Letras 3D | Fonte Fredoka convertida no navegador com opentype.js |
-| Voz | Web Speech API (pt-BR) |
+| Voz | Piper (voz neural offline `pt_BR-faber-medium`) e Web Speech API como alternativa |
 | Sons | Web Audio API (sintetizados, sem arquivos) |
 | Servidor | Node.js e Express |
 | Dados | Arquivos JSON ou PostgreSQL (opcional) |
@@ -132,6 +133,18 @@ npm install
 npm run build
 ```
 
+Depois, instale a voz do Sr. Lâmpada (cerca de 90 MB, baixados do GitHub e do Hugging Face oficiais do Piper):
+
+```powershell
+npm run voz:instalar
+```
+
+E prepare as falas com antecedência. Na primeira vez, leva de 20 a 60 minutos, conforme o computador. Pode ser interrompido e retomado depois:
+
+```powershell
+npm run voz:preparar
+```
+
 > Se o PowerShell disser que a execução de scripts está desabilitada, veja [Solução de problemas](#solução-de-problemas).
 
 ## Usando na culminância
@@ -148,7 +161,7 @@ O servidor também mostra um endereço para outros aparelhos na rede da escola, 
 
 **Antes do evento:**
 - Abra o painel do professor (ícone de ajustes, no canto superior direito) e clique em **Testar a voz**.
-- No Edge, as vozes **Francisca** e **Thalita** costumam soar mais naturais e acolhedoras.
+- Confira no painel se a voz em uso é a "voz offline do Sr. Lâmpada". Se não for, rode `npm run voz:instalar` e `npm run voz:preparar`.
 - Confira o volume da caixa de som.
 - O navegador só libera o áudio depois do primeiro clique. O botão **Começar** já cuida disso.
 
@@ -161,7 +174,7 @@ Abre pelo ícone de ajustes, em qualquer tela, sem interromper a partida.
 | Partida | Pausar, retomar, pular a leitura, reiniciar a rodada (com confirmação), cancelar e editar os jogadores |
 | Progresso dos alunos | Perguntas feitas, acertos, erros, sem resposta e pontos de cada criança, ao vivo |
 | Regras da partida | Bônus de rapidez e dificuldade (progressiva, só fáceis, só intermediárias ou só difíceis). Valem a partir da próxima partida |
-| Voz e sons | Narração, efeitos sonoros, volume, escolha da voz, velocidade, tom e botão de teste |
+| Voz e sons | Narração, efeitos sonoros, volume, escolha da voz, voz em uso (offline ou do navegador) e botão de teste |
 | Acessibilidade | Modo Tranquilo, marcação do tempo no Modo Tranquilo e personagem em 2D |
 
 ## Banco de questões
@@ -210,9 +223,31 @@ A estrutura das tabelas está em [`server/db/schema.sql`](server/db/schema.sql).
 
 ## Voz do Sr. Lâmpada
 
-A narração usa a Web Speech API e escolhe sozinha a voz em português do Brasil mais suave do aparelho (Francisca, Thalita, Google ou Maria). O professor pode trocar a voz, a velocidade e o tom no painel.
+A voz padrão é **neural, masculina e offline**: o [Piper](https://github.com/rhasspy/piper), um programa livre de síntese de voz, com a voz `pt_BR-faber-medium`. Ela roda no computador do jogo, sem internet e sem custo.
 
-- Uma fala só começa quando a anterior termina.
+**Instalação.** `npm run voz:instalar` baixa o Piper e a voz para a pasta `ferramentas/`, que fica fora do Git.
+
+**Jeitos de falar.** O Sr. Lâmpada fala de três jeitos, ajustados nos parâmetros do próprio modelo neural (ritmo, variação e pausas), sem filtros sobre o som:
+
+| Estilo | Quando |
+|---|---|
+| Acolhedor | Boas-vindas, chamada do jogador, respostas a erros e tempo esgotado |
+| Didático | Perguntas, alternativas e explicações (mais pausado) |
+| Animado | Acertos e comemoração final |
+
+**Falas preparadas.** Gerar uma fala leva mais ou menos o tempo dela, ou mais num computador lento. Por isso:
+- `npm run voz:preparar` gera de uma vez as falas fixas e as 150 questões. Os áudios ficam em `server/cache-voz/`.
+- Os nomes das crianças são preparados enquanto são digitados.
+- Durante a partida, as três próximas perguntas são preparadas enquanto a atual acontece.
+
+Se algum áudio não ficar pronto a tempo, só aquela fala usa a voz do navegador.
+
+**Outras vozes.** No painel do professor dá para escolher uma voz do navegador. No Microsoft Edge, a voz **Antonio (neural)** é muito natural, mas precisa de internet.
+
+**Garantias da leitura:**
+- O enunciado e as quatro alternativas são lidos inteiros, na ordem, com destaque na tela do que está sendo lido.
+- Uma fala só começa quando a anterior termina, e uma fala interrompida nunca volta a tocar.
+- O tempo de 20 segundos só começa quando a última alternativa termina.
 - A voz espera os efeitos sonoros acabarem.
 - Sem voz disponível, o jogo continua funcionando com o texto na tela.
 
@@ -260,7 +295,7 @@ Testes automáticos:
 npm test
 ```
 
-São 24 testes. Eles cobrem:
+São 40 testes. Eles cobrem:
 - partidas com 1, 2, 3, 4 e 5 jogadores, com 10 perguntas cada;
 - alternância de jogadores e de disciplinas;
 - cronômetro, pausa e recarga da página;
@@ -268,7 +303,9 @@ São 24 testes. Eles cobrem:
 - respostas duplicadas ou fora do prazo;
 - ranking e desempates;
 - validação dos nomes;
-- banco de questões e API do servidor.
+- banco de questões e API do servidor;
+- narrador: leitura completa e na ordem, sem sobreposição, cancelamento, perda do aviso de fim da fala, voz que não começa e plano B;
+- voz offline: rotas, validação e geração real de áudio com o Piper (quando instalado).
 
 | Comando | O que faz |
 |---|---|
@@ -278,6 +315,8 @@ São 24 testes. Eles cobrem:
 | `npm run dev` | Modo de desenvolvimento |
 | `npm test` | Roda os testes |
 | `npm run questoes` | Gera o banco de questões a partir da fonte |
+| `npm run voz:instalar` | Baixa a voz offline do Sr. Lâmpada (Piper) |
+| `npm run voz:preparar` | Gera com antecedência as falas fixas e das 150 questões |
 
 ## Estrutura de pastas
 
@@ -298,8 +337,12 @@ desafio-do-sr-lampada/
   server/                      Node.js + Express
     src/app.js                 API: /api/questoes e /api/partidas
     src/armazenamento.js       PostgreSQL ou arquivos JSON
+    src/voz.js                 voz neural offline (Piper), fila e cache
+    cache-voz/                 falas já geradas (fora do Git)
     db/                        estrutura, questões e gerador
     data/questoes.json         banco de questões
+  scripts/                     instalar e preparar a voz
+  ferramentas/                 Piper e voz (baixados, fora do Git)
   tests/                       testes automáticos
   proposta/                    proposta de identidade visual
   .env.example                 modelo de configuração
@@ -319,7 +362,11 @@ Ou use `npm.cmd` no lugar de `npm` (por exemplo, `npm.cmd start`).
 
 **Porta 3000 ocupada.** Crie um `.env` com `PORT=3001` e acesse http://localhost:3001.
 
-**O Sr. Lâmpada não fala.** Clique em qualquer lugar da tela, confira se a narração está ligada (ícone de alto-falante) e teste a voz no painel. Prefira o Microsoft Edge.
+**O Sr. Lâmpada não fala.** Clique em qualquer lugar da tela, confira se a narração está ligada (ícone de alto-falante) e teste a voz no painel.
+
+**A voz está robótica.** A voz offline não está instalada ou ainda não foi preparada. Rode `npm run voz:instalar` e `npm run voz:preparar`, e reinicie o servidor. O painel do professor mostra qual voz está em uso.
+
+**"Concluído com falhas" no `voz:preparar`.** Rode o comando de novo: ele continua de onde parou.
 
 **Computador lento.** Ative **Personagem em 2D** no painel do professor.
 
