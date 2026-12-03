@@ -19,7 +19,9 @@
 import { aguardarSilencio } from './efeitos.js';
 import { conectarVoz, volumeDaVozDireta } from './mixer.js';
 
-let ajustes = { narracao: true, vozId: 'auto', velocidade: 1 };
+let ajustes = { narracao: true, vozId: 'auto', velocidade: 1, timbre: 'desenho' };
+let esperando = false;
+const ouvintesEspera = new Set();
 let manifesto = {};
 let servidor = { disponivel: false, voz: null };
 let geracao = 0;
@@ -53,9 +55,15 @@ function esperarVozesDoNavegador(limite = 2500) {
   });
 }
 
+/** Atualiza o estado da voz offline (disponível, falas prontas). */
+export async function atualizarEstadoDaVoz() {
+  await consultarServidor();
+  return servidor;
+}
+
 async function consultarServidor() {
   try {
-    const r = await fetch('/api/voz/estado', { cache: 'no-store' });
+    const r = await fetch(`/api/voz/estado?timbre=${encodeURIComponent(ajustes.timbre || '')}`, { cache: 'no-store' });
     servidor = r.ok ? await r.json() : { disponivel: false };
   } catch {
     servidor = { disponivel: false };
@@ -134,8 +142,7 @@ function motorPreferido() {
 
 /** Opções para o painel do professor. */
 export function opcoesDeVoz() {
-  const opcoes = [{ id: 'auto', nome: servidor.disponivel ? 'Automática: voz offline do Sr. Lâmpada' : 'Automática: melhor voz do navegador' }];
-  if (servidor.disponivel) opcoes.push({ id: 'piper', nome: 'Sr. Lâmpada offline (neural, masculina, sem internet)' });
+  const opcoes = [{ id: 'auto', nome: servidor.disponivel ? 'Voz do Sr. Lâmpada (offline, funciona sem internet)' : 'Automática: melhor voz do navegador' }];
   vozesDoNavegador().forEach((v) =>
     opcoes.push({ id: `nav:${v.voiceURI}`, nome: `${v.name}${vozNavegadorEhNeural(v) ? ' (neural' + (v.localService ? '' : ', precisa de internet') + ')' : ''}` })
   );
@@ -146,9 +153,10 @@ export function opcoesDeVoz() {
 export function descricaoVozAtual() {
   if (!ajustes.narracao) return 'Narração desligada.';
   if (motorPreferido() === 'servidor') {
-    return ultimoMotor === 'navegador-reserva'
-      ? 'Voz offline do Sr. Lâmpada (a última fala usou a voz do navegador porque o áudio ainda estava sendo preparado).'
-      : 'Voz offline do Sr. Lâmpada (neural, masculina).';
+    const timbre = servidor.timbres?.[ajustes.timbre] || 'voz do Sr. Lâmpada';
+    const p = servidor.preparacao;
+    const pronto = p && p.total ? ` Falas prontas: ${Math.floor((p.prontas / p.total) * 100)}%.` : '';
+    return `${timbre}, offline (sem internet).${pronto}`;
   }
   const v = vozDoNavegador();
   if (!v) return suportaVoz() ? 'Voz padrão do navegador.' : 'Este navegador não tem narração.';
@@ -163,6 +171,18 @@ function definirFalando(v) {
   ouvintes.forEach((f) => f(v));
 }
 export const estaFalando = () => falandoAgora;
+
+// "Esperando a voz": a tela mostra que o Sr. Lâmpada está se preparando.
+function definirEspera(v) {
+  if (esperando === v) return;
+  esperando = v;
+  ouvintesEspera.forEach((f) => f(v));
+}
+export const estaEsperandoVoz = () => esperando;
+export function aoMudarEspera(f) {
+  ouvintesEspera.add(f);
+  return () => ouvintesEspera.delete(f);
+}
 export function aoMudarFala(f) {
   ouvintes.add(f);
   return () => ouvintes.delete(f);
@@ -253,7 +273,7 @@ async function pedirLote(itens, prioridade, esperarMs) {
   const r = await fetch('/api/voz/lote', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ itens: itens.map(({ texto, estilo }) => ({ texto, estilo })), prioridade, esperarMs }),
+    body: JSON.stringify({ itens: itens.map(({ texto, estilo }) => ({ texto, estilo })), prioridade, esperarMs, timbre: ajustes.timbre }),
   });
   if (!r.ok) throw new Error('voz do servidor indisponível');
   return r.json();
@@ -297,13 +317,13 @@ function tocarArquivo(origem, minha) {
  * Prepara no servidor falas que virão em seguida (próximas perguntas, nomes).
  * Não toca nada; só adianta o trabalho.
  */
-export function preparar(itens) {
+export function preparar(itens, prioridade = 'depois') {
   if (!ajustes.narracao || !servidor.disponivel || motorPreferido() !== 'servidor') return;
   const novos = itens.filter((i) => {
-    const k = `${i.estilo}|${i.texto}`;
+    const k = `${ajustes.timbre}|${prioridade}|${i.estilo}|${i.texto}`;
     return preparadas.has(k) ? false : preparadas.add(k);
   });
-  for (let i = 0; i < novos.length; i += 50) pedirLote(novos.slice(i, i + 50), 'depois', 0).catch(() => {});
+  for (let i = 0; i < novos.length; i += 50) pedirLote(novos.slice(i, i + 50), prioridade, 0).catch(() => {});
 }
 
 // ---------------------------------------------------------------- Fila principal
@@ -327,12 +347,13 @@ export async function falar(itens, opcoes = {}) {
   if (minha !== geracao) return false;
   definirFalando(true);
 
-  // Voz do servidor: pede a sequência inteira de uma vez (o servidor gera na
-  // ordem, com prioridade) e começa assim que o primeiro item fica pronto.
-  // As falas fixas e as perguntas já estão prontas; nomes de alunos são
-  // gerados enquanto as falas anteriores tocam.
+  // A voz escolhida vale para a sequência inteira e para o jogo todo: com a
+  // voz offline, o jogo NUNCA troca para a voz do navegador no meio de uma
+  // pergunta. Se um áudio ainda estiver sendo gerado, o Sr. Lâmpada espera
+  // (a tela mostra que ele está se preparando) e o tempo da pergunta não corre.
+  const usarServidor = motorPreferido() === 'servidor';
   let lote = null;
-  if (motorPreferido() === 'servidor') {
+  if (usarServidor) {
     try {
       lote = await pedirLote(lista, 'agora', 0);
       lote.audios = lote.urls.map((u, i) => (lote.prontos[i] ? prepararAudio(u) : null));
@@ -341,31 +362,44 @@ export async function falar(itens, opcoes = {}) {
     }
     if (minha !== geracao) return false;
   }
-  ultimoMotor = lote ? 'servidor' : motorPreferido() === 'servidor' ? 'navegador-reserva' : 'navegador';
+  ultimoMotor = usarServidor ? 'servidor' : 'navegador';
 
   for (let i = 0; i < lista.length; i++) {
     if (minha !== geracao) return false;
     const item = lista[i];
     const gravacao = item.chave && manifesto[item.chave];
-    let pronto = !!lote?.prontos?.[i];
-    if (lote && !pronto && !gravacao) {
-      // Primeiro item: espera pouco (o jogo está parado). Itens seguintes:
-      // a fala anterior já deu tempo; espera mais antes do plano B.
-      try {
-        const r = await pedirLote([item], 'agora', i === 0 ? (opcoes.esperaMax ?? 3500) : 8000);
-        pronto = r.pronto;
-      } catch {
-        pronto = false;
-      }
-      if (minha !== geracao) return false;
-      if (!pronto) ultimoMotor = 'navegador-reserva';
-    }
-    opcoes.aoItem?.(i, item);
     let r;
-    if (gravacao) r = await tocarArquivo(`/audio/falas/${gravacao}`, minha);
-    else if (pronto) r = await tocarArquivo(lote.audios[i] || lote.urls[i], minha);
-    else r = await falarNoNavegador(item, minha);
-    if (r === 'erro' && pronto) r = await falarNoNavegador(item, minha); // áudio falhou: lê pelo navegador
+    if (gravacao) {
+      opcoes.aoItem?.(i, item);
+      r = await tocarArquivo(`/audio/falas/${gravacao}`, minha);
+    } else if (usarServidor) {
+      let pronto = !!lote?.prontos?.[i];
+      let url = lote?.urls?.[i];
+      // Espera o áudio ficar pronto (até ~40 s, em etapas), sem trocar de voz.
+      for (let tentativa = 0; !pronto && tentativa < 4; tentativa++) {
+        definirEspera(true);
+        try {
+          const resposta = await pedirLote([item], 'agora', 10000);
+          pronto = resposta.pronto;
+          url = resposta.urls?.[0] ?? url;
+        } catch {
+          await new Promise((res) => setTimeout(res, 1500));
+        }
+        if (minha !== geracao) {
+          definirEspera(false);
+          return false;
+        }
+      }
+      definirEspera(false);
+      opcoes.aoItem?.(i, item);
+      // Se mesmo assim não ficou pronto, o texto continua na tela e o jogo
+      // segue: melhor um silêncio do que outra voz.
+      r = pronto && url ? await tocarArquivo(lote?.audios?.[i] || url, minha) : 'ok';
+      if (r === 'erro') r = 'ok'; // áudio com problema: segue sem trocar de voz
+    } else {
+      opcoes.aoItem?.(i, item);
+      r = await falarNoNavegador(item, minha);
+    }
     if (r === 'cancelada' || minha !== geracao) return false;
   }
   opcoes.aoItem?.(-1, null);

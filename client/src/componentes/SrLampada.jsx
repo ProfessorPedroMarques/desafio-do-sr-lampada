@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { criarSrLampada } from '../tres-d/sr-lampada-3d.js';
 import { srLampadaSVG } from '../tres-d/sr-lampada-2d.js';
-import { aoMudarFala, estaFalando } from '../audio/narrador.js';
+import { aoMudarFala, estaFalando, aoMudarEspera, estaEsperandoVoz } from '../audio/narrador.js';
 import { nivelDaVoz } from '../audio/mixer.js';
 import { Pincelada } from './Graficos.jsx';
 
@@ -18,8 +18,10 @@ export function SrLampada({ estado = 'boasVindas', tranquilo = false, modo2D = f
   const instancia = useRef(null);
   const [sem3D, setSem3D] = useState(modo2D);
   const [falando, setFalando] = useState(estaFalando());
+  const [esperando, setEsperando] = useState(estaEsperandoVoz());
 
   useEffect(() => aoMudarFala(setFalando), []);
+  useEffect(() => aoMudarEspera(setEsperando), []);
 
   useEffect(() => {
     if (modo2D) {
@@ -65,6 +67,11 @@ export function SrLampada({ estado = 'boasVindas', tranquilo = false, modo2D = f
       <Pincelada />
       <div className="sr-3d" ref={ref} hidden={sem3D} />
       {sem3D && <div className="sr-2d" role="img" aria-label="Sr. Lâmpada" dangerouslySetInnerHTML={{ __html: srLampadaSVG(estado) }} />}
+      {esperando && (
+        <span className="sr-espera" role="status">
+          <span className="pontinhos" aria-hidden="true"><i /><i /><i /></span> Só um instante
+        </span>
+      )}
     </div>
   );
 }

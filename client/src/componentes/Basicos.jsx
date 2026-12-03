@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icone } from './Graficos.jsx';
 
 /** Barra do topo: logo à esquerda, informação da vez no meio, controles sempre no mesmo lugar à direita. */
@@ -91,4 +91,32 @@ export function Temporizador({ restanteMs, totalMs, parado, tranquilo }) {
 
 export function PontosDoJogador({ pontos }) {
   return <span className="pontos-num">{pontos.toLocaleString('pt-BR')}</span>;
+}
+
+/** true no Modo Tranquilo ou quando o sistema pede menos movimento. */
+export const movimentoReduzido = () =>
+  document.documentElement.classList.contains('tranquilo') || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** Número que "sobe" até o valor final (pontuação), como num programa de TV. */
+export function Contador({ valor, de = valor, duracao = 900 }) {
+  const [mostrado, setMostrado] = useState(movimentoReduzido() ? valor : de);
+  const anterior = useRef(de);
+  useEffect(() => {
+    const inicio = anterior.current;
+    anterior.current = valor;
+    if (inicio === valor || movimentoReduzido()) {
+      setMostrado(valor);
+      return undefined;
+    }
+    let id;
+    const t0 = performance.now();
+    const passo = (t) => {
+      const p = Math.min(1, (t - t0) / duracao);
+      setMostrado(Math.round(inicio + (valor - inicio) * (1 - (1 - p) ** 3)));
+      if (p < 1) id = requestAnimationFrame(passo);
+    };
+    id = requestAnimationFrame(passo);
+    return () => cancelAnimationFrame(id);
+  }, [valor, duracao]);
+  return <>{mostrado.toLocaleString('pt-BR')}</>;
 }

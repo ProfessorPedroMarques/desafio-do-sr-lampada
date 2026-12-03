@@ -4,7 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { criarApp } from './app.js';
 import { criarArmazenamento } from './armazenamento.js';
-import { criarVoz } from './voz.js';
+import { criarVoz, TIMBRE_PADRAO } from './voz.js';
+import { criarPreparacao } from './preparacao.js';
 
 // Lê o arquivo .env da raiz do projeto, se existir (sem dependências extras).
 const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -21,7 +22,10 @@ const PORTA = Number(process.env.PORT) || 3000;
 try {
   const armazenamento = await criarArmazenamento({ databaseUrl: process.env.DATABASE_URL || '' });
   const voz = criarVoz();
-  const app = await criarApp(armazenamento, voz);
+  const preparacao = criarPreparacao(voz, await armazenamento.questoes(), TIMBRE_PADRAO);
+  const app = await criarApp(armazenamento, voz, preparacao);
+  // Gera em segundo plano as falas que faltam (desligue com VOZ_PREPARAR=0).
+  if (process.env.VOZ_PREPARAR !== '0') setTimeout(() => preparacao.iniciar(), 3000);
   const encerrar = () => {
     voz.encerrar?.();
     process.exit(0);

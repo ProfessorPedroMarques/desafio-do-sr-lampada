@@ -7,7 +7,7 @@
 //   pedidos "depois" (preparação antecipada).
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, renameSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, renameSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
@@ -28,12 +28,61 @@ export const ESTILOS = {
 };
 export const estiloValido = (e) => Object.hasOwn(ESTILOS, e);
 
+// Timbres do Sr. Lâmpada.
+// - desenho: voz de personagem de desenho animado, original do jogo. O Piper
+//   gera a fala mais devagar e o arquivo é marcado para tocar mais rápido na
+//   mesma proporção: o ritmo fica normal, mas a voz fica mais aguda e
+//   animada. É só uma mudança no cabeçalho do WAV, sem filtros nem internet.
+// - natural: a voz como o modelo gera.
+export const TIMBRES = {
+  desenho: { nome: 'Voz de desenho animado', fator: 1.3 },
+  natural: { nome: 'Voz natural', fator: 1 },
+};
+export const TIMBRE_PADRAO = 'desenho';
+export const timbreValido = (t) => Object.hasOwn(TIMBRES, t);
+
+/** Parâmetros do Piper para um estilo e um timbre. */
+export function parametros(estilo, timbre = 'natural') {
+  const p = { ...ESTILOS[estilo] };
+  const f = TIMBRES[timbre]?.fator ?? 1;
+  if (f !== 1) {
+    // 0,96: deixa a fala final um pouquinho mais ágil que a natural.
+    p.length_scale = +(p.length_scale * f * 0.96).toFixed(3);
+    p.sentence_silence = +(p.sentence_silence * f).toFixed(3);
+  }
+  return p;
+}
+
+/** Muda a taxa de amostragem no cabeçalho do WAV (eleva o tom e acelera na mesma proporção). */
+export function ajustarTaxaWav(wav, fator) {
+  if (fator === 1) return wav;
+  for (let i = 12; i + 8 <= wav.length; ) {
+    const id = wav.toString('ascii', i, i + 4);
+    const tamanho = wav.readUInt32LE(i + 4);
+    if (id === 'fmt ') {
+      const taxa = Math.round(wav.readUInt32LE(i + 12) * fator);
+      const alinhamento = wav.readUInt16LE(i + 20);
+      wav.writeUInt32LE(taxa, i + 12);
+      wav.writeUInt32LE(taxa * alinhamento, i + 16);
+      return wav;
+    }
+    i += 8 + tamanho + (tamanho % 2);
+  }
+  throw new Error('WAV sem cabeçalho fmt');
+}
+
 export const TEXTO_MAXIMO = 600;
 export const limparTexto = (t) => String(t ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, TEXTO_MAXIMO);
 // A chave inclui os parâmetros do estilo: mudar o ritmo gera áudios novos,
 // e o cache antigo nunca é servido com o ritmo errado.
-export const chaveDe = (texto, estilo) =>
-  createHash('sha1').update(`${NOME_VOZ}|${estilo}|${JSON.stringify(ESTILOS[estilo] ?? {})}|${limparTexto(texto)}`).digest('hex');
+export const chaveDe = (texto, estilo, timbre = 'natural') =>
+  createHash('sha1')
+    .update(
+      timbre === 'natural'
+        ? `${NOME_VOZ}|${estilo}|${JSON.stringify(ESTILOS[estilo] ?? {})}|${limparTexto(texto)}`
+        : `${NOME_VOZ}|${estilo}|${timbre}|${JSON.stringify(parametros(estilo, timbre))}|${limparTexto(texto)}`
+    )
+    .digest('hex');
 
 // No Windows, o Piper avisa que terminou um instante antes de soltar o
 // arquivo. Tenta mover por até 2 segundos. A troca de nome é atômica: o
@@ -51,14 +100,15 @@ async function moverQuandoLiberar(origem, destino) {
 }
 
 class ProcessoPiper {
-  constructor(exe, modelo, estilo, log, aoMorrer, prioridadeBaixa = true) {
+  constructor(exe, modelo, estilo, log, aoMorrer, prioridadeBaixa = true, params = ESTILOS[estilo], fator = 1) {
     this.estilo = estilo;
+    this.fator = fator;
     this.fila = { agora: [], depois: [] };
     this.atual = null;
     this.log = log;
     this.aoMorrer = aoMorrer;
     this.ultimasMensagens = [];
-    const p = ESTILOS[estilo];
+    const p = params;
     const args = ['--model', modelo, '--json-input', '--quiet'];
     for (const [k, v] of Object.entries(p)) args.push(`--${k}`, String(v));
     this.proc = spawn(exe, args, { cwd: path.dirname(exe), windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
@@ -89,6 +139,15 @@ class ProcessoPiper {
     if (i >= 0) this.fila.agora.push(...this.fila.depois.splice(i, 1));
   }
 
+  /** Tira da fila uma tarefa que ainda não começou (para passar a outro processo). */
+  retirar(destino) {
+    for (const fila of [this.fila.agora, this.fila.depois]) {
+      const i = fila.findIndex((t) => t.destino === destino);
+      if (i >= 0) return fila.splice(i, 1)[0];
+    }
+    return null;
+  }
+
   proximo() {
     if (this.atual || !this.vivo) return;
     this.atual = this.fila.agora.shift() || this.fila.depois.shift() || null;
@@ -109,7 +168,13 @@ class ProcessoPiper {
     clearTimeout(t.limite);
     try {
       if (erro) throw erro;
-      await moverQuandoLiberar(t.tmp, t.destino);
+      if (this.fator !== 1) {
+        // Primeiro espera o Piper soltar o arquivo, depois ajusta o cabeçalho.
+        const livre = t.tmp + '.ok';
+        await moverQuandoLiberar(t.tmp, livre);
+        writeFileSync(livre, ajustarTaxaWav(readFileSync(livre), this.fator));
+        renameSync(livre, t.destino);
+      } else await moverQuandoLiberar(t.tmp, t.destino);
       t.resolve(t.destino);
     } catch (e) {
       try {
@@ -182,27 +247,47 @@ export function criarVoz({
 
   const arquivo = (chave) => path.join(pastaCache, `${chave}.wav`);
   let encerrado = false;
-  const processo = (estilo) => {
-    if (!processos[estilo]?.vivo) {
-      processos[estilo] = new ProcessoPiper(exe, modelo, estilo, log, (pendentes, erro) => {
-        // Repassa a fila para um processo novo (com uma pequena pausa).
-        if (encerrado || !pendentes.length) return pendentes.forEach((t) => t.reject(erro));
-        setTimeout(() => pendentes.forEach((t) => processo(estilo).pedir(t)), 300);
-      }, prioridadeBaixa);
+  // Processos do Piper por estilo e timbre, em duas filas:
+  // - urgente (prioridade normal): o que o Sr. Lâmpada vai falar agora;
+  // - preparação (prioridade baixa): o que é adiantado em segundo plano.
+  // Assim a preparação nunca atrasa uma fala que a criança está esperando.
+  const processo = (estilo, timbre, urgente = false) => {
+    const k = `${estilo}|${timbre}|${urgente ? 'u' : 'p'}`;
+    if (!processos[k]?.vivo) {
+      processos[k] = new ProcessoPiper(
+        exe,
+        modelo,
+        estilo,
+        log,
+        (pendentes, erro) => {
+          // Repassa a fila para um processo novo (com uma pequena pausa).
+          if (encerrado || !pendentes.length) return pendentes.forEach((t) => t.reject(erro));
+          setTimeout(() => pendentes.forEach((t) => processo(estilo, timbre, urgente).pedir(t)), 300);
+        },
+        urgente ? false : prioridadeBaixa,
+        parametros(estilo, timbre),
+        TIMBRES[timbre].fator
+      );
     }
-    return processos[estilo];
+    return processos[k];
   };
 
   /** Gera (ou encontra no cache) o áudio de uma frase. Devolve a chave do arquivo. */
-  function gerar(texto, estilo, prioridade = 'depois') {
+  function gerar(texto, estilo, prioridade = 'depois', timbre = 'natural') {
     const limpo = limparTexto(texto);
-    const chave = chaveDe(limpo, estilo);
-    if (existsSync(arquivo(chave))) return Promise.resolve(chave);
+    const chave = chaveDe(limpo, estilo, timbre);
+    const destino = arquivo(chave);
+    if (existsSync(destino)) return Promise.resolve(chave);
+    const urgente = prioridade === 'agora';
     if (emAndamento.has(chave)) {
-      if (prioridade === 'agora') processos[estilo]?.promover(arquivo(chave));
+      // Estava só na fila da preparação: passa para a fila urgente.
+      if (urgente) {
+        const tarefa = processos[`${estilo}|${timbre}|p`]?.retirar(destino);
+        if (tarefa) processo(estilo, timbre, true).pedir({ ...tarefa, prioridade: 'agora' });
+      }
       return emAndamento.get(chave);
     }
-    const p = new Promise((resolve, reject) => processo(estilo).pedir({ texto: limpo, destino: arquivo(chave), prioridade, resolve, reject }))
+    const p = new Promise((resolve, reject) => processo(estilo, timbre, urgente).pedir({ texto: limpo, destino, prioridade, resolve, reject }))
       .then(() => chave)
       .finally(() => emAndamento.delete(chave));
     emAndamento.set(chave, p);
@@ -213,7 +298,7 @@ export function criarVoz({
     disponivel,
     nome: NOME_VOZ,
     arquivo,
-    pronto: (texto, estilo) => existsSync(arquivo(chaveDe(texto, estilo))),
+    pronto: (texto, estilo, timbre = 'natural') => existsSync(arquivo(chaveDe(texto, estilo, timbre))),
     gerar,
     fila: () => Object.values(processos).reduce((s, p) => s + p.tamanhoFila, 0),
     encerrar: () => {

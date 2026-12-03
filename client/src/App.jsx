@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import * as M from './jogo/motor.js';
 import { useAjustes, carregarPartida, salvarPartida, carregarRascunho, salvarRascunho, foiEnviada, marcarEnviada } from './estado/armazenamento.js';
 import { buscarQuestoes, enviarResultado } from './estado/api.js';
@@ -23,10 +24,53 @@ function partidaInicial() {
   return M.pausar(salva, Date.now());
 }
 
+// Qual tela está à mostra (leitura e resposta são a mesma tela).
+function chaveDaTela(p) {
+  if (!p) return 'nenhuma';
+  const fase = p.fase === 'respondendo' ? 'lendo' : p.fase;
+  return `${fase}-${['suaVez', 'lendo', 'feedback'].includes(fase) ? p.turno : ''}-${p.pausada ? 'p' : ''}`;
+}
+
 export default function App() {
   const [ajustes, atualizar] = useAjustes();
-  const [partida, setPartida] = useState(partidaInicial);
-  const [tela, setTela] = useState(() => (partida ? 'jogo' : 'inicio'));
+  const [partida, setPartidaBruta] = useState(partidaInicial);
+  const [tela, setTelaBruta] = useState(() => (partida ? 'jogo' : 'inicio'));
+  // Estado mais recente, lido de forma síncrona: dois cliques no mesmo
+  // instante nunca registram duas respostas.
+  const partidaRef = useRef(partida);
+  const telaRef = useRef(tela);
+  const ajustesRef = useRef(ajustes);
+  ajustesRef.current = ajustes;
+
+  /**
+   * Troca de tela com transição suave (View Transitions do navegador): a
+   * tela antiga se desfaz na nova e o Sr. Lâmpada desliza para o novo lugar.
+   * No Modo Tranquilo ou com "reduzir movimento", a troca é direta.
+   */
+  const comTransicao = useCallback((mudar) => {
+    const reduzir = ajustesRef.current.tranquilo || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reduzir || document.hidden) return mudar();
+    document.startViewTransition(() => flushSync(mudar));
+  }, []);
+
+  const setTela = useCallback(
+    (nova) => {
+      if (nova === telaRef.current) return;
+      telaRef.current = nova;
+      comTransicao(() => setTelaBruta(nova));
+    },
+    [comTransicao]
+  );
+  const setPartida = useCallback(
+    (nova) => {
+      const antiga = partidaRef.current;
+      if (nova === antiga) return;
+      partidaRef.current = nova;
+      if (chaveDaTela(antiga) !== chaveDaTela(nova)) comTransicao(() => setPartidaBruta(nova));
+      else setPartidaBruta(nova);
+    },
+    [comTransicao]
+  );
   const [banco, setBanco] = useState(null);
   const [erroBanco, setErroBanco] = useState(false);
   const [painel, setPainel] = useState(false);
@@ -90,21 +134,32 @@ export default function App() {
 
   useEffect(() => salvarPartida(partida), [partida]);
 
-  // Adianta a voz do servidor: nomes dos jogadores e as próximas perguntas.
+  // Adianta a voz do servidor para o Sr. Lâmpada nunca precisar esperar:
+  // - nomes dos jogadores e as duas próximas perguntas: com urgência;
+  // - todas as perguntas da partida: em segundo plano, logo no início.
   const idPartida = partida?.id;
   const turnoAtual = partida?.turno;
+  const falasDaQuestao = (q) => [...falasDaPergunta(q), ...falasDoFeedback(q, 'erro'), ...falasDoFeedback(q, 'acerto')];
+  useEffect(() => {
+    if (!partida) return;
+    preparar(partida.plano.flatMap((t) => falasDaQuestao(partida.questoes[t.questaoId])), 'depois');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idPartida]);
   useEffect(() => {
     if (!partida || ['resultados', 'podio'].includes(partida.fase)) return;
-    const proximas = partida.plano.slice(partida.turno, partida.turno + 3).map((t) => partida.questoes[t.questaoId]);
-    preparar([
-      ...falasComNomes(partida.jogadores.map((j) => j.nome)),
-      ...proximas.flatMap((q) => [...falasDaPergunta(q), ...falasDoFeedback(q, 'erro'), ...falasDoFeedback(q, 'acerto')]),
-    ]);
+    const proximas = partida.plano.slice(partida.turno, partida.turno + 2).map((t) => partida.questoes[t.questaoId]);
+    preparar([...falasComNomes(partida.jogadores.map((j) => j.nome)), ...proximas.flatMap(falasDaQuestao)], 'agora');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idPartida, turnoAtual]);
 
   /** Aplica uma ação do motor com o horário atual. */
-  const agir = useCallback((acao) => setPartida((p) => (p ? acao(p, Date.now()) : p)), []);
+  const agir = useCallback(
+    (acao) => {
+      const atual = partidaRef.current;
+      if (atual) setPartida(acao(atual, Date.now()));
+    },
+    [setPartida]
+  );
 
   // Envia o resultado ao servidor uma única vez por partida.
   const enviar = useCallback((p) => {

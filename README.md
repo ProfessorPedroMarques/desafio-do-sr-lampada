@@ -61,7 +61,9 @@ A proposta visual aprovada está na pasta [`proposta/`](proposta/).
 - **Matemática e Português intercalados** e garantidos pelo sistema.
 - **Cronômetro de 20 segundos**, que só começa depois da leitura da pergunta.
 - **Pontuação por dificuldade** (100, 200 e 300) com **bônus de rapidez** opcional.
-- **Voz neural do Sr. Lâmpada**: masculina, em português do Brasil, gerada **sem internet** pelo Piper, com jeitos de falar diferentes para receber, ensinar e comemorar.
+- **Voz de desenho animado do Sr. Lâmpada**: original do jogo, mais aguda e animada, em português do Brasil, gerada **sem internet** pelo Piper. Há também a voz natural, e jeitos de falar diferentes para receber, ensinar e comemorar.
+- **Voz sempre igual**: a voz nunca troca no meio do jogo. Se uma fala ainda estiver sendo preparada, o Sr. Lâmpada mostra "Só um instante" e o tempo da pergunta não corre.
+- **Animações e transições suaves**: as telas se desfazem umas nas outras, o Sr. Lâmpada desliza entre as posições, as alternativas surgem em sequência, os pontos sobem como num programa de TV e o placar troca de posição deslizando.
 - **Leitura completa, ágil e sincronizada**: o enunciado e as quatro alternativas (A, B, C e D) são lidos na ordem, com destaque na tela do que está sendo lido. O tempo só começa depois.
 - **Leitura inteligente das alternativas**: alternativas que são imagens são anunciadas só pela letra ("Alternativa B."); imagens, nomes de arquivos e descrições técnicas nunca são narrados.
 - **Sr. Lâmpada iluminado**: a cabeça brilha nas cores da logo, pulsa devagar enquanto espera, acompanha a voz quando fala e acende com partículas de luz nos acertos e no fim de cada rodada.
@@ -228,9 +230,13 @@ A estrutura das tabelas está em [`server/db/schema.sql`](server/db/schema.sql).
 
 ## Voz do Sr. Lâmpada
 
-A voz padrão é **neural, masculina e offline**: o [Piper](https://github.com/rhasspy/piper), um programa livre de síntese de voz, com a voz `pt_BR-faber-medium`. Ela roda no computador do jogo, sem internet e sem custo.
+A voz padrão é a **voz de desenho animado do Sr. Lâmpada**, original do jogo. Ela é **neural e offline**: o [Piper](https://github.com/rhasspy/piper), um programa livre de síntese de voz, com a voz `pt_BR-faber-medium`. Ela roda no computador do jogo, sem internet e sem custo.
 
 **Instalação.** `npm run voz:instalar` baixa o Piper e a voz para a pasta `ferramentas/`, que fica fora do Git.
+
+**Voz de desenho animado.** O Piper gera a fala um pouco mais lenta, e o arquivo é marcado para tocar 30% mais rápido (só o cabeçalho do WAV muda). O ritmo fica normal, mas a voz fica mais aguda e com jeito de personagem. Não há filtros nem processamento extra. No painel do professor dá para trocar para a **voz natural**.
+
+> Vozes de personagens de terceiros (por exemplo, de desenhos famosos) não são usadas: elas pertencem aos estúdios e aos dubladores. O Sr. Lâmpada tem voz própria.
 
 **Velocidade.** A fala é mais ágil, mas sem acelerar o áudio: o próprio modelo pronuncia cada som em menos tempo (`length_scale` entre 0,92 e 1,0). As pausas entre frases são curtas (0,15 a 0,25 s), e o próximo trecho já fica carregado enquanto o anterior toca, para não haver intervalo entre o enunciado e as alternativas.
 
@@ -243,11 +249,12 @@ A voz padrão é **neural, masculina e offline**: o [Piper](https://github.com/r
 | Animado | Acertos e comemoração final |
 
 **Falas preparadas.** Gerar uma fala leva mais ou menos o tempo dela, ou mais num computador lento. Por isso:
-- `npm run voz:preparar` gera de uma vez as falas fixas e as 150 questões. Os áudios ficam em `server/cache-voz/`.
+- o servidor do jogo, ao ligar, gera sozinho e em segundo plano as falas que faltam. O painel do professor mostra quantas já estão prontas;
+- `npm run voz:preparar` gera tudo de uma vez, mais rápido, com o jogo fechado (para a voz natural, use `npm run voz:preparar -- --timbre=natural`). Os áudios ficam em `server/cache-voz/`;
 - Os nomes das crianças são preparados enquanto são digitados.
-- Durante a partida, as três próximas perguntas são preparadas enquanto a atual acontece.
+- ao começar a partida, todas as perguntas dela entram na fila de preparação, e as duas próximas têm prioridade.
 
-Se algum áudio não ficar pronto a tempo, só aquela fala usa a voz do navegador.
+**A voz nunca troca no meio do jogo.** Se um áudio ainda não estiver pronto, o Sr. Lâmpada espera (a tela mostra "Só um instante") e o cronômetro não corre. A voz do navegador só é usada se o professor escolher no painel, ou se a voz offline não estiver instalada.
 
 **Outras vozes.** No painel do professor dá para escolher uma voz do navegador. No Microsoft Edge, a voz **Antonio (neural)** é muito natural, mas precisa de internet.
 
@@ -327,7 +334,7 @@ Testes automáticos:
 npm test
 ```
 
-São 52 testes. Eles cobrem:
+São 54 testes. Eles cobrem:
 - partidas com 1, 2, 3, 4 e 5 jogadores, com 10 perguntas cada;
 - alternância de jogadores e de disciplinas;
 - cronômetro, pausa e recarga da página;
@@ -336,8 +343,8 @@ São 52 testes. Eles cobrem:
 - ranking e desempates;
 - validação dos nomes;
 - banco de questões e API do servidor;
-- narrador: leitura completa e na ordem, sem sobreposição, cancelamento, perda do aviso de fim da fala, voz que não começa e plano B;
-- voz offline: rotas, validação e geração real de áudio com o Piper (quando instalado);
+- narrador: leitura completa e na ordem, sem sobreposição, cancelamento, perda do aviso de fim da fala, voz que não começa e voz que nunca troca;
+- voz offline: rotas, validação, timbres separados, cabeçalho da voz de desenho e geração real de áudio com o Piper (quando instalado);
 - leitura inteligente: figuras geométricas, alternativas mistas, restos técnicos e todas as 156 questões;
 - mesa de som e trilhas: uma música por vez, música abaixando na fala, volumes independentes, efeitos sem sobreposição e volume baixo das trilhas.
 
@@ -371,7 +378,8 @@ desafio-do-sr-lampada/
   server/                      Node.js + Express
     src/app.js                 API: /api/questoes e /api/partidas
     src/armazenamento.js       PostgreSQL ou arquivos JSON
-    src/voz.js                 voz neural offline (Piper), fila e cache
+    src/voz.js                 voz neural offline (Piper), timbres, fila e cache
+    src/preparacao.js          preparação automática das falas que faltam
     cache-voz/                 falas já geradas (fora do Git)
     db/                        estrutura, questões e gerador
     data/questoes.json         banco de questões

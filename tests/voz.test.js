@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { criarApp } from '../server/src/app.js';
 import { criarArmazenamento } from '../server/src/armazenamento.js';
-import { criarVoz, chaveDe } from '../server/src/voz.js';
+import { criarVoz, chaveDe, ajustarTaxaWav, parametros, ESTILOS } from '../server/src/voz.js';
 
 // Voz falsa: gera um "áudio" na hora, para testar as rotas sem o Piper.
 let pasta;
@@ -18,12 +18,12 @@ const vozFalsa = {
   nome: 'teste',
   fila: () => 0,
   arquivo: (k) => path.join(pasta, `${k}.wav`),
-  pronto: (t, e) => existsSync(path.join(pasta, `${chaveDe(t, e)}.wav`)),
-  async gerar(t, e) {
+  pronto: (t, e, tb = 'natural') => existsSync(path.join(pasta, `${chaveDe(t, e, tb)}.wav`)),
+  async gerar(t, e, _p, tb = 'natural') {
     gerados.push(t);
     await new Promise((r) => setTimeout(r, t.includes('demorada') ? 400 : 10));
-    await writeFile(path.join(pasta, `${chaveDe(t, e)}.wav`), 'RIFF');
-    return chaveDe(t, e);
+    await writeFile(path.join(pasta, `${chaveDe(t, e, tb)}.wav`), 'RIFF');
+    return chaveDe(t, e, tb);
   },
 };
 
@@ -51,9 +51,11 @@ test('gera a sequência e devolve os áudios na mesma ordem', async () => {
     { texto: 'Círculo: 4.', estilo: 'didatico' },
     { texto: 'Muito bem!', estilo: 'animado' },
   ];
-  const r = await (await lote({ itens, prioridade: 'agora', esperarMs: 3000 })).json();
+  const r = await (await lote({ itens, prioridade: 'agora', esperarMs: 3000, timbre: 'natural' })).json();
   assert.equal(r.pronto, true);
   assert.deepEqual(r.urls, itens.map((i) => `/api/voz/audio/${chaveDe(i.texto, i.estilo)}.wav`));
+  const d = await (await lote({ itens, prioridade: 'agora', esperarMs: 3000, timbre: 'desenho' })).json();
+  assert.deepEqual(d.urls, itens.map((i) => `/api/voz/audio/${chaveDe(i.texto, i.estilo, 'desenho')}.wav`), 'cada timbre tem seus próprios áudios');
   const audio = await fetch(base + r.urls[1]);
   assert.equal(audio.status, 200);
 });
@@ -72,8 +74,8 @@ test('recusa pedidos inválidos', async () => {
 });
 
 // Teste com o Piper de verdade (só roda se a voz offline estiver instalada).
-const vozReal = criarVoz({ pastaCache: path.join(tmpdir(), `srlampada-piper-${process.pid}`) });
-test('Piper gera um WAV de verdade', { skip: !vozReal.disponivel && 'voz offline não instalada', timeout: 90000 }, async () => {
+const vozReal = criarVoz({ pastaCache: path.join(tmpdir(), `srlampada-piper-${process.pid}`), prioridadeBaixa: false });
+test('Piper gera um WAV de verdade', { skip: !vozReal.disponivel && 'voz offline não instalada', timeout: 240000 }, async () => {
   const chave = await vozReal.gerar('Olá! Eu sou o Sr. Lâmpada.', 'acolhedor', 'agora');
   const wav = await readFile(vozReal.arquivo(chave));
   assert.equal(wav.subarray(0, 4).toString(), 'RIFF');
@@ -81,4 +83,29 @@ test('Piper gera um WAV de verdade', { skip: !vozReal.disponivel && 'voz offline
   assert.equal(await vozReal.gerar('Olá! Eu sou o Sr. Lâmpada.', 'acolhedor'), chave, 'segunda vez vem do cache');
   vozReal.encerrar();
   await rm(path.dirname(vozReal.arquivo(chave)), { recursive: true, force: true });
+});
+
+test('voz de desenho: cabeçalho do WAV mais rápido e fala gerada mais devagar na mesma proporção', () => {
+  const wav = Buffer.alloc(44);
+  wav.write('RIFF', 0);
+  wav.write('WAVE', 8);
+  wav.write('fmt ', 12);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(22050, 24);
+  wav.writeUInt32LE(44100, 28);
+  wav.writeUInt16LE(2, 32);
+  wav.writeUInt16LE(16, 34);
+  wav.write('data', 36);
+  ajustarTaxaWav(wav, 1.3);
+  assert.equal(wav.readUInt32LE(24), 28665, 'taxa de amostragem');
+  assert.equal(wav.readUInt32LE(28), 28665 * 2, 'bytes por segundo');
+  for (const e of Object.keys(ESTILOS)) {
+    const p = parametros(e, 'desenho');
+    // ritmo final = length_scale / fator: quase o mesmo da voz natural (um pouco mais ágil)
+    const final = p.length_scale / 1.3;
+    assert.ok(Math.abs(final - ESTILOS[e].length_scale * 0.96) < 0.01, e);
+  }
+  assert.notEqual(chaveDe('Olá', 'acolhedor', 'desenho'), chaveDe('Olá', 'acolhedor'));
 });

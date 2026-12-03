@@ -5,7 +5,7 @@
 import { readFileSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { criarVoz, chaveDe } from '../server/src/voz.js';
+import { criarVoz, chaveDe, TIMBRES, TIMBRE_PADRAO } from '../server/src/voz.js';
 import { falasFixas } from '../client/src/audio/falas.js';
 
 const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,11 +18,16 @@ if (!voz.disponivel) {
 }
 
 const itens = falasFixas(banco);
+// Timbre: npm run voz:preparar -- --timbre=natural (padrão: voz de desenho).
+const argTimbre = process.argv.find((a) => a.startsWith('--timbre='))?.split('=')[1];
+const timbre = TIMBRES[argTimbre] ? argTimbre : TIMBRE_PADRAO;
+console.log(`Timbre: ${TIMBRES[timbre].nome}.`);
 
 // Remove áudios antigos (de textos ou ritmos que mudaram). Falas com nomes de
 // alunos também saem: são geradas de novo quando forem usadas.
 const pasta = path.dirname(voz.arquivo('x'));
-const manter = new Set(itens.map((i) => `${chaveDe(i.texto, i.estilo)}.wav`));
+// Mantém as falas de todos os timbres; só sai o que não serve mais.
+const manter = new Set(Object.keys(TIMBRES).flatMap((t) => itens.map((i) => `${chaveDe(i.texto, i.estilo, t)}.wav`)));
 let removidos = 0;
 for (const f of readdirSync(pasta)) {
   if (!f.endsWith('.wav') || manter.has(f)) continue;
@@ -34,7 +39,7 @@ for (const f of readdirSync(pasta)) {
   }
 }
 if (removidos) console.log(`${removidos} áudios antigos removidos.`);
-const faltam = itens.filter((i) => !voz.pronto(i.texto, i.estilo));
+const faltam = itens.filter((i) => !voz.pronto(i.texto, i.estilo, timbre));
 console.log(`${itens.length} falas no total; ${itens.length - faltam.length} já prontas; gerando ${faltam.length}.`);
 
 const inicio = Date.now();
@@ -43,7 +48,7 @@ let erros = 0;
 await Promise.all(
   faltam.map((i) =>
     voz
-      .gerar(i.texto, i.estilo)
+      .gerar(i.texto, i.estilo, 'depois', timbre)
       .catch((e) => {
         erros++;
         console.error(`Falha em "${i.texto.slice(0, 50)}": ${e.message}`);

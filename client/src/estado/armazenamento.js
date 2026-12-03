@@ -45,7 +45,8 @@ export const AJUSTES_PADRAO = Object.freeze({
   volumeVoz: 1,
   volumeMusica: 0.45,
   volumeEfeitos: 0.8,
-  vozId: 'auto', // 'auto', 'piper' ou 'nav:<voz do navegador>'
+  vozId: 'auto', // 'auto' (voz offline) ou 'nav:<voz do navegador>'
+  timbre: 'desenho', // 'desenho' (voz de desenho animado) ou 'natural'
   velocidade: 1, // multiplicador para as vozes do navegador
   // Acessibilidade
   tranquilo: false,

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as M from '../jogo/motor.js';
 import { Chave, Dialogo } from '../componentes/Basicos.jsx';
 import { Avatar, Icone } from '../componentes/Graficos.jsx';
-import { falar, parar, opcoesDeVoz, descricaoVozAtual, aoMudarVozes, iniciarNarrador, suportaVoz } from '../audio/narrador.js';
+import { falar, parar, opcoesDeVoz, descricaoVozAtual, aoMudarVozes, iniciarNarrador, suportaVoz, atualizarEstadoDaVoz } from '../audio/narrador.js';
 import { fala, NOME_DISCIPLINA } from '../audio/falas.js';
 
 const FASES = {
@@ -35,10 +35,18 @@ export function PainelProfessor({ partida, ajustes, atualizar, fechar, agir, aoR
   }, []);
   // A descrição acompanha a escolha do professor.
   // (espera o App repassar o ajuste ao narrador antes de ler a descrição)
+  // e acompanha quantas falas já estão prontas enquanto o painel está aberto.
   useEffect(() => {
-    const id = setTimeout(() => setDescricao(descricaoVozAtual()), 0);
-    return () => clearTimeout(id);
-  }, [ajustes.vozId, ajustes.narracao]);
+    let vivo = true;
+    const atualizar = () => atualizarEstadoDaVoz().then(() => vivo && setDescricao(descricaoVozAtual()));
+    const id = setTimeout(atualizar, 0);
+    const intervalo = setInterval(atualizar, 4000);
+    return () => {
+      vivo = false;
+      clearTimeout(id);
+      clearInterval(intervalo);
+    };
+  }, [ajustes.vozId, ajustes.narracao, ajustes.timbre]);
   useEffect(() => {
     const anterior = document.activeElement;
     ref.current?.querySelector('h2')?.focus();
@@ -178,6 +186,15 @@ export function PainelProfessor({ partida, ajustes, atualizar, fechar, agir, aoR
               ))}
             </select>
           </label>
+          {ajustes.vozId === 'auto' && opcoes[0]?.nome.includes('offline') && (
+            <label className="campo">
+              Jeito da voz
+              <select value={ajustes.timbre} onChange={(e) => atualizar({ timbre: e.target.value })}>
+                <option value="desenho">Voz de desenho animado (mais aguda e animada)</option>
+                <option value="natural">Voz natural</option>
+              </select>
+            </label>
+          )}
           <p className="nota" aria-live="polite">Em uso: {descricao}</p>
           {!opcoes.some((o) => o.id === 'piper') && (
             <p className="nota">A voz offline não está instalada. Para instalar, rode "npm run voz:instalar" no computador do jogo. Enquanto isso, o Microsoft Edge oferece a voz neural Antonio (precisa de internet).</p>

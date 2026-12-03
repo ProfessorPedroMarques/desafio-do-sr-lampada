@@ -44,7 +44,7 @@ globalThis.Audio = class {
 // Servidor simulado: "Hoje vamos jogar com Lia." demora 60 ms para ficar pronta;
 // "Frase impossível." nunca fica pronta.
 globalThis.fetch = async (url, opcoes = {}) => {
-  if (url === '/api/voz/estado') return { ok: true, json: async () => ({ disponivel: true }) };
+  if (url.startsWith('/api/voz/estado')) return { ok: true, json: async () => ({ disponivel: true }) };
   if (url === '/api/voz/lote') {
     const { itens, esperarMs } = JSON.parse(opcoes.body);
     if (itens.some((i) => i.texto.startsWith('Hoje'))) setTimeout(() => prontosNoServidor.add('Hoje vamos jogar com Lia.'), 60);
@@ -69,16 +69,38 @@ test('usa a voz offline e começa sem esperar os nomes ficarem prontos', async (
   assert.deepEqual(falasNavegador, [], 'nada caiu para a voz do navegador');
 });
 
-test('se um áudio não fica pronto a tempo, só aquele item usa o plano B', async () => {
+test('a voz nunca troca: se um áudio não fica pronto, espera e segue sem a outra voz', async () => {
   tocados.length = 0;
   falasNavegador = [];
-  const ok = await N.falar([
-    { texto: 'Olá! Bem-vindos!', estilo: 'acolhedor' },
-    { texto: 'Frase impossível.', estilo: 'didatico' },
-    { texto: 'Prepare-se!', estilo: 'animado' },
-  ]);
+  const esperas = [];
+  const desligar = N.aoMudarEspera((v) => esperas.push(v));
+  const itensVistos = [];
+  const ok = await N.falar(
+    [
+      { texto: 'Olá! Bem-vindos!', estilo: 'acolhedor' },
+      { texto: 'Frase impossível.', estilo: 'didatico' },
+      { texto: 'Prepare-se!', estilo: 'animado' },
+    ],
+    { aoItem: (i) => itensVistos.push(i) }
+  );
+  desligar();
   assert.equal(ok, true);
   assert.deepEqual(tocados, ['Olá! Bem-vindos!', 'Prepare-se!']);
-  assert.deepEqual(falasNavegador, ['Frase impossível.']);
-  assert.match(N.descricaoVozAtual(), /voz do navegador/);
+  assert.deepEqual(falasNavegador, [], 'a voz do navegador nunca entra no meio');
+  assert.deepEqual(itensVistos, [0, 1, 2, -1], 'a tela continua acompanhando todos os itens');
+  assert.deepEqual(esperas, [true, false], 'a tela mostra que o Sr. Lâmpada está se preparando');
+});
+
+test('o timbre escolhido vai junto no pedido ao servidor', async () => {
+  N.configurarNarrador({ timbre: 'natural' });
+  let corpo = null;
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url, op) => {
+    if (url === '/api/voz/lote') corpo = JSON.parse(op.body);
+    return original(url, op);
+  };
+  await N.falar([{ texto: 'Olá! Bem-vindos!', estilo: 'acolhedor' }]);
+  globalThis.fetch = original;
+  assert.equal(corpo.timbre, 'natural');
+  N.configurarNarrador({ timbre: 'desenho' });
 });

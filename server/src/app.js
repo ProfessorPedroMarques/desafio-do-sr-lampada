@@ -2,7 +2,7 @@ import express from 'express';
 import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { chaveDe, estiloValido, limparTexto, TEXTO_MAXIMO } from './voz.js';
+import { chaveDe, estiloValido, limparTexto, TEXTO_MAXIMO, TIMBRES, TIMBRE_PADRAO, timbreValido } from './voz.js';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const PASTA_JOGO = path.join(aqui, '../../client/dist');
@@ -41,7 +41,7 @@ export function validarPartida(p, idsQuestoes) {
 
 const SEM_VOZ = { disponivel: false };
 
-export async function criarApp(armazenamento, voz = SEM_VOZ) {
+export async function criarApp(armazenamento, voz = SEM_VOZ, preparacao = null) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '200kb' }));
@@ -95,7 +95,15 @@ export async function criarApp(armazenamento, voz = SEM_VOZ) {
 
   // ---------------------------------------------------------- Voz neural offline
   app.get('/api/voz/estado', (req, res) => {
-    res.json({ disponivel: voz.disponivel, voz: voz.disponivel ? voz.nome : null, fila: voz.disponivel ? voz.fila() : 0 });
+    const timbre = timbreValido(req.query.timbre) ? req.query.timbre : TIMBRE_PADRAO;
+    res.json({
+      disponivel: voz.disponivel,
+      voz: voz.disponivel ? voz.nome : null,
+      fila: voz.disponivel ? voz.fila() : 0,
+      timbres: Object.fromEntries(Object.entries(TIMBRES).map(([k, v]) => [k, v.nome])),
+      timbrePadrao: TIMBRE_PADRAO,
+      preparacao: preparacao?.estado(timbre) ?? null,
+    });
   });
 
   /**
@@ -106,17 +114,18 @@ export async function criarApp(armazenamento, voz = SEM_VOZ) {
     try {
       if (!voz.disponivel) return res.status(503).json({ erro: 'A voz offline não está instalada.' });
       const { itens, prioridade, esperarMs } = req.body || {};
+      const timbre = timbreValido(req.body?.timbre) ? req.body.timbre : TIMBRE_PADRAO;
       if (!Array.isArray(itens) || itens.length < 1 || itens.length > 60) return res.status(400).json({ erro: 'Envie de 1 a 60 falas.' });
       for (const i of itens) {
         if (!i || typeof i.texto !== 'string' || !limparTexto(i.texto) || i.texto.length > TEXTO_MAXIMO || !estiloValido(i.estilo)) {
           return res.status(400).json({ erro: 'Fala inválida.' });
         }
       }
-      const urls = itens.map((i) => `/api/voz/audio/${chaveDe(i.texto, i.estilo)}.wav`);
-      const promessas = itens.map((i) => voz.gerar(i.texto, i.estilo, prioridade === 'agora' ? 'agora' : 'depois'));
+      const urls = itens.map((i) => `/api/voz/audio/${chaveDe(i.texto, i.estilo, timbre)}.wav`);
+      const promessas = itens.map((i) => voz.gerar(i.texto, i.estilo, prioridade === 'agora' ? 'agora' : 'depois', timbre));
       promessas.forEach((p) => p.catch(() => {}));
       const espera = Math.min(Math.max(Number(esperarMs) || 0, 0), 20000);
-      const estados = () => itens.map((i) => voz.pronto(i.texto, i.estilo));
+      const estados = () => itens.map((i) => voz.pronto(i.texto, i.estilo, timbre));
       if (espera > 0 && !estados().every(Boolean)) {
         await Promise.race([Promise.allSettled(promessas), new Promise((r) => setTimeout(r, espera))]);
       }

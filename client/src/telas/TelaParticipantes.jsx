@@ -5,7 +5,7 @@ import { SrLampada } from '../componentes/SrLampada.jsx';
 import { MAX_JOGADORES, NOME_MAXIMO, PERGUNTAS_POR_JOGADOR, TEMPO_PADRAO, validarJogadores, limparNome } from '../jogo/motor.js';
 import { salvarRascunho } from '../estado/armazenamento.js';
 import { preparar } from '../audio/narrador.js';
-import { falaDaVez } from '../audio/falas.js';
+import { falaDaVez, falasDaApresentacao } from '../audio/falas.js';
 
 const NOME_NIVEL = { progressivo: 'Progressivo (fácil até difícil)', 1: 'Só fáceis', 2: 'Só intermediárias', 3: 'Só difíceis' };
 
@@ -102,6 +102,15 @@ export function TelaParticipantes({ ajustes, atualizar, abrirPainel, rascunhoIni
     if (erros[i]) setErros({ ...erros, [i]: null });
   }
 
+  // Adianta a voz com os nomes enquanto o professor digita: quando a partida
+  // começar, o Sr. Lâmpada já sabe falar o nome de cada criança.
+  function prepararVozDosNomes(i) {
+    const nome = limparNome(jogadores[i]?.nome);
+    const todos = jogadores.map((j) => limparNome(j.nome)).filter(Boolean);
+    if (!nome) return;
+    preparar([falaDaVez(nome), falasDaApresentacao(todos)[1]], 'agora');
+  }
+
   function escolherAvatar(i, a) {
     if (jogadores.some((j, k) => k !== i && j.avatar === a)) return;
     mudar(i, { avatar: a });
@@ -176,7 +185,7 @@ export function TelaParticipantes({ ajustes, atualizar, abrirPainel, rascunhoIni
                   aria-invalid={!!erros[i]}
                   aria-describedby={erros[i] ? idErro : undefined}
                   onChange={(e) => mudar(i, { nome: e.target.value })}
-                  onBlur={() => limparNome(j.nome) && preparar([falaDaVez(limparNome(j.nome))])}
+                  onBlur={() => prepararVozDosNomes(i)}
                 />
                 {erros[i] && <span className="erro-campo" id={idErro}>{erros[i]}</span>}
                 <button type="button" className="botao-texto" onClick={() => remover(i)}>

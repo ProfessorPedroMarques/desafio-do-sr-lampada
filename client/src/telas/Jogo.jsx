@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import * as M from '../jogo/motor.js';
-import { Topo, Temporizador } from '../componentes/Basicos.jsx';
+import { Topo, Temporizador, Contador, movimentoReduzido } from '../componentes/Basicos.jsx';
 import { Avatar, Forma, Icone, Apoio, ImagemDeAlternativa } from '../componentes/Graficos.jsx';
 import { definirIntensidade } from '../audio/musica.js';
 import { SrLampada } from '../componentes/SrLampada.jsx';
@@ -73,8 +73,9 @@ function ProgressoIndividual({ partida, jogadorId }) {
       {Array.from({ length: M.PERGUNTAS_POR_JOGADOR }, (_, i) => {
         const r = minhas[i];
         const ehAtual = !r && atual && partida.jogadores[atual.jogador]?.id === jogadorId && atual.rodada === i;
+        const recente = r && r === partida.respostas[partida.respostas.length - 1] && partida.fase === 'feedback';
         return (
-          <li key={i} className={r ? r.situacao : ehAtual ? 'atual' : ''}>
+          <li key={i} className={`${r ? r.situacao : ehAtual ? 'atual' : ''} ${recente ? 'recente' : ''}`}>
             <span className="sr-only">Pergunta {i + 1}: {r ? rotulo[r.situacao] : ehAtual ? 'agora' : 'ainda não'}</span>
           </li>
         );
@@ -83,18 +84,54 @@ function ProgressoIndividual({ partida, jogadorId }) {
   );
 }
 
-function Placar({ partida, destaque }) {
+/**
+ * Placar ao vivo. Na tela de resultado da resposta, ele aparece primeiro como
+ * estava antes da resposta; em seguida os pontos sobem e os jogadores trocam
+ * de lugar deslizando (técnica FLIP).
+ */
+function Placar({ partida, destaque, animar = false }) {
+  const depois = M.ranking(partida, { desempatePorTempo: false });
+  const antes = animar ? M.ranking({ ...partida, respostas: partida.respostas.slice(0, -1) }, { desempatePorTempo: false }) : depois;
+  const [lista, setLista] = useState(() => (movimentoReduzido() ? depois : antes));
+  const itens = useRef(new Map());
+  const posicoes = useRef(new Map());
+
+  useEffect(() => {
+    if (lista === depois || movimentoReduzido()) return undefined;
+    const id = setTimeout(() => setLista(depois), 900);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useLayoutEffect(() => {
+    itens.current.forEach((el, id) => {
+      const novo = el.getBoundingClientRect().top;
+      const velho = posicoes.current.get(id);
+      if (velho !== undefined && velho !== novo && !movimentoReduzido()) {
+        el.animate([{ transform: `translateY(${velho - novo}px)` }, { transform: 'translateY(0)' }], { duration: 550, easing: 'cubic-bezier(.3,.7,.2,1)' });
+      }
+      posicoes.current.set(id, novo);
+    });
+  }, [lista]);
+
   if (partida.jogadores.length < 2) return null;
+  const pontosAntes = new Map(antes.map((r) => [r.jogador.id, r.pontos]));
   return (
     <ol className="placar" aria-label="Placar da partida">
-      {M.ranking(partida, { desempatePorTempo: false }).map((r) => (
-        <li key={r.jogador.id} className={r.jogador.id === destaque ? 'destaque' : ''}>
-          <span className="placar-pos">{r.posicao}º</span>
-          <Avatar indice={r.jogador.avatar} tamanho={32} />
-          <span className="placar-nome">{r.jogador.nome}</span>
-          <span className="placar-pts">{fmt(r.pontos)}</span>
-        </li>
-      ))}
+      {lista.map((r0) => {
+        const r = r0;
+        const final = depois.find((x) => x.jogador.id === r.jogador.id);
+        return (
+          <li key={r.jogador.id} ref={(el) => (el ? itens.current.set(r.jogador.id, el) : itens.current.delete(r.jogador.id))} className={r.jogador.id === destaque ? 'destaque' : ''}>
+            <span className="placar-pos">{r.posicao}º</span>
+            <Avatar indice={r.jogador.avatar} tamanho={32} />
+            <span className="placar-nome">{r.jogador.nome}</span>
+            <span className="placar-pts">
+              <Contador valor={final.pontos} de={pontosAntes.get(r.jogador.id) ?? final.pontos} />
+            </span>
+          </li>
+        );
+      })}
     </ol>
   );
 }
@@ -122,7 +159,7 @@ export function Apresentacao({ partida, agir, ajustes, atualizar, abrirPainel })
           <p className="subtitulo">Hoje vamos jogar com:</p>
           <ol className="fila-jogadores">
             {partida.jogadores.map((j, i) => (
-              <li key={j.id}>
+              <li key={j.id} style={{ '--i': i }}>
                 <Avatar indice={j.avatar} tamanho={84} />
                 <strong>{j.nome}</strong>
                 <span>Jogador {i + 1}</span>
@@ -296,7 +333,7 @@ export function Pergunta({ partida, agir, ajustes, atualizar, abrirPainel }) {
             </p>
             <div className="alternativas" role="group" aria-label="Alternativas">
               {q.alternativas.map((a, i) => (
-                <button key={i} type="button" className={`alt alt-${i} ${emLeitura === i ? 'lendo' : ''}`} onClick={() => escolher(i)} disabled={!respondendo || partida.pausada}>
+                <button key={i} type="button" style={{ '--i': i }} className={`alt alt-${i} ${emLeitura === i ? 'lendo' : ''}`} onClick={() => escolher(i)} disabled={!respondendo || partida.pausada}>
                   <Rotulo indice={i} />
                   <ConteudoAlternativa alternativa={a} />
                   <span className="sr-only">(tecla {i + 1} ou {ROTULOS[i]})</span>
@@ -373,16 +410,24 @@ export function Feedback({ partida, agir, ajustes, atualizar, abrirPainel }) {
           <dl className="conta-pontos">
             <div><dt>Pontos da pergunta</dt><dd>{fmt(r.pontosBase)}</dd></div>
             {partida.config.bonusRapidez && <div><dt>Bônus de rapidez</dt><dd>+{fmt(r.bonus)}</dd></div>}
-            <div className="total"><dt>Nesta pergunta</dt><dd>{fmt(r.total)}</dd></div>
+            <div className="total">
+              <dt>Nesta pergunta</dt>
+              <dd>
+                <Contador valor={r.total} de={0} />
+                {r.total > 0 && <span className="ganho" aria-hidden="true">+{fmt(r.total)}</span>}
+              </dd>
+            </div>
           </dl>
           <div className="acumulado">
             <Avatar indice={j.avatar} tamanho={56} />
             <span>Pontuação de {j.nome}</span>
-            <strong>{fmt(res.pontos)}</strong>
+            <strong>
+              <Contador valor={res.pontos} de={res.pontos - r.total} duracao={1100} />
+            </strong>
             <span>{res.acertos} {res.acertos === 1 ? 'acerto' : 'acertos'} em {res.respondidas} {res.respondidas === 1 ? 'pergunta' : 'perguntas'}</span>
           </div>
           <ProgressoIndividual partida={partida} jogadorId={j.id} />
-          <Placar partida={partida} destaque={j.id} />
+          <Placar partida={partida} destaque={j.id} animar />
           <button ref={botao} type="button" className="botao primario grande" onClick={() => agir(M.avancar)}>
             {proximoNome ? `Próximo: vez de ${proximoNome}` : 'Ver os resultados'} <Icone nome="seguir" />
           </button>
@@ -409,7 +454,7 @@ export function Resultados({ partida, agir, ajustes, atualizar, abrirPainel, env
           {partida.jogadores.map((j) => {
             const r = M.resumoJogador(partida, j.id);
             return (
-              <article className="cartao-resultado" key={j.id} aria-label={`Resultado de ${j.nome}`}>
+              <article className="cartao-resultado" key={j.id} style={{ '--i': j.ordem }} aria-label={`Resultado de ${j.nome}`}>
                 <header>
                   <Avatar indice={j.avatar} tamanho={64} />
                   <h2>{j.nome}</h2>
