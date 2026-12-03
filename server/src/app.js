@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { criarAcesso, criarLimitador, passeDoPedido } from './seguranca.js';
 import { chaveDe, estiloValido, limparTexto, TEXTO_MAXIMO, TIMBRES, TIMBRE_PADRAO, timbreValido } from './voz.js';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
@@ -41,13 +42,24 @@ export function validarPartida(p, idsQuestoes) {
 
 const SEM_VOZ = { disponivel: false };
 
-export async function criarApp(armazenamento, voz = SEM_VOZ, preparacao = null) {
+/**
+ * opcoes.publico: o jogo está na internet (atrás de um proxy, como no Render).
+ * opcoes.senha: senha do professor (PROFESSOR_SENHA).
+ */
+export async function criarApp(armazenamento, voz = SEM_VOZ, preparacao = null, opcoes = {}) {
   const app = express();
+  const publico = !!opcoes.publico;
+  const acesso = criarAcesso(opcoes.senha || '');
+  const permitir = criarLimitador();
+  const ip = (req) => req.ip || 'desconhecido';
+  const devagar = (res) => res.status(429).json({ erro: 'Muitos pedidos seguidos. Espere um pouco e tente de novo.' });
   app.disable('x-powered-by');
+  if (publico) app.set('trust proxy', 1); // endereço real do visitante, vindo do proxy
   app.use(express.json({ limit: '200kb' }));
   app.use((req, res, next) => {
     res.set('X-Content-Type-Options', 'nosniff');
     res.set('Referrer-Policy', 'no-referrer');
+    res.set('X-Frame-Options', 'SAMEORIGIN');
     next();
   });
 
@@ -55,6 +67,24 @@ export async function criarApp(armazenamento, voz = SEM_VOZ, preparacao = null) 
   const questoes = async () => (cache ??= await armazenamento.questoes());
 
   app.get('/api/saude', (req, res) => res.json({ ok: true, armazenamento: armazenamento.tipo }));
+
+  // ---------------------------------------------------------- Professor
+  app.get('/api/config', (req, res) => res.json({ exigeSenha: acesso.exigeSenha, publico }));
+
+  app.post('/api/professor/entrar', (req, res) => {
+    if (!acesso.exigeSenha) return res.json({ passe: null });
+    if (!permitir(`login:${ip(req)}`, 10, 15 * 60 * 1000)) return devagar(res);
+    const passe = acesso.entrar(req.body?.senha);
+    if (!passe) return res.status(401).json({ erro: 'Senha incorreta.' });
+    res.json({ passe });
+  });
+
+  /** Resultados têm nomes de crianças: com senha definida, só o professor vê. Na internet sem senha, ninguém vê. */
+  const exigirProfessor = (req, res, next) => {
+    if (acesso.exigeSenha) return acesso.valido(passeDoPedido(req)) ? next() : res.status(401).json({ erro: 'Entre com a senha do professor.' });
+    if (publico) return res.status(403).json({ erro: 'Defina a senha do professor (PROFESSOR_SENHA) para ver os resultados.' });
+    next();
+  };
 
   app.get('/api/questoes', async (req, res, next) => {
     try {
@@ -66,6 +96,7 @@ export async function criarApp(armazenamento, voz = SEM_VOZ, preparacao = null) 
 
   app.post('/api/partidas', async (req, res, next) => {
     try {
+      if (publico && !permitir(`partida:${ip(req)}`, 30, 60 * 60 * 1000)) return devagar(res);
       const ids = new Set((await questoes()).map((q) => q.id));
       const erro = validarPartida(req.body, ids);
       if (erro) return res.status(400).json({ erro });
@@ -85,7 +116,7 @@ export async function criarApp(armazenamento, voz = SEM_VOZ, preparacao = null) 
     }
   });
 
-  app.get('/api/partidas', async (req, res, next) => {
+  app.get('/api/partidas', exigirProfessor, async (req, res, next) => {
     try {
       res.json({ partidas: await armazenamento.partidas() });
     } catch (e) {
@@ -121,6 +152,13 @@ export async function criarApp(armazenamento, voz = SEM_VOZ, preparacao = null) 
           return res.status(400).json({ erro: 'Fala inválida.' });
         }
       }
+      // Na internet: limita pedidos e falas novas (nomes) por visitante, para
+      // ninguém usar o servidor como gerador de voz à vontade.
+      if (publico) {
+        if (!permitir(`voz:${ip(req)}`, 400, 10 * 60 * 1000)) return devagar(res);
+        const novas = itens.filter((i) => !voz.pronto(i.texto, i.estilo, timbre) && !preparacao?.ehFixa(i.texto, i.estilo)).length;
+        if (novas && !permitir(`voz-nova:${ip(req)}`, 60, 60 * 60 * 1000, novas)) return devagar(res);
+      }
       const urls = itens.map((i) => `/api/voz/audio/${chaveDe(i.texto, i.estilo, timbre)}.wav`);
       const promessas = itens.map((i) => voz.gerar(i.texto, i.estilo, prioridade === 'agora' ? 'agora' : 'depois', timbre));
       promessas.forEach((p) => p.catch(() => {}));
@@ -138,7 +176,7 @@ export async function criarApp(armazenamento, voz = SEM_VOZ, preparacao = null) 
 
   app.get('/api/voz/audio/:arquivo', (req, res) => {
     const m = /^([a-f0-9]{40})\.wav$/.exec(req.params.arquivo);
-    const arquivo = m && voz.disponivel ? voz.arquivo(m[1]) : null;
+    const arquivo = m && voz.disponivel ? (voz.localizar?.(m[1]) ?? voz.arquivo(m[1])) : null;
     if (!arquivo || !existsSync(arquivo)) return res.status(404).json({ erro: 'Áudio não encontrado.' });
     res.set('Cache-Control', 'public, max-age=31536000, immutable').sendFile(arquivo);
   });

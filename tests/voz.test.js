@@ -109,3 +109,19 @@ test('voz de desenho: cabeçalho do WAV mais rápido e fala gerada mais devagar 
   }
   assert.notEqual(chaveDe('Olá', 'acolhedor', 'desenho'), chaveDe('Olá', 'acolhedor'));
 });
+
+test('falas prontas que vêm com o projeto são encontradas sem gerar de novo', async () => {
+  const { mkdtemp: mk, writeFile: wf, rm: rmr } = await import('node:fs/promises');
+  const prontas = await mk(path.join(tmpdir(), 'srlampada-prontas-'));
+  const cacheVazio = await mk(path.join(tmpdir(), 'srlampada-cache-'));
+  const k = chaveDe('Vamos lá!', 'animado', 'desenho');
+  await wf(path.join(prontas, `${k}.wav`), 'RIFF');
+  const v = criarVoz({ pastaCache: cacheVazio, pastasProntas: [prontas] });
+  if (v.disponivel) {
+    assert.equal(v.pronto('Vamos lá!', 'animado', 'desenho'), true);
+    assert.equal(v.localizar(k), path.join(prontas, `${k}.wav`));
+    assert.equal(await v.gerar('Vamos lá!', 'animado', 'agora', 'desenho'), k, 'não chama o Piper');
+  }
+  await rmr(prontas, { recursive: true, force: true });
+  await rmr(cacheVazio, { recursive: true, force: true });
+});

@@ -5,9 +5,12 @@ import { falasFixas } from '../../client/src/audio/falas.js';
 
 export function criarPreparacao(voz, banco, timbre) {
   const itens = falasFixas(banco);
+  const fixas = new Set(itens.map((i) => `${i.estilo}|${i.texto}`));
   let iniciada = false;
   return {
     timbre,
+    /** A fala faz parte do jogo (não é um nome digitado)? */
+    ehFixa: (texto, estilo) => fixas.has(`${estilo}|${texto}`),
     iniciar() {
       if (iniciada || !voz.disponivel) return;
       iniciada = true;

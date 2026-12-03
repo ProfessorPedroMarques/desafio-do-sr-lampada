@@ -16,4 +16,12 @@ async function pedir(url, opcoes = {}) {
 
 export const buscarQuestoes = () => pedir('/api/questoes').then((d) => d.questoes);
 export const enviarResultado = (relatorio) => pedir('/api/partidas', { method: 'POST', body: JSON.stringify(relatorio) });
-export const listarPartidas = () => pedir('/api/partidas').then((d) => d.partidas);
+export const listarPartidas = (passe) =>
+  pedir('/api/partidas', passe ? { headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${passe}` } } : {}).then((d) => d.partidas);
+export const buscarConfig = () => pedir('/api/config');
+export const entrarProfessor = (senha) => pedir('/api/professor/entrar', { method: 'POST', body: JSON.stringify({ senha }) }).then((d) => d.passe);
+
+// Passe do professor: só nesta aba do navegador (some ao fechá-la).
+const CHAVE_PASSE = 'srlampada.passe';
+export const passeGuardado = () => sessionStorage.getItem(CHAVE_PASSE) || '';
+export const guardarPasse = (p) => (p ? sessionStorage.setItem(CHAVE_PASSE, p) : sessionStorage.removeItem(CHAVE_PASSE));

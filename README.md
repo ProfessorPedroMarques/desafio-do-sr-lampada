@@ -25,6 +25,7 @@ Até cinco crianças jogam em sequência diante de uma tela compartilhada, guiad
 - [Tecnologias](#tecnologias)
 - [Instalação no Windows](#instalação-no-windows)
 - [Usando na culminância](#usando-na-culminância)
+- [Publicar na internet (Render)](#publicar-na-internet-render)
 - [Painel do professor](#painel-do-professor)
 - [Banco de questões](#banco-de-questões)
 - [Resultados e banco de dados](#resultados-e-banco-de-dados)
@@ -156,7 +157,17 @@ npm run voz:preparar
 
 ## Usando na culminância
 
-Inicie o servidor:
+**Jeito mais fácil:** dê dois cliques no arquivo `Iniciar-Desafio-Sr-Lampada.cmd`, na pasta do projeto. Ele instala o que faltar, prepara o jogo, liga o servidor e abre o navegador em tela cheia. Deixe a janela preta aberta durante o evento; para desligar, feche-a.
+
+Para ter um atalho com a logo da escola na área de trabalho:
+
+```powershell
+npm run atalho
+```
+
+Na primeira vez, o Windows pode perguntar se o Node.js pode usar a rede: clique em **Permitir**, para os tablets da escola conseguirem entrar.
+
+**Pelo PowerShell**, inicie o servidor:
 
 ```powershell
 npm start
@@ -171,6 +182,40 @@ O servidor também mostra um endereço para outros aparelhos na rede da escola, 
 - Confira no painel se a voz em uso é a "voz offline do Sr. Lâmpada". Se não for, rode `npm run voz:instalar` e `npm run voz:preparar`.
 - Confira o volume da caixa de som.
 - O navegador só libera o áudio depois do primeiro clique. O botão **Começar** já cuida disso.
+
+## Publicar na internet (Render)
+
+O jogo também pode ficar num endereço na internet, para ser acessado de qualquer lugar. O arquivo [`render.yaml`](render.yaml) já traz a configuração.
+
+1. Crie uma conta gratuita em https://render.com, entrando com a sua conta do GitHub.
+2. No painel do Render, clique em **New** e depois em **Blueprint**.
+3. Escolha o repositório `desafio-do-sr-lampada`. O Render lê o `render.yaml` e mostra o serviço que vai criar.
+4. Quando ele pedir `PROFESSOR_SENHA`, escreva uma senha só sua. Ela protege o painel e os resultados, que têm os nomes das crianças. Deixe `DATABASE_URL` em branco, ou veja o item 7.
+5. Clique em **Apply**. A primeira montagem leva alguns minutos. No fim, o Render mostra o endereço, parecido com `https://desafio-do-sr-lampada.onrender.com`.
+6. A cada novo envio para o GitHub (`git push`), o Render atualiza o jogo sozinho.
+7. *(Opcional)* Para guardar os resultados de forma permanente, crie no Render um **PostgreSQL** e cole o endereço dele (*Internal Database URL*) em `DATABASE_URL`, nas configurações do serviço. Sem banco, os resultados se perdem quando o serviço reinicia.
+
+**Como fica na internet:**
+- **Voz:** as 902 falas de desenho já vão prontas na pasta `server/vozes/`. Os nomes das crianças são gerados lá na hora.
+- **Plano gratuito:**
+  - o site "dorme" depois de 15 minutos parado, e o primeiro acesso seguinte leva cerca de 1 minuto;
+  - a máquina é pequena, então o nome de cada criança pode demorar alguns segundos para ser falado na primeira vez.
+- **Segurança:**
+  - painel e resultados só com senha;
+  - número de tentativas de senha limitado;
+  - limites de uso por visitante para a geração de voz e o envio de resultados.
+
+> Para o evento, prefira o computador da escola: funciona sem internet e responde na hora.
+
+**Depois de mudar perguntas ou falas**, gere e empacote as vozes de novo antes de enviar ao GitHub:
+
+```powershell
+npm run voz:preparar
+```
+
+```powershell
+npm run voz:empacotar
+```
 
 ## Painel do professor
 
@@ -334,7 +379,7 @@ Testes automáticos:
 npm test
 ```
 
-São 54 testes. Eles cobrem:
+São 60 testes. Eles cobrem:
 - partidas com 1, 2, 3, 4 e 5 jogadores, com 10 perguntas cada;
 - alternância de jogadores e de disciplinas;
 - cronômetro, pausa e recarga da página;
@@ -346,6 +391,7 @@ São 54 testes. Eles cobrem:
 - narrador: leitura completa e na ordem, sem sobreposição, cancelamento, perda do aviso de fim da fala, voz que não começa e voz que nunca troca;
 - voz offline: rotas, validação, timbres separados, cabeçalho da voz de desenho e geração real de áudio com o Piper (quando instalado);
 - leitura inteligente: figuras geométricas, alternativas mistas, restos técnicos e todas as 156 questões;
+- modo internet: senha do professor, resultados protegidos e limite de tentativas;
 - mesa de som e trilhas: uma música por vez, música abaixando na fala, volumes independentes, efeitos sem sobreposição e volume baixo das trilhas.
 
 | Comando | O que faz |
@@ -357,7 +403,9 @@ São 54 testes. Eles cobrem:
 | `npm test` | Roda os testes |
 | `npm run questoes` | Gera o banco de questões a partir da fonte |
 | `npm run voz:instalar` | Baixa a voz offline do Sr. Lâmpada (Piper) |
-| `npm run voz:preparar` | Gera com antecedência as falas fixas e das 150 questões |
+| `npm run voz:preparar` | Gera com antecedência as falas fixas e das questões |
+| `npm run voz:empacotar` | Copia as falas prontas para `server/vozes/`, que vai para o GitHub |
+| `npm run atalho` | Cria o atalho do jogo na área de trabalho |
 
 ## Estrutura de pastas
 
@@ -381,6 +429,8 @@ desafio-do-sr-lampada/
     src/voz.js                 voz neural offline (Piper), timbres, fila e cache
     src/preparacao.js          preparação automática das falas que faltam
     cache-voz/                 falas já geradas (fora do Git)
+    vozes/                     falas de desenho prontas, que vão junto para a internet
+    src/seguranca.js           senha do professor e limites de uso
     db/                        estrutura, questões e gerador
     data/questoes.json         banco de questões
   scripts/                     instalar e preparar a voz
@@ -388,6 +438,8 @@ desafio-do-sr-lampada/
   tests/                       testes automáticos
   proposta/                    proposta de identidade visual
   .env.example                 modelo de configuração
+  render.yaml                  configuração do deploy no Render
+  Iniciar-Desafio-Sr-Lampada.cmd  liga o jogo com dois cliques
 ```
 
 ## Solução de problemas

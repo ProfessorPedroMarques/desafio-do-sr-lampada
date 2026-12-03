@@ -11,12 +11,15 @@ import { fileURLToPath } from 'node:url';
 const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pasta = path.join(raiz, 'ferramentas');
 const VOZ = 'pt_BR-faber-medium';
+const WINDOWS = process.platform === 'win32';
 // Versão v1.0.0 da voz: as mais novas foram treinadas para outra versão do
 // Piper e não funcionam com o piper.exe para Windows (erro "aɪ is not a single codepoint").
 const BASE_VOZ = 'https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/pt/pt_BR/faber/medium';
 
 const ARQUIVOS = [
-  { url: 'https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_windows_amd64.zip', destino: path.join(pasta, 'piper_windows_amd64.zip'), minimo: 15e6 },
+  WINDOWS
+    ? { url: 'https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_windows_amd64.zip', destino: path.join(pasta, 'piper_windows_amd64.zip'), minimo: 15e6 }
+    : { url: 'https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz', destino: path.join(pasta, 'piper_linux_x86_64.tar.gz'), minimo: 15e6 },
   { url: `${BASE_VOZ}/${VOZ}.onnx`, destino: path.join(pasta, 'vozes', `${VOZ}.onnx`), minimo: 50e6 },
   { url: `${BASE_VOZ}/${VOZ}.onnx.json`, destino: path.join(pasta, 'vozes', `${VOZ}.onnx.json`), minimo: 1000 },
 ];
@@ -38,9 +41,8 @@ async function baixar({ url, destino, minimo }) {
 }
 
 try {
-  if (process.platform !== 'win32') console.warn('Aviso: este script baixa a versão do Piper para Windows.');
   for (const a of ARQUIVOS) await baixar(a);
-  const exe = path.join(pasta, 'piper', 'piper.exe');
+  const exe = path.join(pasta, 'piper', WINDOWS ? 'piper.exe' : 'piper');
   if (!existsSync(exe)) {
     console.log('Extraindo o Piper...');
     // Usa o tar do próprio Windows (o do Git Bash não entende "C:\").
@@ -50,7 +52,7 @@ try {
     } else if (process.platform === 'win32') {
       execFileSync('powershell.exe', ['-NoProfile', '-Command', `Expand-Archive -Force -LiteralPath '${ARQUIVOS[0].destino}' -DestinationPath '${pasta}'`], { stdio: 'inherit' });
     } else {
-      execFileSync('unzip', ['-o', ARQUIVOS[0].destino, '-d', pasta], { stdio: 'inherit' });
+      execFileSync('tar', ['-xzf', ARQUIVOS[0].destino, '-C', pasta], { stdio: 'inherit' });
     }
   }
   if (!existsSync(exe)) throw new Error('piper.exe não encontrado após extrair.');

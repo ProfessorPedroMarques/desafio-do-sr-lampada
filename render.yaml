@@ -1,0 +1,33 @@
+# Deploy do Desafio do Sr. Lâmpada no Render (https://render.com).
+# No Render: New > Blueprint > escolha este repositório. Ele lê este arquivo,
+# cria o serviço e pede a senha do professor.
+services:
+  - type: web
+    name: desafio-do-sr-lampada
+    runtime: node
+    plan: free
+    # Instala, monta o jogo e baixa a voz offline (Piper para Linux).
+    # As falas fixas já vêm prontas na pasta server/vozes; a voz instalada
+    # serve para falar os nomes das crianças. Se a instalação da voz falhar,
+    # o jogo sobe mesmo assim (com a voz do navegador).
+    buildCommand: npm ci --include=dev && npm run build && (npm run voz:instalar || echo "Voz offline nao instalada")
+    startCommand: npm start
+    healthCheckPath: /api/saude
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Modo internet: proxy confiável, limites de uso e senha.
+      - key: PUBLICO
+        value: "1"
+      # No plano gratuito a máquina é pequena: não gera falas em segundo
+      # plano (elas já vêm prontas); só gera os nomes, na hora.
+      - key: VOZ_PREPARAR
+        value: "0"
+      # Senha do professor: o Render pede na criação. Protege o painel e os
+      # resultados (que têm os nomes das crianças).
+      - key: PROFESSOR_SENHA
+        sync: false
+      # Opcional: banco PostgreSQL para guardar os resultados de forma
+      # permanente. Sem ele, os resultados se perdem quando o serviço reinicia.
+      - key: DATABASE_URL
+        sync: false

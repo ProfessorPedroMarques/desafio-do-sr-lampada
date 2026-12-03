@@ -4,6 +4,7 @@ import { Chave, Dialogo } from '../componentes/Basicos.jsx';
 import { Avatar, Icone } from '../componentes/Graficos.jsx';
 import { falar, parar, opcoesDeVoz, descricaoVozAtual, aoMudarVozes, iniciarNarrador, suportaVoz, atualizarEstadoDaVoz } from '../audio/narrador.js';
 import { fala, NOME_DISCIPLINA } from '../audio/falas.js';
+import { buscarConfig, entrarProfessor, listarPartidas, passeGuardado, guardarPasse } from '../estado/api.js';
 
 const FASES = {
   apresentacao: 'Apresentando os jogadores',
@@ -21,6 +22,44 @@ const FASES = {
  */
 export function PainelProfessor({ partida, ajustes, atualizar, fechar, agir, aoReiniciar, aoCancelar }) {
   const [confirmar, setConfirmar] = useState(null);
+  // Na internet, o painel e os resultados ficam atrás da senha do professor.
+  const [config, setConfig] = useState(null);
+  const [passe, setPasse] = useState(passeGuardado());
+  const [senha, setSenha] = useState('');
+  const [erroSenha, setErroSenha] = useState('');
+  const [historico, setHistorico] = useState(null);
+  useEffect(() => {
+    buscarConfig()
+      .then(setConfig)
+      .catch(() => setConfig({ exigeSenha: false }));
+  }, []);
+  const bloqueado = config?.exigeSenha && !passe;
+
+  async function entrar(e) {
+    e.preventDefault();
+    setErroSenha('');
+    try {
+      const p = await entrarProfessor(senha);
+      guardarPasse(p);
+      setPasse(p);
+      setSenha('');
+    } catch (erro) {
+      setErroSenha(erro.message);
+    }
+  }
+
+  async function verResultados() {
+    setHistorico({ carregando: true });
+    try {
+      setHistorico({ lista: await listarPartidas(passe) });
+    } catch (erro) {
+      if (/senha/i.test(erro.message)) {
+        guardarPasse('');
+        setPasse('');
+      }
+      setHistorico({ erro: erro.message });
+    }
+  }
   const [opcoes, setOpcoes] = useState(opcoesDeVoz());
   const [descricao, setDescricao] = useState(descricaoVozAtual());
   const ref = useRef(null);
@@ -73,6 +112,21 @@ export function PainelProfessor({ partida, ajustes, atualizar, fechar, agir, aoR
           </button>
         </div>
 
+        {config === null ? (
+          <p className="nota">Carregando...</p>
+        ) : bloqueado ? (
+          <form className="painel-secao entrada-professor" onSubmit={entrar}>
+            <h3>Área do professor</h3>
+            <p className="nota">Digite a senha do professor para abrir o painel e os resultados.</p>
+            <label className="campo">
+              Senha
+              <input type="password" value={senha} onChange={(e) => setSenha(e.target.value)} autoComplete="current-password" autoFocus />
+            </label>
+            {erroSenha && <p className="erro-campo" role="alert">{erroSenha}</p>}
+            <button type="submit" className="botao primario">Entrar</button>
+          </form>
+        ) : (
+        <>
         <section className="painel-secao" aria-labelledby="p-partida">
           <h3 id="p-partida">Partida</h3>
           {!partida ? (
@@ -231,6 +285,33 @@ export function PainelProfessor({ partida, ajustes, atualizar, fechar, agir, aoR
             Personagem em 2D
           </Chave>
         </section>
+
+        <section className="painel-secao" aria-labelledby="p-resultados">
+          <h3 id="p-resultados">Resultados salvos</h3>
+          <button type="button" className="botao contorno" onClick={verResultados}>
+            <Icone nome="grafico" /> Ver as últimas partidas
+          </button>
+          {historico?.carregando && <p className="nota">Carregando...</p>}
+          {historico?.erro && <p className="nota" role="alert">{historico.erro}</p>}
+          {historico?.lista && historico.lista.length === 0 && <p className="nota">Nenhuma partida salva ainda.</p>}
+          {historico?.lista?.length > 0 && (
+            <ol className="historico">
+              {historico.lista.slice(0, 10).map((p) => (
+                <li key={p.id}>
+                  <strong>{new Date(p.finalizadaEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</strong>
+                  <span>{p.participantes.map((x) => `${x.posicao}º ${x.nome} (${x.pontos.toLocaleString('pt-BR')} pts, ${x.acertos} acertos)`).join(' · ')}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+          {config?.exigeSenha && passe && (
+            <button type="button" className="botao-texto" onClick={() => { guardarPasse(''); setPasse(''); setHistorico(null); }}>
+              Sair da área do professor
+            </button>
+          )}
+        </section>
+        </>
+        )}
       </aside>
 
       {confirmar === 'reiniciar' && (

@@ -19,7 +19,9 @@ function deLinha(l) {
 
 async function criarPostgres(url) {
   const { default: pg } = await import('pg');
-  const pool = new pg.Pool({ connectionString: url });
+  // Bancos na nuvem (como o do Render pelo endereço externo) exigem conexão segura.
+  const ssl = /sslmode=require|render.com/.test(url) ? { rejectUnauthorized: false } : undefined;
+  const pool = new pg.Pool({ connectionString: url, ssl });
   await pool.query(await readFile(path.join(PASTA_DB, 'schema.sql'), 'utf8'));
   const { rows } = await pool.query('SELECT count(*)::int AS n FROM questoes');
   if (rows[0].n === 0) await pool.query(await readFile(path.join(PASTA_DB, 'seed-questoes.sql'), 'utf8'));

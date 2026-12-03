@@ -23,7 +23,10 @@ try {
   const armazenamento = await criarArmazenamento({ databaseUrl: process.env.DATABASE_URL || '' });
   const voz = criarVoz();
   const preparacao = criarPreparacao(voz, await armazenamento.questoes(), TIMBRE_PADRAO);
-  const app = await criarApp(armazenamento, voz, preparacao);
+  // Na internet (Render define RENDER=true): proxy confiável, limites e senha.
+  const publico = process.env.PUBLICO === '1' || process.env.RENDER === 'true';
+  const app = await criarApp(armazenamento, voz, preparacao, { publico, senha: process.env.PROFESSOR_SENHA || '' });
+  if (publico && !process.env.PROFESSOR_SENHA) console.warn('  Atenção: defina PROFESSOR_SENHA para proteger o painel e os resultados.');
   // Gera em segundo plano as falas que faltam (desligue com VOZ_PREPARAR=0).
   if (process.env.VOZ_PREPARAR !== '0') setTimeout(() => preparacao.iniciar(), 3000);
   const encerrar = () => {

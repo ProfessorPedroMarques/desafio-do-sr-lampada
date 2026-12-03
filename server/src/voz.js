@@ -232,9 +232,11 @@ class ProcessoPiper {
 }
 
 export function criarVoz({
-  exe = process.env.PIPER_EXE || path.join(raiz, 'ferramentas', 'piper', 'piper.exe'),
+  exe = process.env.PIPER_EXE || path.join(raiz, 'ferramentas', 'piper', process.platform === 'win32' ? 'piper.exe' : 'piper'),
   modelo = process.env.PIPER_MODELO || path.join(raiz, 'ferramentas', 'vozes', `${NOME_VOZ}.onnx`),
   pastaCache = path.join(raiz, 'server', 'cache-voz'),
+  // Falas já prontas que vão junto com o projeto (npm run voz:empacotar).
+  pastasProntas = [path.join(raiz, 'server', 'vozes')],
   log = console.warn,
   // Durante o jogo, a voz não pode disputar o processador com o navegador.
   // Na preparação antecipada (sem jogo rodando), pode usar prioridade normal.
@@ -246,6 +248,8 @@ export function criarVoz({
   const emAndamento = new Map();
 
   const arquivo = (chave) => path.join(pastaCache, `${chave}.wav`);
+  /** Onde está o áudio pronto (cache ou pastas que vêm com o projeto), ou null. */
+  const localizar = (chave) => [arquivo(chave), ...pastasProntas.map((d) => path.join(d, `${chave}.wav`))].find((f) => existsSync(f)) ?? null;
   let encerrado = false;
   // Processos do Piper por estilo e timbre, em duas filas:
   // - urgente (prioridade normal): o que o Sr. Lâmpada vai falar agora;
@@ -277,7 +281,7 @@ export function criarVoz({
     const limpo = limparTexto(texto);
     const chave = chaveDe(limpo, estilo, timbre);
     const destino = arquivo(chave);
-    if (existsSync(destino)) return Promise.resolve(chave);
+    if (localizar(chave)) return Promise.resolve(chave);
     const urgente = prioridade === 'agora';
     if (emAndamento.has(chave)) {
       // Estava só na fila da preparação: passa para a fila urgente.
@@ -298,7 +302,8 @@ export function criarVoz({
     disponivel,
     nome: NOME_VOZ,
     arquivo,
-    pronto: (texto, estilo, timbre = 'natural') => existsSync(arquivo(chaveDe(texto, estilo, timbre))),
+    localizar,
+    pronto: (texto, estilo, timbre = 'natural') => !!localizar(chaveDe(texto, estilo, timbre)),
     gerar,
     fila: () => Object.values(processos).reduce((s, p) => s + p.tamanhoFila, 0),
     encerrar: () => {
