@@ -13,12 +13,18 @@ Até cinco crianças jogam em sequência diante de uma tela compartilhada, guiad
 ![Three.js](https://img.shields.io/badge/Three.js-3D-2E4A6B)
 ![Testes](https://img.shields.io/badge/testes-24%20passando-6FA585)
 
+### [Jogar agora: desafio-do-sr-lampada.onrender.com](https://desafio-do-sr-lampada.onrender.com)
+
+<img src="docs/imagens/01-inicio.jpg" alt="Tela inicial do Desafio do Sr. Lâmpada" width="720">
+
 </div>
 
 ---
 
 ## Sumário
 
+- [Jogue na web](#jogue-na-web)
+- [Fotos do jogo](#fotos-do-jogo)
 - [Sobre o projeto](#sobre-o-projeto)
 - [Funcionalidades](#funcionalidades)
 - [Como a partida funciona](#como-a-partida-funciona)
@@ -36,6 +42,24 @@ Até cinco crianças jogam em sequência diante de uma tela compartilhada, guiad
 - [Estrutura de pastas](#estrutura-de-pastas)
 - [Solução de problemas](#solução-de-problemas)
 - [Próximos passos](#próximos-passos)
+
+## Jogue na web
+
+O jogo está publicado e pode ser aberto em qualquer computador, no Microsoft Edge ou no Google Chrome:
+
+**https://desafio-do-sr-lampada.onrender.com**
+
+> No plano gratuito do Render, o serviço "dorme" depois de 15 minutos sem uso, e o acesso seguinte pode levar cerca de 1 minuto para abrir. Abra o link alguns minutos antes da apresentação.
+
+## Fotos do jogo
+
+| Tela inicial | Cadastro dos jogadores |
+|---|---|
+| <img src="docs/imagens/01-inicio.jpg" alt="Tela inicial com o Sr. Lâmpada e o botão Começar" width="420"> | <img src="docs/imagens/02-participantes.png" alt="Cadastro de quatro jogadores, cada um com nome e avatar" width="420"> |
+| **Pergunta** | **Resposta certa** |
+| <img src="docs/imagens/03-pergunta.jpg" alt="Pergunta de Matemática com quatro alternativas e cronômetro" width="420"> | <img src="docs/imagens/04-acerto.jpg" alt="Tela de acerto com pontos, bônus de rapidez e placar" width="420"> |
+| **Painel do professor** | **Pódio final** |
+| <img src="docs/imagens/05-painel-professor.jpg" alt="Painel do professor com o progresso de cada aluno" width="420"> | <img src="docs/imagens/06-podio.jpg" alt="Pódio em 3D com os três primeiros colocados" width="420"> |
 
 ## Sobre o projeto
 
@@ -191,7 +215,7 @@ O jogo também pode ficar num endereço na internet, para ser acessado de qualqu
 2. No painel do Render, clique em **New** e depois em **Blueprint**.
 3. Escolha o repositório `desafio-do-sr-lampada`. O Render lê o `render.yaml` e mostra o serviço que vai criar.
 4. Quando ele pedir `PROFESSOR_SENHA`, escreva uma senha só sua. Ela protege o painel e os resultados, que têm os nomes das crianças. Deixe `DATABASE_URL` em branco, ou veja o item 7.
-5. Clique em **Apply**. A primeira montagem leva alguns minutos. No fim, o Render mostra o endereço, parecido com `https://desafio-do-sr-lampada.onrender.com`.
+5. Clique em **Apply**. A primeira montagem leva alguns minutos. No fim, o Render mostra o endereço. O deste projeto é **https://desafio-do-sr-lampada.onrender.com**.
 6. A cada novo envio para o GitHub (`git push`), o Render atualiza o jogo sozinho.
 7. *(Opcional)* Para guardar os resultados de forma permanente, crie no Render um **PostgreSQL** e cole o endereço dele (*Internal Database URL*) em `DATABASE_URL`, nas configurações do serviço. Sem banco, os resultados se perdem quando o serviço reinicia.
 
